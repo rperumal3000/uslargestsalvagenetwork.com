@@ -14,7 +14,7 @@ export function QuoteLeadForm(){
     setStatus('');setBusy(true);
     try{
       const response=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,website:values.website||'',landingPage:window.location.pathname,submittedAt:new Date().toISOString()})});
-      if(!response.ok)throw new Error('Submission is currently unavailable. Please email leads@uslargestsalvagenetwork.com.');
+      if(!response.ok)throw new Error('Submission is currently unavailable. Please email sales3@bigskysalvage.com.');
       setStatus('Your quote request was received. We will contact you about your part request.');setValues({});setStep(1);
     }catch(err){setStatus(err instanceof Error?err.message:'Unable to send request. Please try again.');}
     finally{setBusy(false);}
