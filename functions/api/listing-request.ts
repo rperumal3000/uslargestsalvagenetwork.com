@@ -22,7 +22,6 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   if(!['US','CA'].includes(clean(payload.country)))return json({error:'Invalid country'},422);
   if(!['owner','authorized-representative'].includes(clean(payload.relationship)))return json({error:'Authorized contact required'},422);
   if(payload.consent!==true)return json({error:'Consent required'},422);
-  if(!env.RESEND_API_KEY||!env.USLN_LEAD_FROM)return json({error:'Listing intake is not configured'},503);
   if(env.TURNSTILE_SECRET_KEY){
     const token=clean(payload.turnstileToken,2048);
     if(!token)return json({error:'Verification required'},403);
@@ -38,6 +37,8 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   // Persist first. Email is a best-effort notification; it must not be
   // mistaken for the durable staff review queue.
   const durableQueueConfigured=Boolean(env.USLN_PRIVATE_API_URL || env.USLN_LISTING_INTAKE_KEY);
+  if(!durableQueueConfigured && (!env.RESEND_API_KEY || !env.USLN_LEAD_FROM))
+    return json({error:'Listing intake is not configured'},503);
   if(durableQueueConfigured){
     if(!env.USLN_PRIVATE_API_URL?.startsWith('https://') || !env.USLN_LISTING_INTAKE_KEY || env.USLN_LISTING_INTAKE_KEY.length<32)
       return json({error:'Review queue is not configured'},503);
@@ -52,13 +53,13 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
     if(!persisted?.ok)return json({error:'Unable to record listing for review'},502);
   }
   const fields=[...keys,'businessWebsite','yardAddress','notes'];
-  const body='Manual review required; do not auto-publish.\\n\\n'
-    + fields.map(key=>key+': '+clean(payload[key],key==='notes'?2000:350)).join('\\n');
-  const outgoing=await fetch('https://api.resend.com/emails',{
+  const body='Manual review required; do not auto-publish.\n\n'
+    + fields.map(key=>key+': '+clean(payload[key],key==='notes'?2000:350)).join('\n');
+  const outgoing=env.RESEND_API_KEY && env.USLN_LEAD_FROM ? await fetch('https://api.resend.com/emails',{
     method:'POST',
     headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},
     body:JSON.stringify({from:env.USLN_LEAD_FROM,to:[recipient],reply_to:clean(payload.email),subject:'USLN yard listing review - '+clean(payload.businessName),text:body}),
-  }).catch(()=>null);
+  }).catch(()=>null) : null;
   if(!outgoing?.ok && !durableQueueConfigured)return json({error:'Unable to submit listing request'},502);
   return json({received:true,reviewRequired:true});
 }
