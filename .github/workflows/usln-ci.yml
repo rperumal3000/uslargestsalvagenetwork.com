@@ -17,8 +17,11 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Test publication and participation projection
-        run: node --test scripts/project-listing-tiers.test.mjs scripts/import-yards.test.mjs scripts/generate-seo.test.mjs server/participation-verification.test.mjs
+        run: node --test scripts/project-listing-tiers.test.mjs scripts/import-yards.test.mjs scripts/florida-free-yards.test.mjs scripts/generate-seo.test.mjs server/participation-verification.test.mjs
       - name: Build Vite and SEO pages
         run: npm run build
-      - name: Verify generated sitemap
-        run: test -s dist/sitemap.xml
+      - name: Verify generated sitemap and Florida yard pages
+        run: |
+          test -s dist/sitemap.xml
+          test -s dist/yards/us/fl/index.html
+          grep -q '2nd Chance Salvage' dist/yards/us/fl/fort-pierce/index.html
