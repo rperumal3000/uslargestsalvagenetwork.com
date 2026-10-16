@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 
-const turnstileSiteKey=import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
-function QuoteTurnstile({onToken}:{onToken:(token:string)=>void}){
+export const turnstileSiteKey=import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
+export function QuoteTurnstile({onToken}:{onToken:(token:string)=>void}){
   const mount=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     if(!turnstileSiteKey||!mount.current)return;
