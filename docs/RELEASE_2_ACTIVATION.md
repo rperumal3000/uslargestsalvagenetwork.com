@@ -51,3 +51,11 @@ Never put server-only keys or private purchase orders into the Vite bundle or di
 
 ## Private operator directory review screen
 SalvagePilot already includes a USLN Supplier Identity Review page. Platform super admins can now inspect canonical directory IDs and review Preferred listing eligibility in that same screen. The corresponding routes are `GET /api/v1/internal/usln/mappings/directory` and `POST /api/v1/internal/usln/mappings/directory/preferred`. Review requires a substantive evidence note and does not erase prior qualifying PO participation. `USLN_MAPPING_ADMIN_ENABLED` must remain disabled until migrations, approved yard IDs, and operator access are validated. Rebuild public SEO pages after effective tier changes.
+
+## Durable staff listing-request queue
+PilotCore now has migration `0108_usln_listing_queue`, protected intake at `POST /api/v1/internal/usln/listing-intake` and authenticated platform-owner review at `GET /api/v1/internal/usln/listing-reviews` and `POST /api/v1/internal/usln/listing-reviews/{request_id}/decision`.
+The existing SalvagePilot USLN supplier mapping screen includes a Pending Business Listing Requests panel. Approval records evidence, but never creates a published yard.
+
+To activate, run Alembic migrations, set `USLN_LISTING_REVIEW_ENABLED=true` and a random 32+-byte `USLN_LISTING_INTAKE_KEY` on the private backend. Set Cloudflare Pages server-only `USLN_PRIVATE_API_URL` and the matching `USLN_LISTING_INTAKE_KEY`. Do not prefix it with `VITE_`, do not expose the key to the browser, and verify that all intake requests are sent only to the trusted private API. Run the backend unit tests and test manual intake, approval, rejection and forbidden access.
+
+Email delivery still uses Resend; durable queue forwarding is available only when the two Cloudflare settings are configured. Never treat an unverified listing-request approval as publication authorization.
