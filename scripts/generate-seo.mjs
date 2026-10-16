@@ -12,7 +12,11 @@ if (process.env.USLN_BUILD_API_BASE) {
   const projected = await response.json();
   if (!Array.isArray(projected.yards)) throw Error('Invalid tier projection');
   const tiers = new Map(projected.yards.filter(y => y && typeof y.id === 'string' && ['free','participating','preferred'].includes(y.tier)).map(y => [y.id,y.tier]));
-  for (const yard of input) if (tiers.has(yard.id)) yard.tier = tiers.get(yard.id);
+  const declined = new Set(projected.yards.filter(y => y && y.approved === false).map(y => y.id));
+  for (let i = input.length - 1; i >= 0; i--) {
+    if (declined.has(input[i].id)) input.splice(i, 1);
+    else if (tiers.has(input[i].id)) input[i].tier = tiers.get(input[i].id);
+  }
   console.log('Applied live USLN tier projection for', tiers.size, 'canonical yard IDs');
 }
 const dist = 'dist';
