@@ -6,7 +6,7 @@ export function QuoteLeadForm(){
   const [step,setStep]=useState(1);
   const [busy,setBusy]=useState(false);
   const [status,setStatus]=useState('');
-  const [values,setValues]=useState<Record<string,string>>({});
+  const [values,setValues]=useState<Record<string,string>>(()=>{const p=new URLSearchParams(window.location.search);return {partType:p.get('part')||'',make:p.get('make')||'',model:p.get('model')||'',year:p.get('year')||''};});
   const set=(key:string,value:string)=>setValues(old=>({...old,[key]:value}));
   const field=(label:string,key:string,type='text',required=true,options?:string[])=> <label key={key}>{label}{options?<select required={required} value={values[key]||''} onChange={e=>set(key,e.target.value)}><option value="">Select {label.toLowerCase()}</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select>:<input required={required} type={type} value={values[key]||''} onChange={e=>set(key,e.target.value)} maxLength={key==='vin'?17:120}/>}</label>;
   const submit=async(e:React.FormEvent<HTMLFormElement>)=>{
