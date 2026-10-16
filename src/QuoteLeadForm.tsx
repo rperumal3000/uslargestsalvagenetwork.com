@@ -31,10 +31,12 @@ export function QuoteLeadForm(){
   const [turnstileToken,setTurnstileToken]=useState('');
   const [status,setStatus]=useState('');
   const [values,setValues]=useState<Record<string,string>>(()=>{const p=new URLSearchParams(window.location.search);return {partType:p.get('part')||'',make:p.get('make')||'',model:p.get('model')||'',year:p.get('year')||''};});
-  const set=(key:string,value:string)=>setValues(old=>({...old,[key]:value,...(key==='make'?{model:''}:{})}));
+  const set=(key:string,value:string)=>{setStatus('');setValues(old=>({...old,[key]:value,...(key==='make'?{model:''}:{})}));};
   const field=(label:string,key:string,type='text',required=true,options?:string[])=> <label key={key}>{label}{options?<select required={required} value={values[key]||''} onChange={e=>set(key,e.target.value)}><option value="">Select {key==='partType'?'part':label.toLowerCase()}</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select>:<input required={required} type={type} value={values[key]||''} onChange={e=>set(key,e.target.value)} maxLength={key==='vin'?17:120}/>}</label>;
   const submit=async(e:React.FormEvent<HTMLFormElement>)=>{
     e.preventDefault();
+    if(!/^\\d{5}$/.test(values.zip||'')){setStatus('Enter a valid 5-digit US delivery ZIP.');return;}
+    if(values.vin && (values.vin.length<11||values.vin.length>17)){setStatus('VIN must be 11 to 17 characters.');return;}
     if(turnstileSiteKey&&!turnstileToken){setStatus('Complete security verification first.');return;}
     setStatus('');setBusy(true);
     try{
