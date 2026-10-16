@@ -19,3 +19,15 @@ Semantic versions, version-prefixed commits, focused pull requests, README and C
 
 ## Important
 Public directory entries are only published after verified permitted-source import. Do not place synthetic yard names in production. Free, Participating and Preferred tiers are derived from validated directory records, PO participation events and paid/owned-yard status respectively. Subscription checkout is not live yet.
+
+## Release 1/2 implementation status (October 2026)
+- Directory, section 4–6 editorial catalogs, quote forms, approved-yard importer, canonical state/city/yard SEO generation, dynamic public tier display, and build-time tier reconciliation are implemented.
+- Owner/authorized-representative listing requests are collected by `POST /api/listing-request` and sent to staff for manual approval only. Requests never create public directory entries.
+- Quote and listing intake use Cloudflare Turnstile when both public site key and server secret are configured. Configure matching `VITE_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
+- CI verifies TypeScript/Vite build and the tier/signature test suites. A scheduled Cloudflare deployment hook can refresh SEO tier pages daily after activation.
+- Backend PilotCore contains protected canonical yard seeding, supplier identity mapping, participation receiver, outbox and signed delivery worker, all disabled by default until reviewed and configured.
+- Detailed launch steps: [Release 2 activation](docs/RELEASE_2_ACTIVATION.md).
+
+**Not auto-provisioned:** verified third-party yard data, DNS/Cloudflare accounts, Resend sender verification, Turnstile credentials, backend migrations and production worker schedules. No unverified business is published.
+
+**Not part of the directory release:** paid subscription checkout, payment processing, and fully automated tenant provisioning. Those are independent commercial integrations.
