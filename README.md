@@ -6,10 +6,13 @@ USLN public salvage yard directory and SalvagePilot subscription storefront.
 React + TypeScript + Vite + Lucide React; Cloudflare Pages static hosting. PilotCore/FastAPI on Render owns private operations, billing and tenant provisioning. PostgreSQL is the system of record.
 
 ## Development
-`npm install && npm run dev`; `npm run build` outputs `dist/`.
+`npm install && npm run dev`; `npm run build` outputs `dist/` and generates crawlable directory state/city/yard HTML pages plus sitemap.xml.
 
 ## Import verified yards
-`node scripts/import-yards.mjs <path-to-approved-yards.json>`; review `reports/directory-import-report.json`. Each input record requires `approvedForPublication: true`. Runbook: `docs/YARD_IMPORT_RUNBOOK.md`. The import generates `src/data/yards.generated.json` consumed directly by the yard search UI. No source yards have yet been approved or loaded.
+`node scripts/import-yards.mjs <path-to-approved-yards.json>`; review `reports/directory-import-report.json`. Each input record requires `approvedForPublication: true`. Runbook: `docs/YARD_IMPORT_RUNBOOK.md`. The import generates `src/data/yards.generated.json` consumed directly by the yard search UI and static SEO generator. No source yards have yet been approved or loaded.
+
+## SEO publishing
+`node scripts/generate-seo.mjs` runs after the Vite build. It generates static country/state/city/yard URL paths and a sitemap for approved imported yards. Existing canonical URLs use www.uslargestsalvagenetwork.com. Avoid duplicate names by including a stable ID in yard URLs. No fictitious listings are generated.
 
 ## Release process
 Semantic versions, version-prefixed commits, focused pull requests, README and CHANGELOG updates, build verification, Cloudflare Pages production verification.
