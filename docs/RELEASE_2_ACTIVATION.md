@@ -48,3 +48,6 @@ Never put server-only keys or private purchase orders into the Vite bundle or di
 - Purchase order and supplier details remain private to PilotCore.
 - Checkout, payment collection, and automated tenant provisioning are separate commercial integrations and are not activated by the directory release.
 - Backend permissions, HMAC, replay protection and migration tests must pass before private event processing is enabled.
+
+## Private operator directory review screen
+SalvagePilot already includes a USLN Supplier Identity Review page. Platform super admins can now inspect canonical directory IDs and review Preferred listing eligibility in that same screen. The corresponding routes are `GET /api/v1/internal/usln/mappings/directory` and `POST /api/v1/internal/usln/mappings/directory/preferred`. Review requires a substantive evidence note and does not erase prior qualifying PO participation. `USLN_MAPPING_ADMIN_ENABLED` must remain disabled until migrations, approved yard IDs, and operator access are validated. Rebuild public SEO pages after effective tier changes.
