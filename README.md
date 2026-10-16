@@ -8,6 +8,9 @@ React + TypeScript + Vite + Lucide React; Cloudflare Pages static hosting. Pilot
 ## Development
 `npm install && npm run dev`; `npm run build` outputs `dist/`.
 
+## Import verified yards
+`node scripts/import-yards.mjs <path-to-approved-yards.json>`; review `reports/directory-import-report.json`. Each input record requires `approvedForPublication: true`. Runbook: `docs/YARD_IMPORT_RUNBOOK.md`. The import generates `src/data/yards.generated.json` consumed directly by the yard search UI. No source yards have yet been approved or loaded.
+
 ## Release process
 Semantic versions, version-prefixed commits, focused pull requests, README and CHANGELOG updates, build verification, Cloudflare Pages production verification.
 
