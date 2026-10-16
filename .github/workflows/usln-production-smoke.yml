@@ -1,0 +1,22 @@
+name: USLN production smoke check
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: HTTPS origin to check (Cloudflare preview or production)
+        required: true
+        default: https://www.uslargestsalvagenetwork.com
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check public pages without submitting leads
+        env:
+          USLN_SMOKE_URL: ${{ inputs.site_url }}
+        run: node scripts/smoke-production.mjs
