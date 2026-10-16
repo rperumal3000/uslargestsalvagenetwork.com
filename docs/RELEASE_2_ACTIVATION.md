@@ -59,3 +59,11 @@ The existing SalvagePilot USLN supplier mapping screen includes a Pending Busine
 To activate, run Alembic migrations, set `USLN_LISTING_REVIEW_ENABLED=true` and a random 32+-byte `USLN_LISTING_INTAKE_KEY` on the private backend. Set Cloudflare Pages server-only `USLN_PRIVATE_API_URL` and the matching `USLN_LISTING_INTAKE_KEY`. Do not prefix it with `VITE_`, do not expose the key to the browser, and verify that all intake requests are sent only to the trusted private API. Run the backend unit tests and test manual intake, approval, rejection and forbidden access.
 
 Email delivery still uses Resend; durable queue forwarding is available only when the two Cloudflare settings are configured. Never treat an unverified listing-request approval as publication authorization.
+
+## Launch-first path: website before nationwide directory population
+1. Verify the `USLN build and directory tests` GitHub Actions workflow has a green run on `main`. No passing run has been independently confirmed by the connector.
+2. Connect this repository to Cloudflare Pages: production branch `main`, build command `npm run build`, output directory `dist`, root `/`. Keep `USLN_BUILD_API_BASE` and `VITE_USLN_PUBLIC_API_BASE` unset until backend public tiers are ready.
+3. Attach and verify `www.uslargestsalvagenetwork.com` and HTTPS in the Cloudflare dashboard. Confirm root-domain redirect using the configured DNS/Pages rules; do not infer the domain is live from GitHub commits.
+4. Set the verified `USLN_LEAD_FROM` and server-only `RESEND_API_KEY`. Set matching `VITE_TURNSTILE_SITE_KEY` and server-only `TURNSTILE_SECRET_KEY` for spam protection. Test real quotes only in a controlled launch test.
+5. In GitHub Actions, manually run `USLN production smoke check` with the production or preview HTTPS origin. It performs read-only checks for `/`, `/privacy.html`, `/yards/`, `/sitemap.xml` and does not send leads. An empty approved directory is legitimate at initial website launch; never add fictitious yards to make pages look populated.
+6. Once the public website and quote form are verified, activate the private listing review queue, real yard imports and dynamic tiers in the separate Release 2 steps above. Do not enable purchase-order dispatch until backend migrations and signed receipt have passed staging tests.
