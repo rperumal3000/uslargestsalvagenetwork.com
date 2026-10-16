@@ -21,5 +21,5 @@ for(const [index,row] of [...florida,...national].entries()){
 fs.mkdirSync('reports',{recursive:true});
 fs.writeFileSync('reports/national-merge-report.json',JSON.stringify({florida:florida.length,national:national.length,unique:byKey.size,duplicates,errors},null,2));
 if(errors.length)throw Error(errors.length+' invalid input entries; no output replaced');
-fs.writeFileSync('reports/national-merged-source.json',JSON.stringify([...byKey.values()],null,2)+'\n');
+fs.writeFileSync('data/all-free-yards.json',JSON.stringify([...byKey.values()],null,2)+'\n');
 console.log('Prepared',byKey.size,'unique free yards; duplicate entries:',duplicates.length);
