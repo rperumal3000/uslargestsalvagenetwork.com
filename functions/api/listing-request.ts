@@ -1,5 +1,5 @@
 /** Manual-review-only new yard/claim intake. Never publishes user submissions. */
-interface Env { RESEND_API_KEY?:string; USLN_LEAD_FROM?:string; }
+interface Env { RESEND_API_KEY?:string; USLN_LEAD_FROM?:string; TURNSTILE_SECRET_KEY?:string; }
 interface Context { request:Request; env:Env; }
 const recipient='sales3@bigskysalvage.com';
 const json=(payload:object,status=200)=>new Response(JSON.stringify(payload),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
@@ -23,6 +23,18 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   if(!['owner','authorized-representative'].includes(clean(payload.relationship)))return json({error:'Authorized contact required'},422);
   if(payload.consent!==true)return json({error:'Consent required'},422);
   if(!env.RESEND_API_KEY||!env.USLN_LEAD_FROM)return json({error:'Listing intake is not configured'},503);
+  if(env.TURNSTILE_SECRET_KEY){
+    const token=clean(payload.turnstileToken,2048);
+    if(!token)return json({error:'Verification required'},403);
+    const verified=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({secret:env.TURNSTILE_SECRET_KEY,response:token,remoteip:request.headers.get('CF-Connecting-IP')||undefined}),
+    }).catch(()=>null);
+    if(!verified?.ok)return json({error:'Verification unavailable'},503);
+    const result=await verified.json() as {success?:boolean};
+    if(!result.success)return json({error:'Verification failed'},403);
+  }
   const fields=[...keys,'businessWebsite','yardAddress','notes'];
   const body='Review manually. Do NOT auto-publish; validate business and publication rights.\n\n'
     + fields.map(key=>key+': '+clean(payload[key],key==='notes'?2000:350)).join('\n');
