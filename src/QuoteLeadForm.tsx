@@ -1,0 +1,23 @@
+import React,{useState} from 'react';
+
+const parts=['Engine','Transmission','ABS Module','Transfer Case','Axle Assembly','Airbag','Steering Column','Driveshaft','Door','Bumper','Other'];
+const currentYear=new Date().getFullYear()+1;
+export function QuoteLeadForm(){
+  const [step,setStep]=useState(1);
+  const [busy,setBusy]=useState(false);
+  const [status,setStatus]=useState('');
+  const [values,setValues]=useState<Record<string,string>>({});
+  const set=(key:string,value:string)=>setValues(old=>({...old,[key]:value}));
+  const field=(label:string,key:string,type='text',required=true,options?:string[])=> <label key={key}>{label}{options?<select required={required} value={values[key]||''} onChange={e=>set(key,e.target.value)}><option value="">Select {label.toLowerCase()}</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select>:<input required={required} type={type} value={values[key]||''} onChange={e=>set(key,e.target.value)} maxLength={key==='vin'?17:120}/>}</label>;
+  const submit=async(e:React.FormEvent<HTMLFormElement>)=>{
+    e.preventDefault();
+    setStatus('');setBusy(true);
+    try{
+      const response=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,website:values.website||'',landingPage:window.location.pathname,submittedAt:new Date().toISOString()})});
+      if(!response.ok)throw new Error('Submission is currently unavailable. Please email leads@uslargestsalvagenetwork.com.');
+      setStatus('Your quote request was received. We will contact you about your part request.');setValues({});setStep(1);
+    }catch(err){setStatus(err instanceof Error?err.message:'Unable to send request. Please try again.');}
+    finally{setBusy(false);}
+  };
+  return <section id="quote" className="lead-section"><div className="lead-intro"><div className="eyebrow dark">FREE USED PARTS QUOTE</div><h2>Find the right used auto part</h2><p>Tell us about your vehicle and the part you need. Our parts team will follow up with availability and a quote.</p></div><form className="lead-form" onSubmit={submit}><div className="lead-step">Step {step} of 2</div><label className="lead-hp" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={values.website||''} onChange={e=>set('website',e.target.value)}/></label>{step===1?<><div className="lead-fields">{field('Part needed','partType','text',true,parts)}{field('Make','make')}{field('Model','model')}{field('Model year','year','text',true,Array.from({length:45},(_,i)=>String(currentYear-i)))}</div><button type="button" className="cta lead-submit" onClick={()=>{if(values.partType&&values.make?.trim()&&values.model?.trim()&&values.year)setStep(2);else setStatus('Enter the part, make, model, and year to continue.')}}>Continue</button></>:<><p className="lead-summary">{values.year} {values.make} {values.model} — {values.partType}</p><div className="lead-fields">{field('First name','firstName')}{field('Last name','lastName')}{field('Phone','phone','tel')}{field('Email','email','email')}{field('Delivery ZIP','zip')}{field('VIN (optional)','vin','text',false)}<label className="lead-wide">Additional details<textarea value={values.notes||''} onChange={e=>set('notes',e.target.value)} maxLength={2000} rows={3}/></label></div><div className="lead-actions"><button className="cta lead-submit" disabled={busy} type="submit">{busy?'Sending…':'Get price & availability'}</button><button className="lead-back" type="button" onClick={()=>{setStep(1);setStatus('')}}>Back</button></div><small>By submitting, you agree that USLN may contact you about this request. No purchase is required.</small></>}<p className="lead-status" role="status" aria-live="polite">{status}</p></form></section>;
+}
