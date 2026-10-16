@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import{createRoot}from'react-dom/client';
 import{Search,MapPin,Warehouse,ShieldCheck,Star,ExternalLink,ArrowRight}from'lucide-react';
 import{yards,type ListingTier,type Yard}from './data/yards';
-import {businesses,type BusinessCategory} from './data/businesses';
+import {businesses} from './data/businesses';
 import './styles.css';
 function App(){
 const[query,setQuery]=useState('');
