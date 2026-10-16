@@ -1,0 +1,24 @@
+name: USLN build and directory tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test publication and participation projection
+        run: node --test scripts/project-listing-tiers.test.mjs server/participation-verification.test.mjs
+      - name: Build Vite and SEO pages
+        run: npm run build
+      - name: Verify generated sitemap
+        run: test -s dist/sitemap.xml
