@@ -35,24 +35,30 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
     const result=await verified.json() as {success?:boolean};
     if(!result.success)return json({error:'Verification failed'},403);
   }
-  const fields=[...keys,'businessWebsite','yardAddress','notes'];
-  const body='Review manually. Do NOT auto-publish; validate business and publication rights.\n\n'
-    + fields.map(key=>key+': '+clean(payload[key],key==='notes'?2000:350)).join('\n');
-  const outgoing=await fetch('https://api.resend.com/emails',{
-    method:'POST',
-    headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},
-    body:JSON.stringify({from:env.USLN_LEAD_FROM,to:[recipient],reply_to:clean(payload.email),subject:'USLN yard listing review - '+clean(payload.businessName),text:body}),
-  }).catch(()=>null);
-  if(!outgoing?.ok)return json({error:'Unable to submit listing request'},502);
-  // Store in PilotCore's durable queue before confirming submission when configured.
-  if(env.USLN_PRIVATE_API_URL || env.USLN_LISTING_INTAKE_KEY){
+  // Persist first. Email is a best-effort notification; it must not be
+  // mistaken for the durable staff review queue.
+  const durableQueueConfigured=Boolean(env.USLN_PRIVATE_API_URL || env.USLN_LISTING_INTAKE_KEY);
+  if(durableQueueConfigured){
     if(!env.USLN_PRIVATE_API_URL?.startsWith('https://') || !env.USLN_LISTING_INTAKE_KEY || env.USLN_LISTING_INTAKE_KEY.length<32)
       return json({error:'Review queue is not configured'},503);
-    const persisted=await fetch(env.USLN_PRIVATE_API_URL.replace(/\\/$/,'')+'/api/v1/internal/usln/listing-intake',{
+    const backend=new URL(env.USLN_PRIVATE_API_URL);
+    if(backend.username || backend.password || backend.search || backend.hash)
+      return json({error:'Invalid private API URL'},503);
+    const endpoint=backend.origin+backend.pathname.replace(/\/$/,'')+'/api/v1/internal/usln/listing-intake';
+    const persisted=await fetch(endpoint,{
       method:'POST',headers:{'Content-Type':'application/json','X-USLN-Intake-Key':env.USLN_LISTING_INTAKE_KEY},
       body:JSON.stringify(payload),
     }).catch(()=>null);
     if(!persisted?.ok)return json({error:'Unable to record listing for review'},502);
   }
+  const fields=[...keys,'businessWebsite','yardAddress','notes'];
+  const body='Manual review required; do not auto-publish.\\n\\n'
+    + fields.map(key=>key+': '+clean(payload[key],key==='notes'?2000:350)).join('\\n');
+  const outgoing=await fetch('https://api.resend.com/emails',{
+    method:'POST',
+    headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({from:env.USLN_LEAD_FROM,to:[recipient],reply_to:clean(payload.email),subject:'USLN yard listing review - '+clean(payload.businessName),text:body}),
+  }).catch(()=>null);
+  if(!outgoing?.ok && !durableQueueConfigured)return json({error:'Unable to submit listing request'},502);
   return json({received:true,reviewRequired:true});
 }
