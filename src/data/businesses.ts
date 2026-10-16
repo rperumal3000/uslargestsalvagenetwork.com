@@ -1,5 +1,5 @@
 /** Editorial starter catalog. No asserted revenue/sales ranking or affiliation. */
-export type BusinessCategory = 'reseller' | 'network' | 'directory';
+export type BusinessCategory = 'reseller' | 'network' | 'directory' | 'supplier';
 export interface BusinessListing { name:string; url:string; description:string; category:BusinessCategory; }
 export const businesses:BusinessListing[] = [
   {name:'LKQ Online',url:'https://www.ebay.com/str/LKQonline',description:'Online storefront for recycled automotive parts',category:'reseller'},
@@ -19,5 +19,11 @@ export const businesses:BusinessListing[] = [
   {name:'PartsHotlines',url:'https://www.partshotlines.com',description:'Used auto parts locator and participating yard inventory search',category:'directory'},
   {name:'Row52',url:'https://www.row52.com',description:'Search tools for self-service auto recycling inventory and yards',category:'directory'},
   {name:'HollanderParts',url:'https://www.hollanderparts.com',description:'Recycled parts locating network',category:'directory'},
-  {name:'Junkyards Near Me',url:'https://www.junkyardsnearme.com',description:'Online salvage yard discovery resource',category:'directory'}
+  {name:'Junkyard Atlas',url:'https://junkyardatlas.com/',description:'Independent online resource for finding salvage yards and junkyards; website availability may vary',category:'directory'},
+  {name:'Junkyards Near Me',url:'https://www.junkyardsnearme.com',description:'Online salvage yard discovery resource',category:'directory'},
+  {name:'Magna International',url:'https://www.magna.com',description:'Original-equipment automotive components and systems manufacturer; featured in a historical supplier ranking',category:'supplier'},
+  {name:'ZF',url:'https://www.zf.com',description:'Original-equipment driveline, chassis and vehicle technologies supplier',category:'supplier'},
+  {name:'Continental',url:'https://www.continental.com',description:'Original-equipment automotive systems and tire supplier',category:'supplier'},
+  {name:'DENSO',url:'https://www.denso.com',description:'Original-equipment automotive technology and components supplier',category:'supplier'},
+  {name:'Bosch',url:'https://www.bosch.com',description:'Automotive systems and component manufacturer serving vehicle makers',category:'supplier'}
 ];
