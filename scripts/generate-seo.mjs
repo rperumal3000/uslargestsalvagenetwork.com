@@ -3,6 +3,18 @@ import path from 'node:path';
 
 const site = 'https://www.uslargestsalvagenetwork.com';
 const input = JSON.parse(fs.readFileSync('src/data/yards.generated.json','utf8'));
+if (process.env.USLN_BUILD_API_BASE) {
+  const base = process.env.USLN_BUILD_API_BASE.replace(/\\/$/, '');
+  const parsed = new URL(base);
+  if (parsed.protocol !== 'https:') throw Error('USLN_BUILD_API_BASE must use HTTPS');
+  const response = await fetch(base + '/api/v1/public/usln/listing-tiers', { signal: AbortSignal.timeout(12000) });
+  if (!response.ok) throw Error('Public tier projection unavailable during SEO build: ' + response.status);
+  const projected = await response.json();
+  if (!Array.isArray(projected.yards)) throw Error('Invalid tier projection');
+  const tiers = new Map(projected.yards.filter(y => y && typeof y.id === 'string' && ['free','participating','preferred'].includes(y.tier)).map(y => [y.id,y.tier]));
+  for (const yard of input) if (tiers.has(yard.id)) yard.tier = tiers.get(yard.id);
+  console.log('Applied live USLN tier projection for', tiers.size, 'canonical yard IDs');
+}
 const dist = 'dist';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const slug = value => String(value).trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
