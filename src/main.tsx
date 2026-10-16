@@ -12,7 +12,7 @@ useEffect(()=>{
   const controller=new AbortController();
   const refresh=async()=>{
     try{
-      const response=await fetch(base.replace(/\\/$/,'')+'/api/v1/public/usln/listing-tiers',{signal:controller.signal});
+      const response=await fetch(base.replace(/\/$/,'')+'/api/v1/public/usln/listing-tiers',{signal:controller.signal});
       if(!response.ok)return;
       const payload=await response.json() as {yards?:{id:string;tier:ListingTier}[]};
       if(!Array.isArray(payload.yards))return;
