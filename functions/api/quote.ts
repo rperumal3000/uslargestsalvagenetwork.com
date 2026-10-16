@@ -14,7 +14,7 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   const required=['partType','make','model','year','firstName','lastName','phone','email','zip'];
   if(required.some(k=>!clean(payload[k])))return json({error:'Missing required fields'},400);
   if(!/^\S+@\S+\.\S+$/.test(clean(payload.email))||!/^\d{5}$/.test(clean(payload.zip)))return json({error:'Invalid contact details'},400);
-  if(!env.RESEND_API_KEY||!env.USLN_LEAD_FROM)return json({error:'Lead email service not configured'},503);
+
   // Production bot gate. Allow explicitly unconfigured development previews, but
   // require Turnstile in production when the secret is configured.
   if(env.TURNSTILE_SECRET_KEY){
@@ -29,9 +29,33 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
     const result=await verify.json() as {success?:boolean};
     if(!result.success)return json({error:'Verification failed'},403);
   }
-  const fields=['partType','make','model','year','firstName','lastName','phone','email','zip','vin','notes','landingPage','submittedAt'];
-  const body=fields.map(k=>k+': '+clean(payload[k],k==='notes'?2000:220)).join('\n');
-  const outgoing=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:env.USLN_LEAD_FROM,to:[recipient],subject:'USLN used parts quote - '+clean(payload.year)+' '+clean(payload.make)+' '+clean(payload.model),text:body,reply_to:clean(payload.email)})}).catch(()=>null);
-  if(!outgoing?.ok)return json({error:'Unable to deliver request'},502);
-  return json({received:true});
+  // Use SalvagePilot as the durable source of truth. Email is controlled
+  // by the site's Google Ads Form configuration in SalvagePilot administration.
+  const host=new URL(request.url).hostname.toLowerCase();
+  const allowed=['uslargestsalvagenetwork.com','www.uslargestsalvagenetwork.com','uslargestsalvagenetwork-com.pages.dev'];
+  if(!allowed.includes(host))return json({error:'Unrecognized yard domain'},403);
+  const siteUrl=host==='uslargestsalvagenetwork-com.pages.dev'
+    ? 'https://www.uslargestsalvagenetwork.com' : 'https://'+host;
+  const safe=(key:string,max=180)=>clean(payload[key],max);
+  const data={
+    site_url:siteUrl,
+    form_name:'Main Contact',
+    source:'Website',
+    contact_name:(safe('firstName')+' '+safe('lastName')).trim(),
+    contact_email:safe('email'),
+    contact_phone:safe('phone'),
+    landing_page:safe('landingPage',500),
+    message:'Need '+[safe('year'),safe('make'),safe('model'),safe('partType')].join(' '),
+    business_data:{
+      year:safe('year'),make:safe('make'),model:safe('model'),part_type:safe('partType'),
+      vin:safe('vin'),delivery_zip:safe('zip'),notes:safe('notes',2000),
+      landing_page_url:siteUrl+safe('landingPage',500)
+    }
+  };
+  const target='https://api.salvagepilot.com/api/leads';
+  const response=await fetch(target,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>null);
+  if(!response?.ok)return json({error:'SalvagePilot could not store the request. Confirm this domain has an active Main Contact form.'},502);
+  const result=await response.json() as {success?:boolean;lead_id?:string};
+  if(result.success!==true || !result.lead_id)return json({error:'Lead persistence was not confirmed'},502);
+  return json({received:true,leadId:result.lead_id});
 }
