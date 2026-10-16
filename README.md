@@ -1,0 +1,15 @@
+# US Largest Salvage Network
+
+USLN public salvage yard directory and SalvagePilot subscription storefront.
+
+## Standard stack
+React + TypeScript + Vite + Lucide React; Cloudflare Pages static hosting. PilotCore/FastAPI on Render owns private operations, billing and tenant provisioning. PostgreSQL is the system of record.
+
+## Development
+`npm install && npm run dev`; `npm run build` outputs `dist/`.
+
+## Release process
+Semantic versions, version-prefixed commits, focused pull requests, README and CHANGELOG updates, build verification, Cloudflare Pages production verification.
+
+## Important
+Public directory entries are only published after verified permitted-source import. Do not place synthetic yard names in production. Free, Participating and Preferred tiers are derived from validated directory records, PO participation events and paid/owned-yard status respectively. Subscription checkout is not live yet.
