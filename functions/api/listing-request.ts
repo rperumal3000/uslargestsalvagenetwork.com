@@ -18,14 +18,14 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   if(clean(payload.websiteTrap))return json({received:true});
   const keys=['businessName','city','state','country','contactName','email','phone','relationship'];
   if(keys.some(key=>!clean(payload[key])))return json({error:'Complete all required fields'},400);
-  if(!/^\\S+@\\S+\\.\\S+$/.test(clean(payload.email)))return json({error:'Invalid email'},422);
+  if(!/^\S+@\S+\.\S+$/.test(clean(payload.email)))return json({error:'Invalid email'},422);
   if(!['US','CA'].includes(clean(payload.country)))return json({error:'Invalid country'},422);
   if(!['owner','authorized-representative'].includes(clean(payload.relationship)))return json({error:'Authorized contact required'},422);
   if(payload.consent!==true)return json({error:'Consent required'},422);
   if(!env.RESEND_API_KEY||!env.USLN_LEAD_FROM)return json({error:'Listing intake is not configured'},503);
   const fields=[...keys,'businessWebsite','yardAddress','notes'];
-  const body='Review manually. Do NOT auto-publish; validate business and publication rights.\\n\\n'
-    + fields.map(key=>key+': '+clean(payload[key],key==='notes'?2000:350)).join('\\n');
+  const body='Review manually. Do NOT auto-publish; validate business and publication rights.\n\n'
+    + fields.map(key=>key+': '+clean(payload[key],key==='notes'?2000:350)).join('\n');
   const outgoing=await fetch('https://api.resend.com/emails',{
     method:'POST',
     headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},
