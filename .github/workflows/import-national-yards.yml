@@ -1,5 +1,9 @@
 name: Import national free yards
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-national-yards.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 8 1 * *'
