@@ -9,6 +9,7 @@ const clean=s=>String(s??'').trim().replace(/\s+/g,' ');
 const slug=s=>clean(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const seen=new Map(); const duplicates=[];const errors=[];
 for(const [index,entry] of data.entries()){
+ if(!entry || typeof entry!=='object' || Array.isArray(entry)){errors.push({row:index+1,reason:'Invalid record'});continue;}
  const name=clean(entry.name),city=clean(entry.city),state=clean(entry.state).toUpperCase(),country=clean(entry.country||'US').toUpperCase();
  if(!name||!city||!state||!['US','CA'].includes(country)){errors.push({row:index+1,reason:'Missing name/city/state or invalid country'});continue;}
  if(entry.approvedForPublication!==true){errors.push({row:index+1,reason:'Not approved for publication'});continue;}
