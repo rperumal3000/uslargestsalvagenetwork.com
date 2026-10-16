@@ -22,6 +22,10 @@ for(const [index,entry] of data.entries()){
 }
 const yards=[...seen.values()].sort((a,b)=>a.name.localeCompare(b.name));
 const output=path.join('src','data','yards.generated.json');
+if(errors.length){
+ console.error('Import rejected; existing dataset preserved');
+ process.exit(1);
+}
 fs.mkdirSync(path.dirname(output),{recursive:true});
 fs.writeFileSync(output,JSON.stringify(yards,null,2)+'\n');
 fs.mkdirSync('reports',{recursive:true});
