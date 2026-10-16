@@ -10,3 +10,12 @@
 .empty-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 .empty-actions .cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 @media(max-width:740px){.site-header + .wrap .lead-section{margin:16px 0 24px}.empty-actions{flex-direction:column;align-items:center}}
+
+/* Big Sky-inspired quote structure, scoped to USLN and its own lead endpoint. */
+.bigsky-quote{border-radius:20px;box-shadow:0 18px 45px rgba(11,41,56,.10)}
+.bigsky-form-heading h2{font-size:clamp(1.65rem,2.7vw,2.1rem);margin:8px 0}
+.bigsky-form-heading p{color:#536f80;margin:6px 0 20px;line-height:1.55}
+.bigsky-quote .lead-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bigsky-quote .lead-fields input,.bigsky-quote .lead-fields select,.bigsky-quote .lead-fields textarea{width:100%;min-height:50px;border-radius:11px}
+.bigsky-quote .lead-submit{width:100%;min-height:50px;font-weight:800}
+@media(max-width:740px){.bigsky-quote .lead-fields{grid-template-columns:1fr}}
