@@ -1,0 +1,926 @@
+[
+  {
+    "name": "2nd Chance Salvage",
+    "city": "Fort Pierce",
+    "state": "FL",
+    "country": "US",
+    "website": "https://2ndchancesalvage.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "863 buys junk cars",
+    "city": "Winter Haven",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "A & A Auto Recycling",
+    "city": "Bradenton",
+    "state": "FL",
+    "country": "US",
+    "website": "https://aaautorecycling.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "A1 Junkyard Inc",
+    "city": "Jacksonville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "AA Auto Salvage & Recycling LLC",
+    "city": "Defuniak Springs",
+    "state": "FL",
+    "country": "US",
+    "website": "https://aaautosalvage.net/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "ABC Auto Salvage",
+    "city": "Bithlo",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Al Buys Junk Cars",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.albuysjunkcars.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Alex's Wrecking & Auto",
+    "city": "Key West",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Alford's Used Cars & Salvage Dealers",
+    "city": "Jacksonville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "All Auto Salvage Inc",
+    "city": "Titusville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "All Car Buys",
+    "city": "Polk City",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.allcarbuys.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "All Car Buys",
+    "city": "Kissimmee",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.allcarbuys.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "All Car Buys",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.allcarbuys.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Auto Parts Pros",
+    "city": "Lakeland",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.AutoPartsPros.com",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "B & S Auto Salvage",
+    "city": "Wildwood",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.bsautoandtrucksalvage.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Ben Truck Parts",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.bentruckparts.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Brandon Auto Salvage",
+    "city": "Valrico",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.brandonauto.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "BRK-NPAautoparts",
+    "city": "Jacksonville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Bronco Auto Salvage",
+    "city": "Wimauma",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Budget U Pull It BARTOW",
+    "city": "Bartow",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.budgetupullitbartow.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Butler Auto Recycling",
+    "city": "Pensacola",
+    "state": "FL",
+    "country": "US",
+    "website": "https://butlerautorecycling.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "C F Core",
+    "city": "Lakeland",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Cash for Junk Cars St. Petersburg FL",
+    "city": "St. Petersburg",
+    "state": "FL",
+    "country": "US",
+    "website": "https://cashforjunkcarsstpetersburgfl.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Central Florida Auto Recycling",
+    "city": "Mascotte",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Central Florida Pick & Pay",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "website": "https://centralfloridapickandpay.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Counselman Automotive Recycling, LLC - Panama City",
+    "city": "Panama City",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.counselmanauto.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Cuate Services LLC",
+    "city": "Apopka",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Dover Auto Parts",
+    "city": "Dover",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Eagle Motorcycle Salvage",
+    "city": "St. Petersburg",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Eman Auto Sales",
+    "city": "Holly Hill",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "EPIC AUTO SALVAGE (Formerly Buy Rite)",
+    "city": "Auburndale",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Faye Buys Junk Cars",
+    "city": "Pensacola",
+    "state": "FL",
+    "country": "US",
+    "website": "https://fayebuysjunkcars.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Florida Boat Recovery",
+    "city": "Punta Gorda",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Game Over Automotive Removal",
+    "city": "Port Charlotte",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Great Lakes Trucking And Sales",
+    "city": "Polk City",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Gulf Coast Auto Salvage Inc",
+    "city": "Englewood",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Harts Wholesale & Salvage",
+    "city": "Mayo",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Holland's Auto Parts",
+    "city": "Hollister",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Indian River U-Pull-It",
+    "city": "Vero Beach",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Insurance Salvage Solutions",
+    "city": "Jacksonville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "J & J AUTO RECYCLERS OF BRADENTON & SARASOTA FLORIDA",
+    "city": "Bradenton",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Junk Cars Orlando Florida",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Kikers U-Pull-It, Inc",
+    "city": "Pensacola",
+    "state": "FL",
+    "country": "US",
+    "website": "https://kikersupullit.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Kimmins Industrial Services",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Lady Lake Auto Salvage",
+    "city": "Lady Lake",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.ladylakeautos.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Landress Auto Wrecking",
+    "city": "Bonifay",
+    "state": "FL",
+    "country": "US",
+    "website": "http://landress.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Larry's Truck Salvage",
+    "city": "Tallahassee",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Longwood Cash For Junk Cars",
+    "city": "Longwood",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Mac's Auto Salvage",
+    "city": "Avon Park",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Mid-Florida Auto Salvage",
+    "city": "Mulberry",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.foxautopolk.com/midflorida-auto-salvage",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Mike",
+    "city": "Margate",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Mike Jones Salvage Yard",
+    "city": "Graceville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Money For Your Car Tangelo Park",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Orlando Auto Parts & Recycling",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "website": "https://recycler.car-part.com/OrlandoAutoSalesandRecycling",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "PARTACAR (TESLA OEM USED PARTS)",
+    "city": "Hollywood",
+    "state": "FL",
+    "country": "US",
+    "website": "https://partacar.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Perfect Parts Auto Salvage & Car Sales",
+    "city": "Ocala",
+    "state": "FL",
+    "country": "US",
+    "website": "http://perfectpartsauto.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Pick Your Part - Bradenton",
+    "city": "Bradenton",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.pyp.com/locations/fl/bradenton/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Pick Your Part - Clearwater",
+    "city": "Clearwater",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.pyp.com/locations/fl/clearwater/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Pick Your Part - Daytona",
+    "city": "Daytona Beach",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.pyp.com/locations/fl/daytona-beach/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Pick Your Part - Gainesville",
+    "city": "Gainesville",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.pyp.com/locations/fl/gainesville/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Pick Your Part - Largo",
+    "city": "Largo",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.pyp.com/locations/fl/largo/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Pick Your Part - Orlando",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.pyp.com/locations/fl/orlando/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Pick Your Part - Tampa",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.pyp.com/locations/fl/tampa/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Pick Your Part - West Palm",
+    "city": "West Palm Beach",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.pyp.com/locations/fl/west-palm-beach/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Plant City Auto Parts",
+    "city": "Plant City",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Plant City Auto Salvage",
+    "city": "Plant City",
+    "state": "FL",
+    "country": "US",
+    "website": "https://plantcityautosalvage.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Polk County Pick & Pay",
+    "city": "Lakeland",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Reutimann Automotive Recycling",
+    "city": "Dade City",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Rocco's New & Used Auto Parts",
+    "city": "West Palm Beach",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Sanford Auto Salvage",
+    "city": "Sanford",
+    "state": "FL",
+    "country": "US",
+    "website": "https://sanfordautosalvage.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Sapp Salvage",
+    "city": "Lake City",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Scrap It III/Bartow Auto Salvage",
+    "city": "Bartow",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "SellMyHoopty-Cash For Junk Cars Tampa",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.sellmyhoopty.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Signature Supply Inc",
+    "city": "Lakeland",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Smitty's Auto Inc",
+    "city": "Homosassa",
+    "state": "FL",
+    "country": "US",
+    "website": "https://smittysautoinc.weebly.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Southeast Chevy Parts",
+    "city": "Apopka",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.southeastchevyparts.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Southern Tractor Service and Salvage",
+    "city": "Davenport",
+    "state": "FL",
+    "country": "US",
+    "website": "https://southerntractor.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Steel Salvage",
+    "city": "St. Petersburg",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Stepp's Auto Parts",
+    "city": "San Antonio",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.steppsautoparts.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Strike Marine Salvage Sales, Inc.",
+    "city": "Fort Lauderdale",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.marinesalvagesale.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Taurus Metal Recycling",
+    "city": "Floral City",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "U-Pull-&-Pay Orlando",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.upullandpay.com/locations/florida/orlando/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "undergroundvwparts",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "US1 Used Auto Parts",
+    "city": "Miami",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.us1autoparts.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Van Horn's Auto Salvage",
+    "city": "Panama City",
+    "state": "FL",
+    "country": "US",
+    "website": "https://vhautosalvage.com/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Verns D&D Auto & Salvage",
+    "city": "Tarpon Springs",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Vicking Junk Car",
+    "city": "Wildwood",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Waltrip Salvage & Scrap",
+    "city": "High Springs",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Wayne's Junk Yard",
+    "city": "Bonifay",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "We Pay Top Dollar For Cars",
+    "city": "Melbourne",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "Webb's Auto Salvage",
+    "city": "Lakeland",
+    "state": "FL",
+    "country": "US",
+    "website": "https://webbs.com/locations/",
+    "verified": false,
+    "sourceUrl": "https://www.localautosalvage.com/Florida/"
+  },
+  {
+    "name": "AAAA Trucks & Vans Salvage",
+    "city": "Apopka",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Foster Services Incorporated",
+    "city": "Apopka",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Dagley Donald J",
+    "city": "Atlantic Beach",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Eastern Diesel & Auto Wrecker Service",
+    "city": "Bonifay",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "98 Auto Recyclers",
+    "city": "Brooksville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Anything And Everything Auto Inc",
+    "city": "Delray Beach",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Wilson Auto Sales & Salvage Inc",
+    "city": "Dover",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Carters Auto Recycling",
+    "city": "Floral City",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "A & E Auto Recycling Inc",
+    "city": "Fort Lauderdale",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "All Truck & Auto Recycling",
+    "city": "Fort Lauderdale",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Brothers Auto Wrecking",
+    "city": "Fort Lauderdale",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Dixie Auto Parts & Salvage",
+    "city": "Fort Lauderdale",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "M & L Auto Wrecking & Truck Parts",
+    "city": "Fort Lauderdale",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Relampago Used Auto Parts",
+    "city": "Hialeah",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "A & J Auto Salvage",
+    "city": "Homosassa",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "ABC Junkyard",
+    "city": "Jacksonville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "AutoTowing Transport & Salvage",
+    "city": "Jacksonville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "World Auto Center",
+    "city": "Jacksonville",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  },
+  {
+    "name": "Auto & Truck Electronics",
+    "city": "Lake Worth",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "sourceUrl": "https://www.partrequest.com/salvage_yards/in/florida"
+  }
+]
