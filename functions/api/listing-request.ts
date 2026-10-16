@@ -1,5 +1,5 @@
 /** Manual-review-only new yard/claim intake. Never publishes user submissions. */
-interface Env { RESEND_API_KEY?:string; USLN_LEAD_FROM?:string; TURNSTILE_SECRET_KEY?:string; }
+interface Env { RESEND_API_KEY?:string; USLN_LEAD_FROM?:string; TURNSTILE_SECRET_KEY?:string; USLN_PRIVATE_API_URL?:string; USLN_LISTING_INTAKE_KEY?:string; }
 interface Context { request:Request; env:Env; }
 const recipient='sales3@bigskysalvage.com';
 const json=(payload:object,status=200)=>new Response(JSON.stringify(payload),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
@@ -44,5 +44,15 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
     body:JSON.stringify({from:env.USLN_LEAD_FROM,to:[recipient],reply_to:clean(payload.email),subject:'USLN yard listing review - '+clean(payload.businessName),text:body}),
   }).catch(()=>null);
   if(!outgoing?.ok)return json({error:'Unable to submit listing request'},502);
+  // Store in PilotCore's durable queue before confirming submission when configured.
+  if(env.USLN_PRIVATE_API_URL || env.USLN_LISTING_INTAKE_KEY){
+    if(!env.USLN_PRIVATE_API_URL?.startsWith('https://') || !env.USLN_LISTING_INTAKE_KEY || env.USLN_LISTING_INTAKE_KEY.length<32)
+      return json({error:'Review queue is not configured'},503);
+    const persisted=await fetch(env.USLN_PRIVATE_API_URL.replace(/\\/$/,'')+'/api/v1/internal/usln/listing-intake',{
+      method:'POST',headers:{'Content-Type':'application/json','X-USLN-Intake-Key':env.USLN_LISTING_INTAKE_KEY},
+      body:JSON.stringify(payload),
+    }).catch(()=>null);
+    if(!persisted?.ok)return json({error:'Unable to record listing for review'},502);
+  }
   return json({received:true,reviewRequired:true});
 }
