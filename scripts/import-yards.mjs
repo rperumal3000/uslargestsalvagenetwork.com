@@ -22,9 +22,14 @@ for(const [index,entry] of data.entries()){
  seen.set(key,yard);
 }
 const yards=[...seen.values()].sort((a,b)=>a.name.localeCompare(b.name));
+if(yards.length===0 && process.env.USLN_ALLOW_EMPTY_IMPORT!=='1') errors.push({reason:'Zero publishable yards; set USLN_ALLOW_EMPTY_IMPORT=1 for an intentional empty directory release'});
 const output=path.join('src','data','yards.generated.json');
-fs.mkdirSync(path.dirname(output),{recursive:true});
-if(!errors.length) fs.writeFileSync(output,JSON.stringify(yards,null,2)+'\n');
+if(!errors.length){
+ fs.mkdirSync(path.dirname(output),{recursive:true});
+ const temporary=output+'.tmp-'+process.pid;
+ fs.writeFileSync(temporary,JSON.stringify(yards,null,2)+'\n');
+ fs.renameSync(temporary,output);
+}
 fs.mkdirSync('reports',{recursive:true});
 fs.writeFileSync('reports/directory-import-report.json',JSON.stringify({source:input,inputCount:data.length,accepted:yards.length,declined,duplicates,errors},null,2)+'\n');
 console.log(JSON.stringify({accepted:yards.length,declined,duplicates:duplicates.length,errors:errors.length,output}));
