@@ -4,7 +4,7 @@ import path from 'node:path';
 const site = 'https://www.uslargestsalvagenetwork.com';
 const input = JSON.parse(fs.readFileSync('src/data/yards.generated.json','utf8'));
 if (process.env.USLN_BUILD_API_BASE) {
-  const base = process.env.USLN_BUILD_API_BASE.replace(/\\/$/, '');
+  const base = process.env.USLN_BUILD_API_BASE.replace(/\/$/, '');
   const parsed = new URL(base);
   if (parsed.protocol !== 'https:') throw Error('USLN_BUILD_API_BASE must use HTTPS');
   const response = await fetch(base + '/api/v1/public/usln/listing-tiers', { signal: AbortSignal.timeout(12000) });
