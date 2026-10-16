@@ -6,6 +6,7 @@ const input = JSON.parse(fs.readFileSync('src/data/yards.generated.json','utf8')
 const dist = 'dist';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const slug = value => String(value).trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const quote = '<section id="quote"><h2>Get a free used parts quote</h2><form action="/" method="get"><label>Part needed <input name="part" required></label> <label>Year <input name="year" required></label> <label>Make <input name="make" required></label> <label>Model <input name="model" required></label> <button type="submit">Continue to quote form</button></form><p>Next, provide your contact details securely on our quote form.</p></section>';
 const entries = [];
 const known = new Set();
 function publish(url, title, description, body) {
@@ -14,7 +15,7 @@ function publish(url, title, description, body) {
   const dir = path.join(dist, url.slice(1));
   fs.mkdirSync(dir,{recursive:true});
   const canonical = site + url;
-  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(canonical)+'"></head><body><header><a href="/">US Largest Salvage Network</a> | <a href="/yards/">Browse yards</a></header><main><h1>'+esc(title)+'</h1>'+body+'</main><footer>USLN national salvage yard directory</footer></body></html>';
+  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(canonical)+'"></head><body><header><a href="/">US Largest Salvage Network</a> | <a href="/yards/">Browse yards</a></header><main><h1>'+esc(title)+'</h1>'+body+quote+'</main><footer>USLN national salvage yard directory</footer></body></html>';
   fs.writeFileSync(path.join(dir,'index.html'),html);
   entries.push(canonical);
 }
