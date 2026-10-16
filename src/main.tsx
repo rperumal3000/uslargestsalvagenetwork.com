@@ -17,10 +17,11 @@ useEffect(()=>{
     try{
       const response=await fetch(base.replace(/\/$/,'')+'/api/v1/public/usln/listing-tiers',{signal:controller.signal});
       if(!response.ok)return;
-      const payload=await response.json() as {yards?:{id:string;tier:ListingTier}[]};
+      const payload=await response.json() as {yards?:{id:string;tier:ListingTier;approved?:boolean}[]};
       if(!Array.isArray(payload.yards))return;
       const tiers=new Map(payload.yards.filter(y=>y&&['free','participating','preferred'].includes(y.tier)).map(y=>[y.id,y.tier]));
-      setLiveYards(yards.map(y=>({...y,tier:tiers.get(y.id)??y.tier})));
+      const declined=new Set(payload.yards.filter(y=>y.approved===false).map(y=>y.id));
+      setLiveYards(yards.filter(y=>!declined.has(y.id)).map(y=>({...y,tier:tiers.get(y.id)??y.tier})));
     }catch{/* Retain published baseline while endpoint is unavailable. */}
   };
   void refresh();
