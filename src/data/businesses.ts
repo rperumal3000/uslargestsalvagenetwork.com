@@ -15,7 +15,7 @@ export const businesses:BusinessListing[] = [
   {name:'IAA',url:'https://www.iaai.com',description:'Vehicle auction and remarketing marketplace',category:'network'},
   {name:'Pick-n-Pull',url:'https://www.picknpull.com',description:'Self-service auto recycling yard network',category:'network'},
   {name:'Pull-A-Part',url:'https://www.pullapart.com',description:'Self-service used auto parts and recycling locations',category:'network'},
-  {name:'Car-Part.com',url:'https://www.car-part.com',description:'Searchable recycled auto parts inventory across salvage yards',category:'directory'},
+  {name:'Car-Part.com',url:'https://www.car-part.com',description:'Major recycled auto parts inventory search and yard network platform',category:'network'},
   {name:'PartsHotlines',url:'https://www.partshotlines.com',description:'Used auto parts locator and participating yard inventory search',category:'directory'},
   {name:'Row52',url:'https://www.row52.com',description:'Search tools for self-service auto recycling inventory and yards',category:'directory'},
   {name:'HollanderParts',url:'https://www.hollanderparts.com',description:'Recycled parts locating network',category:'directory'},
