@@ -45,3 +45,19 @@ test('invalid input never replaces the previous published directory',()=>{
   assert.deepEqual(result.yards,existing);
   assert.equal(result.report.errors.length,1);
 });
+
+test('empty import cannot erase existing published yards',()=>{
+  const existing=[{id:'existing-yard',name:'Previously Approved Yard'}];
+  const result=run([],existing);
+  assert.equal(result.status,1);
+  assert.deepEqual(result.yards,existing);
+  assert.match(result.report.errors[0].reason,/Zero publishable yards/);
+});
+
+test('all explicitly declined import rows cannot erase current directory',()=>{
+  const existing=[{id:'existing-yard',name:'Previously Approved Yard'}];
+  const result=run([{name:'Declined Yard',city:'Orlando',state:'FL',country:'US',declined:true}],existing);
+  assert.equal(result.status,1);
+  assert.deepEqual(result.yards,existing);
+  assert.equal(result.report.declined,1);
+});
