@@ -31,3 +31,7 @@ Public directory entries are only published after verified permitted-source impo
 **Not auto-provisioned:** verified third-party yard data, DNS/Cloudflare accounts, Resend sender verification, Turnstile credentials, backend migrations and production worker schedules. No unverified business is published.
 
 **Not part of the directory release:** paid subscription checkout, payment processing, and fully automated tenant provisioning. Those are independent commercial integrations.
+
+
+## Company and sales-team signup (v0.2.0)
+The SalvagePilot page collects one company registration with multiple sales teams. Each team requests a separate subscription, with its own expected users and monthly estimate. Three teams is an example, not a fixed company limit. Structured durable intake, deployment prerequisites and the Big Sky walkthrough are documented in [Sales-team registration](docs/SALES_TEAM_REGISTRATION.md). Run `npm test` and `npm run build`.

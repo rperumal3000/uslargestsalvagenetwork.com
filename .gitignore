@@ -3,3 +3,8 @@ dist/
 .env
 .env.*
 !.env.example
+
+
+# Generated local validation output
+reports/
+*.tsbuildinfo
