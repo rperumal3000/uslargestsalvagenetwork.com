@@ -1,5 +1,5 @@
 /** Cloudflare Pages Function: server-side quote email, no API keys in browser. */
-interface Env { TURNSTILE_SECRET_KEY?:string; }
+interface Env { TURNSTILE_SECRET_KEY?:string; USLN_LISTING_INTAKE_KEY?:string; }
 interface Context { request:Request; env:Env; }
 const json=(payload:object,status=200)=>new Response(JSON.stringify(payload),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 const clean=(v:unknown,max=160)=>typeof v==='string'?v.trim().slice(0,max):'';
@@ -51,8 +51,9 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
       landing_page_url:siteUrl+safe('landingPage',500)
     }
   };
+  if(!env.USLN_LISTING_INTAKE_KEY || env.USLN_LISTING_INTAKE_KEY.length<32)return json({error:'Quote intake is not configured'},503);
   const target='https://api.salvagepilot.com/api/leads';
-  const response=await fetch(target,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>null);
+  const response=await fetch(target,{method:'POST',headers:{'Content-Type':'application/json','X-USLN-Intake-Key':env.USLN_LISTING_INTAKE_KEY},body:JSON.stringify(data)}).catch(()=>null);
   if(!response?.ok)return json({error:'SalvagePilot could not store the request. Confirm this domain has an active Main Contact form.'},502);
   const result=await response.json() as {success?:boolean;lead_id?:string};
   if(result.success!==true || !result.lead_id)return json({error:'Lead persistence was not confirmed'},502);
