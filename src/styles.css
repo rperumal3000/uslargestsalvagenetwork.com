@@ -91,3 +91,5 @@
 .sp-registration :is(input,select,button,a):focus-visible{outline:3px solid #267caa;outline-offset:3px}
 .sp-receipt h3{color:#206b4f;margin-top:0}.sp-receipt li{padding:7px 0;font-size:14px}.sp-receipt ul{padding-left:20px}
 @media(max-width:740px){.sp-registration-form,.sp-receipt{padding:20px}.sp-team{padding:16px}.sp-team-fields{grid-template-columns:1fr}.sp-billing-summary{flex-direction:column}.sp-registration{margin-top:40px}}
+.sp-registration-form fieldset>label:not(.lead-hp){display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700;max-width:560px}
+.sp-registration-form fieldset>label:not(.lead-hp)>input{width:100%;min-height:50px;font:inherit;font-weight:400;padding:12px;border:1px solid #c9d9e2;border-radius:9px;background:white}

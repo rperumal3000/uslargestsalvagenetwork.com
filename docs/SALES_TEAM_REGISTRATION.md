@@ -1,40 +1,19 @@
-# USLN SalvagePilot registration: one company, many teams
+# USLN email-first SalvagePilot signup
 
-A company may own many sales teams. **Every sales team needs its own subscription**. Three teams is the Big Sky example, not a product limit. One company's teams belong to the same verified company tenant; they must not be provisioned as unrelated companies.
+The `/salvagepilot` page asks only for an email. It does not collect company, team, license or password details. The public Pages Function validates same-origin JSON, an 8 KB limit, a honeypot and a required Cloudflare Turnstile challenge with matching hostname. It forwards only the normalized email and a keyed source hash to the private SalvagePilot email signup endpoint. A generic receipt prevents account enumeration; existing accounts are never reset or claimed.
 
-## Public flow
+After explicit email confirmation, SalvagePilot sends a temporary password. The existing User security module requires the first password change and MFA. The person then enters their name before reaching the assigned portal. This same identity process applies to employees, parts purchasers, suppliers/vendors and subscribers. Internal roles require authorized assignment.
 
-The `/salvagepilot` page now has a business-and-teams registration form, separate from free directory listing requests. Collect the legal business name, authorized contact, location and optional website/address once. Add each sales team's name, communication email and expected active users. A blank team email uses the business contact email; the same business owner may request multiple subscriptions.
+A USLN SalvagePilot signup opens the subscriber portal after onboarding. The business administrator enters company name, sales team name (initially Sales 1) and license count. Each team requires at least five licenses: sales, support, purchase, accounting and delivery manager. Additional licenses can use those roles. A company may add more teams, each with an independent subscription and two-calendar-month trial. Current pricing is USD 30/license/month, with a minimum USD 150/team/month after the trial. No payment is collected at signup. Chase/Zelle access activates only after staff verifies payment.
 
-The estimate uses the existing advertised price of USD 30 per active user per month. Each team has its own estimate and later billing. The combined amount is for budgeting, not a single company subscription. Each team is eligible for a two-calendar-month trial after approval; no payment, account activation or directory publication occurs on submission.
+The business administrator manages subscriptions without receiving platform administrator permissions. New team users first receive email verification, then temporary credentials; each uses the same password/MFA/name setup. Existing company names require an audited staff ownership link. For Big Sky Salvage LLC, staff must link the existing tenant and reconcile existing team users rather than claim or duplicate them by company name.
 
-The request batch accepts up to 100 teams to bound request size. This is not a company-wide team limit. The data model has no fixed three-team slots. Future verified company administration can add more teams under the same company tenant.
+## Deployment
 
-## Durable contract
+1. Deploy SalvagePilot migration `0134_subscription_email_signup` after its predecessors, then the matching backend/frontend. Keep signup disabled until sender and origins are verified.
+2. Set backend `SUBSCRIPTION_EMAIL_SIGNUP_ENABLED=true`, an HTTPS `APP_BASE_URL` (or `FRONTEND_URL`) for the SalvagePilot frontend, and `SUBSCRIPTION_ONBOARDING_MAILBOX_ID` for the authorized, active, ready platform Google Workspace mailbox. Set `TURNSTILE_SECRET_KEY` for native SalvagePilot signup and frontend `VITE_TURNSTILE_SITE_KEY` for that hostname.
+3. Set Cloudflare Pages server-only `USLN_PRIVATE_API_URL`, `USLN_LISTING_INTAKE_KEY` (at least 32 characters, matching backend), and `TURNSTILE_SECRET_KEY`. Set public `VITE_TURNSTILE_SITE_KEY` for the USLN hostname. Never expose integration keys in Vite variables.
+4. USLN forwards to `/api/v1/internal/usln/subscription-email-signup` with `X-USLN-Intake-Key` and `X-USLN-Source-Hash`. Cloudflare must supply `CF-Connecting-IP`; its HMAC is used for the persistent five-attempts/hour signup limit. Configure the native API proxy to preserve the real client address for rate limits.
+5. Run a controlled staging signup and verify actual email delivery, one-use/24-hour verification, temporary-password delivery, first password change, MFA/recovery codes, name entry, portal routing, five-role licensing, independent trials and manual payment restoration before customer launch.
 
-`POST /api/salvagepilot-registration` validates the business and team array, consent, same-origin requests, optional Turnstile verification and payload size. Server code owns pricing and trial terms; client prices, tenant IDs or role fields are rejected.
-
-The function forwards the canonical structured request to:
-
-`POST {USLN_PRIVATE_API_URL}/api/v1/internal/usln/salvagepilot-registration`
-
-Use the server-only `X-USLN-Intake-Key` header. Do not put keys or a private API URL in Vite variables. The private API stores one `usln_company_registrations` record plus one `usln_team_registrations` record for every team, in a single transaction. A random `requestId` remains stable for retries. A retry with identical content returns the existing receipt; a reused reference with changed content is rejected instead of overwriting the original.
-
-A successful acknowledgment must include `received=true`, an opaque `id`, `teamCount` equal to the submitted count and `registrationType=salvagepilot_team_registration`. The public function returns a 202 receipt only after that acknowledgment. The receipt lists the individual requested subscriptions and states that nothing is active or charged. No email-only fallback, listing-note truncation or implicit legacy listing conversion is used.
-
-Staff can retrieve these pending registrations and all team records from the protected `GET /api/v1/subscriptions/admin/company-registrations` endpoint. Directory listing review remains independent.
-
-## Big Sky example
-
-One request for **Big Sky Salvage LLC** can include Sales 1, Sales 2 and Sales 3. With 2, 4 and 1 expected active users, the separate monthly estimates are USD 60, USD 120 and USD 30, totaling USD 210. These counts are an illustration; enter the actual user counts when applying. Adding Sales 4 or further teams does not create another company.
-
-## Deployment and remaining activation
-
-1. Deploy the matching SalvagePilot intake endpoint and migration `0133_usln_team_registration` after its prerequisites. Enable `USLN_LISTING_REVIEW_ENABLED=true` and configure a server-only `USLN_LISTING_INTAKE_KEY` of at least 32 characters.
-2. Configure Cloudflare Pages Functions with the same key and the correct HTTPS `USLN_PRIVATE_API_URL`. If using Turnstile, match `VITE_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
-3. Deploy the USLN build together with `functions/`; Vite static preview alone does not run Pages Functions. Verify deep links to `/salvagepilot` and `/privacy.html`.
-4. Submit a controlled test registration, verify every team in the private queue and verify retry behavior before inviting Big Sky to submit its real registration.
-
-**The older single-listing trial/account flow must not be used to activate these multi-team registrations.** Follow-on SalvagePilot work must verify/link the company to its existing tenant, create/link its sales teams, create an independent subscription for each team, and apply trial/renewal enforcement per team. For Big Sky, staff must link the existing business/team records rather than duplicate them. Registration intake does not grant operational access or create active subscriptions.
-
-Production deployment, Cloudflare secret configuration and real registration delivery are not verified by the local tests. The public endpoint fails closed if the new private intake is not ready.
+Email transport is mocked in automated tests. Production secrets, real email delivery and production deployment have not been verified. Both public flows fail closed when required configuration is missing. The older structured review intake remains available for historical requests but the new USLN form no longer sends business/team arrays.

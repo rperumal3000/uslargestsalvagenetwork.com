@@ -1,7 +1,7 @@
 # Changelog
 
-## v0.2.0 — Company and sales-team registration
-- Add USLN business registration with dynamically added sales teams and separate subscription estimates.
+## v0.2.0 — Email-first SalvagePilot signup
+- Add email-only signup, verification email delivery through SalvagePilot, and post-login company and team subscription setup with a five-license minimum.
 - Retain all team requests through a structured private persistence contract with safe retries.
 - Align trial wording to two calendar months and explain manual verification before activation.
 - Add form, API and security validation tests; fix existing importer test shadowing and malformed parser regexes.

@@ -34,4 +34,4 @@ Public directory entries are only published after verified permitted-source impo
 
 
 ## Company and sales-team signup (v0.2.0)
-The SalvagePilot page collects one company registration with multiple sales teams. Each team requests a separate subscription, with its own expected users and monthly estimate. Three teams is an example, not a fixed company limit. Structured durable intake, deployment prerequisites and the Big Sky walkthrough are documented in [Sales-team registration](docs/SALES_TEAM_REGISTRATION.md). Run `npm test` and `npm run build`.
+The SalvagePilot page starts signup with email only. Verification, a temporary password, first password change, MFA and name entry use the common SalvagePilot identity flow. Company and team license setup follows secure login. Every team has a separate subscription with at least five licenses. See [Registration and deployment](docs/SALES_TEAM_REGISTRATION.md). Run `npm test` and `npm run build`.
