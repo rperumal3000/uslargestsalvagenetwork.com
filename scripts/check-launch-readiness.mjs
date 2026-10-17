@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import { spawnSync } from 'node:child_process';
 
 const required = ['dist/index.html','dist/sitemap.xml','dist/yards/index.html','dist/privacy.html'];
 const failures = [];
