@@ -60,3 +60,36 @@
 
 /* Each tier list sizes to its contents, with at most 25 visible 72px rows. */
 .yard-scroll{height:auto;max-height:calc(25 * 72px);overflow-y:auto}
+
+
+/* Business onboarding: one company, one subscription for each sales team. */
+.sp-registration{max-width:980px;margin:64px 0 0;scroll-margin-top:24px}
+.sp-registration-heading{max-width:760px;margin-bottom:28px}
+.sp-registration-heading p{color:#536f80;font-size:17px}
+.sp-registration-form,.sp-receipt{padding:32px;border:1px solid #d8e4eb;border-radius:16px;background:#fff;box-shadow:0 12px 32px #14364b0b}
+.sp-registration fieldset{border:0;padding:0;margin:0 0 32px;min-width:0}
+.sp-registration legend{font-size:19px;font-weight:800;color:#173d55;margin-bottom:20px;padding:0}
+.sp-team-actions,.sp-team-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sp-team-actions{margin:20px 0;font-size:13px;color:#526e80}
+.sp-secondary,.sp-remove{font:inherit;cursor:pointer;border:1px solid #bdd0de;background:#f3f8fb;color:#1b5878;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:750}
+.sp-remove{padding:6px 10px;background:#fff}
+.sp-secondary:disabled,.sp-remove:disabled{opacity:.5;cursor:default}
+.sp-team{padding:22px;border:1px solid #d8e4eb;border-radius:12px;margin-bottom:16px;background:#fbfdfe}
+.sp-team-heading{margin-bottom:18px}.sp-team-heading h3{font-size:17px;margin:0;color:#173d55}
+.sp-team-fields{display:grid;grid-template-columns:1.1fr 1.5fr .8fr;gap:16px}
+.sp-team-fields label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:750}
+.sp-team-fields input{font:inherit;font-weight:400;min-width:0;width:100%;padding:12px;border:1px solid #c9d9e2;border-radius:7px;background:#fff}
+.sp-team-estimate{margin-bottom:0;font-size:13px;color:#526e80}
+.sp-help{font-size:13px;color:#617887;line-height:1.65;display:block}
+.sp-help a{color:#1b5878;text-decoration:underline}
+.sp-billing-summary{display:flex;justify-content:space-between;gap:24px;padding:24px;border-radius:12px;background:#12394e;color:#fff;margin:26px 0 16px}
+.sp-billing-summary>div{display:flex;flex-direction:column;gap:8px}
+.sp-billing-summary strong{font-size:20px}.sp-billing-summary span{font-size:12px;color:#c5dce7}
+.sp-consent{display:flex;align-items:flex-start;gap:12px;font-size:13px;line-height:1.7;color:#395b70;margin:24px 0}
+.sp-consent input{margin-top:5px;flex-shrink:0;width:17px;height:17px}
+.sp-error{background:#fff1ed;color:#9b3023;border:1px solid #edc4ba;border-radius:8px;padding:14px;font-size:14px}
+.sp-registration :is(input,select,button,a):focus-visible{outline:3px solid #267caa;outline-offset:3px}
+.sp-receipt h3{color:#206b4f;margin-top:0}.sp-receipt li{padding:7px 0;font-size:14px}.sp-receipt ul{padding-left:20px}
+@media(max-width:740px){.sp-registration-form,.sp-receipt{padding:20px}.sp-team{padding:16px}.sp-team-fields{grid-template-columns:1fr}.sp-billing-summary{flex-direction:column}.sp-registration{margin-top:40px}}
+.sp-registration-form fieldset>label:not(.lead-hp){display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700;max-width:560px}
+.sp-registration-form fieldset>label:not(.lead-hp)>input{width:100%;min-height:50px;font:inherit;font-weight:400;padding:12px;border:1px solid #c9d9e2;border-radius:9px;background:white}

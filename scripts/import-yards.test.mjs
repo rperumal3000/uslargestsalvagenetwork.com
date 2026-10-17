@@ -15,8 +15,8 @@ function run(input,initial=[]){
     fs.writeFileSync(output,JSON.stringify(initial));
     const file=path.join(dir,'yards.json');
     fs.writeFileSync(file,JSON.stringify(input));
-    const process=spawnSync(process.execPath,[script,file],{cwd:dir,encoding:'utf8'});
-    return {status:process.status,yards:JSON.parse(fs.readFileSync(output,'utf8')),report:JSON.parse(fs.readFileSync(path.join(dir,'reports','directory-import-report.json'),'utf8'))};
+    const child=spawnSync(process.execPath,[script,file],{cwd:dir,encoding:'utf8'});
+    return {status:child.status,yards:JSON.parse(fs.readFileSync(output,'utf8')),report:JSON.parse(fs.readFileSync(path.join(dir,'reports','directory-import-report.json'),'utf8'))};
   }finally{fs.rmSync(dir,{recursive:true,force:true})}
 }
 
@@ -43,7 +43,8 @@ test('invalid input never replaces the previous published directory',()=>{
   const result=run([{name:'',city:'Orlando',state:'FL',country:'US'}],existing);
   assert.equal(result.status,1);
   assert.deepEqual(result.yards,existing);
-  assert.equal(result.report.errors.length,1);
+  assert.ok(result.report.errors.some(error=>error.row===1 && /Missing name/.test(error.reason)));
+  assert.ok(result.report.errors.some(error=>/Zero publishable yards/.test(error.reason)));
 });
 
 test('empty import cannot erase existing published yards',()=>{
@@ -61,3 +62,4 @@ test('all explicitly declined import rows cannot erase current directory',()=>{
   assert.deepEqual(result.yards,existing);
   assert.equal(result.report.declined,1);
 });
+

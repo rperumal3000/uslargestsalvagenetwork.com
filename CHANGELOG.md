@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0 — Email-first SalvagePilot signup
+- Add email-only signup, verification email delivery through SalvagePilot, and post-login company and team subscription setup with a five-license minimum.
+- Retain all team requests through a structured private persistence contract with safe retries.
+- Align trial wording to two calendar months and explain manual verification before activation.
+- Add form, API and security validation tests; fix existing importer test shadowing and malformed parser regexes.
+- Keep free directory requests separate from SalvagePilot enrollment and document deployment prerequisites.
+
 ## v0.1.0 — Directory foundation
 - Align public website with MySafariLaw React/TypeScript/Vite/Cloudflare standard.
 - Add responsive directory homepage, search and three listing tiers.
@@ -8,3 +15,4 @@
 - Generate crawlable state, city and yard pages plus sitemap.xml as a post-Vite build step.
 - Keep production yard dataset empty until source rights and records are verified.
 - Do not enable paid checkout until PilotCore provisioning and billing are functional.
+

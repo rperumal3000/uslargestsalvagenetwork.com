@@ -1,23 +1,26 @@
 {
   "name": "usln-directory",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build-yard-data.mjs && tsc -b && vite build && node scripts/generate-seo.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test scripts/*.test.mjs server/*.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.7.0",
-    "vite": "^5.4.0",
-    "typescript": "^5.6.0",
+    "lucide-react": "^0.456.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "lucide-react": "^0.456.0"
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0"
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.21.5",
+    "react-test-renderer": "^18.3.1"
   }
 }
