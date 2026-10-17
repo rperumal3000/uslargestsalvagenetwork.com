@@ -1,35 +1,31 @@
-name: Import national free yards
+name: Publish USLN national free-yard data
 on:
   push:
     branches: [main]
     paths:
+      - 'data/carpart-shards/**'
+      - 'data/florida-free-yards.json'
+      - 'scripts/build-yard-data.mjs'
       - '.github/workflows/import-national-yards.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '0 8 1 * *'
 permissions:
   contents: write
 jobs:
-  import:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Download one A-Z source page
-        run: curl --fail --location --retry 2 --max-time 90 -A 'USLN public business directory importer' -o /tmp/dealersaz.shtml https://www.car-part.com/dealersaz.shtml
-      - name: Parse and merge with Florida seed
+      - name: Merge committed national and Florida directory records
+        run: node scripts/build-yard-data.mjs
+      - name: Verify complete national directory
         run: |
-          node scripts/parse-carpart-directory.mjs /tmp/dealersaz.shtml
-          node scripts/merge-national-yards.mjs data/carpart-national-yards.json
-          node scripts/import-yards.mjs data/all-free-yards.json
-      - name: Check generated records
-        run: |
-          node -e "const d=require('./src/data/yards.generated.json'); if(d.length<500)process.exit(1); console.log(d.length,'unique yards');"
-      - name: Commit generated national directory data
+          node -e "const d=require('./src/data/yards.generated.json'); if(d.length<3500)process.exit(1); if(d.some(x=>x.tier!=='free'||x.verified!==false))process.exit(1); console.log(d.length,'unique free yards')"
+      - name: Commit generated yard directory
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/carpart-national-yards.json data/all-free-yards.json src/data/yards.generated.json
-          git diff --cached --quiet || (git commit -m 'Refresh national free yard directory data' && git push)
+          git add src/data/yards.generated.json
+          git diff --cached --quiet || (git commit -m 'Publish imported national free yard directory' && git push)
