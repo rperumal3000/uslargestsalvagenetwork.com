@@ -1,7 +1,6 @@
 /** Cloudflare Pages Function: server-side quote email, no API keys in browser. */
-interface Env { RESEND_API_KEY?:string; USLN_LEAD_FROM?:string; TURNSTILE_SECRET_KEY?:string; }
+interface Env { TURNSTILE_SECRET_KEY?:string; }
 interface Context { request:Request; env:Env; }
-const recipient='sales3@bigskysalvage.com';
 const json=(payload:object,status=200)=>new Response(JSON.stringify(payload),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 const clean=(v:unknown,max=160)=>typeof v==='string'?v.trim().slice(0,max):'';
 export async function onRequestPost({request,env}:Context):Promise<Response>{
@@ -59,3 +58,4 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   if(result.success!==true || !result.lead_id)return json({error:'Lead persistence was not confirmed'},502);
   return json({received:true,leadId:result.lead_id});
 }
+
