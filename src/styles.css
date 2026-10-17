@@ -25,7 +25,7 @@
 .yard-section{border-top:1px solid #dce6ec;padding-top:26px;min-width:0}
 .yard-section .business-heading{margin-bottom:18px}
 .yard-section .business-heading h3{font-size:25px}
-.yard-scroll{height:720px;max-height:720px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid #dce6ed;border-radius:12px;background:#fff}
+.yard-scroll{height:auto;max-height:1800px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid #dce6ed;border-radius:12px;background:#fff}
 .yard-scroll:focus-visible{outline:3px solid #1e6485;outline-offset:3px}
 .yard-rows{display:flex;flex-direction:column}
 .yard-row{height:72px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 20px;border-bottom:1px solid #e7eef2}
@@ -57,3 +57,6 @@
 .yard-location-result p{font-size:13px;color:#637b8b;margin:6px 0 0}
 .yard-location-hint{color:#647b88;font-size:14px;margin:22px 0 0}
 @media(max-width:740px){.yard-location-browser{padding:16px}.yard-location-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:300px;scrollbar-gutter:auto}.yard-location-result{align-items:flex-start;flex-direction:column}.yard-location-heading h3{font-size:19px}}
+
+/* Each tier list sizes to its contents, with at most 25 visible 72px rows. */
+.yard-scroll{height:auto;max-height:calc(25 * 72px);overflow-y:auto}
