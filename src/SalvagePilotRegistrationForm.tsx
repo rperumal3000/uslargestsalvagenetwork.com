@@ -42,7 +42,6 @@ export function SalvagePilotRegistrationForm() {
       <button className="cta lead-submit" type="submit" disabled={busy}>{busy ? 'Sending verification…' : 'Sign up — verify my email'}</button>
       {error && <p className="sp-error" role="alert">{error}</p>}
       <p className="sp-help">After secure login, enter your company name and license count. Each sales team has its own subscription with at least five licenses: sales, support, purchase, accounting, and delivery manager. You can add more teams and licenses.</p>
-      <p className="sp-help">Two calendar months free per new team subscription. $30 per license per month after the trial; minimum five licenses ($150/month per team). No payment at signup. <a href="/privacy.html">Privacy policy</a></p>
     </form>}
   </section>;
 }
