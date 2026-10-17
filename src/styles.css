@@ -19,3 +19,21 @@
 .bigsky-quote .lead-fields input,.bigsky-quote .lead-fields select,.bigsky-quote .lead-fields textarea{width:100%;min-height:50px;border-radius:11px}
 .bigsky-quote .lead-submit{width:100%;min-height:50px;font-weight:800}
 @media(max-width:740px){.bigsky-quote .lead-fields{grid-template-columns:1fr}}
+
+/* Numbered salvage-yard sections: each scroll region shows approximately ten rows. */
+.yard-sections{display:flex;flex-direction:column;gap:38px;margin-top:30px}
+.yard-section{border-top:1px solid #dce6ec;padding-top:26px;min-width:0}
+.yard-section .business-heading{margin-bottom:18px}
+.yard-section .business-heading h3{font-size:25px}
+.yard-scroll{height:720px;max-height:720px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid #dce6ed;border-radius:12px;background:#fff}
+.yard-scroll:focus-visible{outline:3px solid #1e6485;outline-offset:3px}
+.yard-rows{display:flex;flex-direction:column}
+.yard-row{height:72px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 20px;border-bottom:1px solid #e7eef2}
+.yard-row:last-child{border-bottom:0}
+.yard-row-info{min-width:0}
+.yard-row h4{margin:0 0 5px;font-size:15px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yard-row-info span{display:flex;align-items:center;gap:5px;color:#617785;font-size:12px}
+.yard-row a{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:13px;font-weight:750;color:#1e6485}
+.yard-row a:hover{text-decoration:underline}
+.yard-empty{padding:30px 20px;color:#617785;font-size:14px}
+@media(max-width:740px){.yard-row{padding:9px 12px;gap:10px}.yard-row h4{font-size:13px}.yard-row a{font-size:12px}.yard-scroll{scrollbar-gutter:auto}.yard-section .business-heading h3{font-size:21px}}
