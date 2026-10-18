@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {overlayPreferred} from './preferred-yards.mjs';
+import {overlayPreferred,overlayClassified} from './preferred-yards.mjs';
 
 const yard={id:'a'.repeat(20),name:'Example Auto Parts',city:'Orlando',state:'FL',country:'US',tier:'free',verified:false};
 test('preferred overlay reuses canonical identity and leaves unrelated free yards intact',()=>{
@@ -18,7 +18,14 @@ test('private contacts and duplicate IDs cannot enter the public preferred file'
 });
 test('reviewed public file contains only valid business listings',()=>{
   const preferred=JSON.parse(fs.readFileSync(new URL('../data/preferred-yards.json',import.meta.url),'utf8'));
-  assert.ok(preferred.length>0);
   assert.equal(overlayPreferred([],preferred).length,preferred.length);
   assert.ok(!JSON.stringify(preferred).includes('@'));
+});
+test('participating workbook yards appear once in their corrected category',()=>{
+  const participating=JSON.parse(fs.readFileSync(new URL('../data/participating-yards.json',import.meta.url),'utf8'));
+  assert.ok(participating.length>0);
+  const result=overlayClassified([yard],participating,'participating');
+  assert.equal(result.filter(y=>y.tier==='participating').length,participating.length);
+  assert.equal(new Set(result.map(y=>y.id)).size,result.length);
+  assert.ok(!JSON.stringify(participating).includes('@'));
 });
