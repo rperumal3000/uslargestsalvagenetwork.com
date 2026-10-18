@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {captureAttribution,contactError,defaultParts,validAvailability,type AvailabilityLookup,type InventoryAvailability} from '../shared/lead-form';
 
 export const turnstileSiteKey=import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 export function QuoteTurnstile({onToken}:{onToken:(token:string)=>void}){
@@ -18,33 +19,84 @@ export function QuoteTurnstile({onToken}:{onToken:(token:string)=>void}){
 }
 
 
-const parts=['Engine','Transmission','ABS Module','Transfer Case','Axle Assembly','Airbag','Steering Column','Driveshaft','Wheel','Headlight','Radiator','A/C Compressor','Door','Bumper','Other'];
-const currentYear=new Date().getFullYear()+1;
 type VehicleRow={make:string;model?:string;models?:string[]};
-type LeadCatalog={vehicles?:VehicleRow[];make_models?:VehicleRow[]};
-export function QuoteLeadForm(){
+type LeadCatalog={vehicles?:VehicleRow[];make_models?:VehicleRow[];expires_at?:string};
+export type QuoteLeadFormProps={brandName?:string;catalogUrl?:string;submitUrl?:string;parts?:string[];lookupAvailability?:AvailabilityLookup};
+
+/** USLN is the canonical customer form. Yard sites supply configuration, not forks. */
+export function QuoteLeadForm({brandName='USLN',catalogUrl='/api/vehicle-catalog',submitUrl='/api/quote',parts=defaultParts,lookupAvailability}:QuoteLeadFormProps={}){
   const [step,setStep]=useState(1);
   const [vehicleMap,setVehicleMap]=useState<Record<string,string[]>>({});
   const [catalogError,setCatalogError]=useState('');
-  useEffect(()=>{let mounted=true;fetch('/api/vehicle-catalog').then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json() as Promise<LeadCatalog>}).then(data=>{if(!mounted)return;const map:Record<string,Set<string>>={};for(const row of data.vehicles||data.make_models||[]){const make=String(row.make||'').trim();if(!make)continue;map[make]??=new Set();for(const value of Array.isArray(row.models)?row.models:[row.model].filter(Boolean) as string[]){map[make].add((String(value).toLowerCase().startsWith(make.toLowerCase()+' ')?String(value).slice(make.length+1):String(value)).trim());}}setVehicleMap(Object.fromEntries(Object.entries(map).map(([make,models])=>[make,[...models].sort()])))}).catch(()=>{if(mounted)setCatalogError('Vehicle catalog unavailable. Please try again shortly.')});return()=>{mounted=false}},[]);
+  const [catalogAttempt,setCatalogAttempt]=useState(0);
+  const [loading,setLoading]=useState(true);
   const [busy,setBusy]=useState(false);
+  const submitting=useRef(false);
+  const summary=useRef<HTMLParagraphElement>(null);
   const [turnstileToken,setTurnstileToken]=useState('');
+  const [turnstileKey,setTurnstileKey]=useState(0);
   const [status,setStatus]=useState('');
+  const [received,setReceived]=useState(false);
+  const [availability,setAvailability]=useState<InventoryAvailability|null>(null);
+  const [checking,setChecking]=useState(false);
   const [values,setValues]=useState<Record<string,string>>(()=>{const p=new URLSearchParams(window.location.search);return {partType:p.get('part')||'',make:p.get('make')||'',model:p.get('model')||'',year:p.get('year')||''};});
-  const set=(key:string,value:string)=>{setStatus('');setValues(old=>({...old,[key]:value,...(key==='make'?{model:''}:{})}));};
-  const field=(label:string,key:string,type='text',required=true,options?:string[])=> <label key={key}>{label}{options?<select required={required} value={values[key]||''} onChange={e=>set(key,e.target.value)}><option value="">Select {key==='partType'?'part':label.toLowerCase()}</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select>:<input required={required} type={type} value={values[key]||''} onChange={e=>set(key,e.target.value)} maxLength={key==='vin'?17:120}/>}</label>;
-  const submit=async(e:React.FormEvent<HTMLFormElement>)=>{
-    e.preventDefault();
-    if(!/^\\d{5}$/.test(values.zip||'')){setStatus('Enter a valid 5-digit US delivery ZIP.');return;}
-    if(values.vin && (values.vin.length<11||values.vin.length>17)){setStatus('VIN must be 11 to 17 characters.');return;}
-    if(turnstileSiteKey&&!turnstileToken){setStatus('Complete security verification first.');return;}
-    setStatus('');setBusy(true);
-    try{
-      const response=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,turnstileToken,website:values.website||'',landingPage:window.location.pathname,submittedAt:new Date().toISOString()})});
-      if(!response.ok)throw new Error('Submission is currently unavailable. Please email sales3@bigskysalvage.com.');
-      setStatus('Your quote request was received. We will contact you about your part request.');setValues({});setStep(1);
-    }catch(err){setStatus(err instanceof Error?err.message:'Unable to send request. Please try again.');}
-    finally{setBusy(false);}
+  const [attribution]=useState(()=>captureAttribution(window.location.search));
+  const currentYear=new Date().getFullYear()+1;
+  useEffect(()=>{
+    const controller=new AbortController();let mounted=true;
+    setLoading(true);setCatalogError('');
+    const load=async()=>{
+      const cacheKey='pilotcore-lead-catalog:'+catalogUrl;
+      let data:LeadCatalog|undefined;
+      try{const cached=JSON.parse(sessionStorage.getItem(cacheKey)||'null');if(cached?.until>Date.now())data=cached.data;}catch{}
+      if(!data){const response=await fetch(catalogUrl,{signal:controller.signal});if(!response.ok)throw Error();data=await response.json() as LeadCatalog;}
+      const map:Record<string,Set<string>>={};
+      for(const row of data.vehicles||data.make_models||[]){
+        const make=String(row.make||'').trim();if(!make)continue;
+        map[make]??=new Set();
+        for(const raw of Array.isArray(row.models)?row.models:[row.model].filter(Boolean) as string[]){
+          const value=String(raw).trim();const model=(value.toLowerCase().startsWith(make.toLowerCase()+' ')?value.slice(make.length+1):value).trim();if(model)map[make].add(model);
+        }
+      }
+      if(!Object.keys(map).length)throw Error();
+      if(!mounted)return;
+      setVehicleMap(Object.fromEntries(Object.entries(map).map(([make,models])=>[make,[...models].sort()])));
+      try{sessionStorage.setItem(cacheKey,JSON.stringify({until:Math.min(Date.now()+900000,data.expires_at?Date.parse(data.expires_at)||0:Infinity),data}));}catch{}
+    };
+    void load().catch(()=>{if(mounted)setCatalogError('Vehicle selections could not load. Please retry.');}).finally(()=>{if(mounted)setLoading(false);});
+    return()=>{mounted=false;controller.abort();};
+  },[catalogUrl,catalogAttempt]);
+  useEffect(()=>{
+    if(step!==2)return;
+    summary.current?.focus();
+    const controller=new AbortController();setAvailability(null);
+    if(!lookupAvailability){setChecking(false);return;}
+    setChecking(true);
+    void lookupAvailability({partType:values.partType,make:values.make,model:values.model,year:values.year},controller.signal)
+      .then(result=>{if(!controller.signal.aborted)setAvailability(validAvailability(result)?result:null);})
+      .catch(()=>{}).finally(()=>{if(!controller.signal.aborted)setChecking(false);});
+    return()=>controller.abort();
+  },[step,values.partType,values.make,values.model,values.year,lookupAvailability]);
+  const set=(key:string,value:string)=>{setStatus('');setValues(old=>({...old,[key]:key==='vin'?value.toUpperCase():value,...(key==='make'?{model:''}:{})}));};
+  const field=(label:string,key:string,type='text',required=true,options?:string[])=> <label key={key}>{label}{options?<select name={key} required={required} disabled={loading||key==='model'&&!values.make} value={values[key]||''} onChange={e=>set(key,e.target.value)}><option value="">{loading?'Loading selections…':'Select '+(key==='partType'?'part':label.toLowerCase())}</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select>:<input name={key} required={required} type={type} value={values[key]||''} onChange={e=>set(key,e.target.value)} autoComplete={({firstName:'given-name',lastName:'family-name',phone:'tel',email:'email',zip:'postal-code'} as Record<string,string>)[key]} inputMode={key==='zip'?'numeric':undefined} pattern={key==='zip'?'[0-9]{5}':undefined} maxLength={key==='vin'?17:key==='zip'?5:120}/>}</label>;
+  const continueForm=()=>{
+    if(parts.includes(values.partType)&&vehicleMap[values.make]?.includes(values.model)&&Number(values.year)>=1900&&Number(values.year)<=currentYear){setStatus('');setStep(2);}
+    else setStatus('Select a valid part, make, model, and year to continue.');
   };
-  return <section id="quote" className="lead-section"><div className="lead-intro"><div className="eyebrow dark">FREE USED PARTS QUOTE</div><h2>Find the right used auto part</h2><p>Tell us about your vehicle and the part you need. Our parts team will follow up with availability and a quote.</p></div><form className="lead-form bigsky-quote" onSubmit={submit}><div className="bigsky-form-heading"><div className="eyebrow dark">FAST PARTS REQUEST</div><h2>Get Your Free Quote</h2><p>Tell us what you drive and which part you need. We will check compatibility and availability before quoting.</p></div><div className="lead-step">Step {step} of 2</div><label className="lead-hp" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={values.website||''} onChange={e=>set('website',e.target.value)}/></label>{step===1?<><div className="lead-fields">{field('Part needed','partType','text',true,parts)}{field('Make','make','text',true,Object.keys(vehicleMap).sort())}{field('Model','model','text',true,vehicleMap[values.make]||[])}{field('Model year','year','text',true,Array.from({length:currentYear-1900+1},(_,i)=>String(currentYear-i)))}</div><button type="button" className="cta lead-submit" onClick={()=>{if(values.partType&&values.make?.trim()&&values.model?.trim()&&values.year)setStep(2);else setStatus('Select the part, make, model, and year to continue.')}}>Continue</button></>:<><p className="lead-summary">{values.year} {values.make} {values.model} — {values.partType}</p><div className="lead-fields">{field('First name','firstName')}{field('Last name','lastName')}{field('Phone','phone','tel')}{field('Email','email','email')}{field('Delivery ZIP','zip')}{field('VIN (optional)','vin','text',false)}<label className="lead-wide">Additional details<textarea value={values.notes||''} onChange={e=>set('notes',e.target.value)} maxLength={2000} rows={3}/></label></div>{turnstileSiteKey&&<QuoteTurnstile onToken={setTurnstileToken}/>}<div className="lead-actions"><button className="cta lead-submit" disabled={busy} type="submit">{busy?'Sending…':'Get Exact Price & Availability'}</button><button className="lead-back" type="button" onClick={()=>{setStep(1);setStatus('')}}>Back</button></div><small>By submitting, you agree that USLN may contact you about this request. No purchase is required.</small></>}<p className="lead-status" role="status" aria-live="polite">{status||catalogError}</p></form></section>;
+  const submit=async(e:React.FormEvent<HTMLFormElement>)=>{
+    e.preventDefault();if(submitting.current||received)return;
+    const error=contactError(values);if(error){setStatus(error);return;}
+    if(turnstileSiteKey&&!turnstileToken){setStatus('Complete security verification first.');return;}
+    submitting.current=true;setStatus('');setBusy(true);
+    try{
+      const response=await fetch(submitUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,attribution,turnstileToken,website:values.website||'',landingPage:window.location.pathname+window.location.search,referrer:document.referrer,submittedAt:new Date().toISOString()})});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||result.received!==true||!result.leadId)throw new Error('Your request could not be saved. Please try again.');
+      setReceived(true);setStatus('Your quote request was received. Our parts team will contact you after confirming compatibility and availability.');
+      const events=window as unknown as {dataLayer?:Record<string,unknown>[]};
+      events.dataLayer??=[];events.dataLayer.push({event:'salvagepilot_lead_submitted',lead_id:result.leadId});
+    }catch(err){setStatus(err instanceof Error?err.message:'Unable to send request. Please try again.');}
+    finally{submitting.current=false;setBusy(false);setTurnstileToken('');setTurnstileKey(k=>k+1);}
+  };
+  return <section id="quote" className="lead-section"><div className="lead-intro"><div className="eyebrow dark">FREE USED PARTS QUOTE</div><h2>Find the right <span>used auto part.</span></h2><p>Tell us about your vehicle and the part you need. Our parts team will follow up with availability and a quote.</p><div className="quote-trust"><span>01 · Share your vehicle details</span><span>02 · We check fitment and stock</span><span>03 · Review your exact quote</span></div></div><form className="lead-form bigsky-quote" onSubmit={submit}><div className="bigsky-form-heading"><div className="eyebrow dark">FAST PARTS REQUEST</div><h2>Get Your Free Quote</h2><p>We will check compatibility and availability before quoting.</p></div>{received?<div className="lead-success"><h3>Request received</h3><p role="status">{status}</p><button type="button" className="cta" onClick={()=>{setReceived(false);setValues({});setStep(1);setStatus('');}}>Request another part</button></div>:<><div className="lead-step">Step {step} of 2</div><label className="lead-hp" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={values.website||''} onChange={e=>set('website',e.target.value)}/></label>{step===1?<><div className="lead-fields">{field('Part needed','partType','text',true,parts)}{field('Make','make','text',true,Object.keys(vehicleMap).sort())}{field('Model','model','text',true,vehicleMap[values.make]||[])}{field('Model year','year','text',true,Array.from({length:currentYear-1900+1},(_,i)=>String(currentYear-i)))}</div><button type="button" disabled={loading||!!catalogError} className="cta lead-submit" onClick={continueForm}>Continue</button></>:<><p className="lead-summary" ref={summary} tabIndex={-1}>{values.year} {values.make} {values.model} — {values.partType}</p><div className="availability-summary" role="status">{checking?<strong>Checking current availability…</strong>:validAvailability(availability)?<><strong>{availability.units} matching {availability.units===1?'unit':'units'} available</strong><span>across {availability.locations} network {availability.locations===1?'location':'locations'}</span></>:<strong>Availability confirmation required</strong>}<small>Stock changes continuously. A parts specialist will confirm the exact compatible unit and current price.</small></div><div className="lead-fields">{field('First name','firstName')}{field('Last name','lastName')}{field('Phone','phone','tel')}{field('Email','email','email')}{field('Delivery ZIP','zip')}{field('VIN (recommended)','vin','text',false)}<label className="lead-wide">Additional details<textarea value={values.notes||''} onChange={e=>set('notes',e.target.value)} maxLength={2000} rows={3}/></label></div>{turnstileSiteKey&&<QuoteTurnstile key={turnstileKey} onToken={setTurnstileToken}/>}<div className="lead-actions"><button className="cta lead-submit" disabled={busy} type="submit">{busy?'Sending…':'Get Exact Price & Availability'}</button><button className="lead-back" type="button" disabled={busy} onClick={()=>{setStep(1);setStatus('')}}>Back</button></div><small>By submitting, you agree that {brandName} may contact you about this request. Message and data rates may apply. No purchase is required.</small></>}<p className="lead-status" role="status" aria-live="polite">{status||catalogError}</p>{catalogError&&<button type="button" className="lead-back" onClick={()=>setCatalogAttempt(n=>n+1)}>Retry vehicle selections</button>}</>}</form></section>;
 }

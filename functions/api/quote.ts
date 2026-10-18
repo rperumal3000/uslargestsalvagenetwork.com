@@ -1,4 +1,5 @@
-/** Cloudflare Pages Function: server-side quote email, no API keys in browser. */
+/** Durable customer lead intake. Email delivery is configured separately. */
+import {attributionKeys,contactError} from '../../shared/lead-form';
 interface Env { TURNSTILE_SECRET_KEY?:string; USLN_LISTING_INTAKE_KEY?:string; }
 interface Context { request:Request; env:Env; }
 const json=(payload:object,status=200)=>new Response(JSON.stringify(payload),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
@@ -13,6 +14,9 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   const required=['partType','make','model','year','firstName','lastName','phone','email','zip'];
   if(required.some(k=>!clean(payload[k])))return json({error:'Missing required fields'},400);
   if(!/^\S+@\S+\.\S+$/.test(clean(payload.email))||!/^\d{5}$/.test(clean(payload.zip)))return json({error:'Invalid contact details'},400);
+  const detailsError=contactError(Object.fromEntries(['zip','phone','vin'].map(key=>[key,clean(payload[key])])));
+  if(detailsError)return json({error:detailsError},400);
+  if(!/^\d{4}$/.test(clean(payload.year))||Number(payload.year)<1900||Number(payload.year)>new Date().getFullYear()+1)return json({error:'Invalid model year'},400);
 
   // Production bot gate. Allow explicitly unconfigured development previews, but
   // require Turnstile in production when the secret is configured.
@@ -36,6 +40,8 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   const siteUrl=host==='uslargestsalvagenetwork-com.pages.dev'
     ? 'https://www.uslargestsalvagenetwork.com' : 'https://'+host;
   const safe=(key:string,max=180)=>clean(payload[key],max);
+  const attributionInput=payload.attribution&&typeof payload.attribution==='object'&&!Array.isArray(payload.attribution)?payload.attribution as Record<string,unknown>:{};
+  const attribution=Object.fromEntries(attributionKeys.map(key=>[key,clean(attributionInput[key],180)]).filter(([,value])=>value));
   const data={
     site_url:siteUrl,
     form_name:'Main Contact',
@@ -43,12 +49,15 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
     contact_name:(safe('firstName')+' '+safe('lastName')).trim(),
     contact_email:safe('email'),
     contact_phone:safe('phone'),
+    first_name:safe('firstName'),last_name:safe('lastName'),zip:safe('zip'),
+    referrer:safe('referrer',500),
+    ...attribution,
     landing_page:safe('landingPage',500),
     message:'Need '+[safe('year'),safe('make'),safe('model'),safe('partType')].join(' '),
     business_data:{
       year:safe('year'),make:safe('make'),model:safe('model'),part_type:safe('partType'),
       vin:safe('vin'),delivery_zip:safe('zip'),notes:safe('notes',2000),
-      landing_page_url:siteUrl+safe('landingPage',500)
+      landing_page_url:siteUrl+safe('landingPage',500),...attribution
     }
   };
   if(!env.USLN_LISTING_INTAKE_KEY || env.USLN_LISTING_INTAKE_KEY.length<32)return json({error:'Quote intake is not configured'},503);
@@ -59,4 +68,5 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   if(result.success!==true || !result.lead_id)return json({error:'Lead persistence was not confirmed'},502);
   return json({received:true,leadId:result.lead_id});
 }
+
 
