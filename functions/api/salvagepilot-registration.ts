@@ -1,5 +1,5 @@
 /** Public email-only signup proxy. Credentials and intake keys stay on the server. */
-interface Env { TURNSTILE_SECRET_KEY?: string; USLN_PRIVATE_API_URL?: string; USLN_LISTING_INTAKE_KEY?: string; }
+interface Env { VITE_TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string; USLN_PRIVATE_API_URL?: string; USLN_LISTING_INTAKE_KEY?: string; }
 interface Context { request: Request; env: Env; }
 const json = (payload: object, status = 200) => new Response(JSON.stringify(payload), {
   status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
@@ -53,4 +53,24 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   const receipt = await saved.json().catch(() => null) as { received?: boolean } | null;
   if (receipt?.received !== true) return json({ error: 'Signup could not be confirmed. Please try again.' }, 502);
   return json({ received: true }, 202);
+}
+
+
+/** Configuration-only check: never creates an enrollment or sends an email. */
+export async function onRequestGet({env}:Context):Promise<Response>{
+  const status={turnstileSiteKeyConfigured:!!env.VITE_TURNSTILE_SITE_KEY,turnstileSecretConfigured:!!env.TURNSTILE_SECRET_KEY,relayConfigured:false,backendReady:false,trialDays:60};
+  let backend:URL;
+  try{
+    backend=new URL(env.USLN_PRIVATE_API_URL||'');
+    if(backend.protocol!=='https:'||backend.username||backend.password||backend.search||backend.hash||!env.USLN_LISTING_INTAKE_KEY||env.USLN_LISTING_INTAKE_KEY.length<32)throw Error();
+    status.relayConfigured=true;
+  }catch{return json({configured:false,...status},503);}
+  const endpoint=backend.origin+backend.pathname.replace(/\/$/,'')+'/api/v1/internal/usln/subscription-signup-readiness';
+  const response=await fetch(endpoint,{signal:AbortSignal.timeout(10000),headers:{'X-USLN-Intake-Key':env.USLN_LISTING_INTAKE_KEY!}}).catch(()=>null);
+  if(response?.ok){
+    const result=await response.json().catch(()=>null) as {usln_backend_ready?:boolean;trial_days?:number}|null;
+    status.backendReady=result?.usln_backend_ready===true&&result.trial_days===60;
+  }
+  const configured=status.turnstileSiteKeyConfigured&&status.turnstileSecretConfigured&&status.relayConfigured&&status.backendReady;
+  return json({configured,...status},configured?200:503);
 }
