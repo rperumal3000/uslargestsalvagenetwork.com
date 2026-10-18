@@ -8,17 +8,18 @@ export function ListingRequestForm(){
   const [busy,setBusy]=useState(false);
   const [consent,setConsent]=useState(false);
   const [status,setStatus]=useState('');
+  const [failed,setFailed]=useState(false);
   const set=(name:keyof typeof initial,value:string)=>setValues(previous=>({...previous,[name]:value}));
   async function submit(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();
-    if(turnstileSiteKey&&!token){setStatus('Complete security verification.');return;}
-    setBusy(true);setStatus('');
+    if(turnstileSiteKey&&!token){setFailed(true);setStatus('Complete security verification.');return;}
+    setBusy(true);setStatus('');setFailed(false);
     try{
       const response=await fetch('/api/listing-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,consent,turnstileToken:token})});
       if(!response.ok)throw Error('Unable to submit your listing for review. Please try again later.');
       setStatus('Your business details have been submitted for manual review. Submission does not guarantee publication.');
       setValues(initial);setConsent(false);
-    }catch(error){setStatus(error instanceof Error?error.message:'Unable to submit request');}
+    }catch(error){setFailed(true);setStatus(error instanceof Error?error.message:'Unable to submit request');}
     finally{setBusy(false);}
   }
   const input=(label:string,name:keyof typeof initial,type='text',required=true)=><label key={name}>{label}<input type={type} required={required} value={values[name]} maxLength={180} onChange={event=>set(name,event.target.value)}/></label>;
@@ -42,7 +43,8 @@ export function ListingRequestForm(){
       <label><input type="checkbox" required checked={consent} onChange={event=>setConsent(event.target.checked)}/> I am authorized to request this listing and agree to be contacted for verification.</label>
       {turnstileSiteKey&&<QuoteTurnstile onToken={setToken}/>}
       <button className="cta lead-submit" type="submit" disabled={busy}>{busy?'Sending…':'Request listing review'}</button>
-      <p className="lead-status" role="status" aria-live="polite">{status}</p>
+      <p className={'lead-status'+(failed?' lead-error':'')} role={failed?'alert':'status'} aria-live="polite">{status}</p>
     </form>
   </section>;
 }
+
