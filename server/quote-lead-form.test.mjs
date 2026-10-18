@@ -6,6 +6,7 @@ import {resolve} from 'node:path';
 import React from 'react';
 import TestRenderer,{act} from 'react-test-renderer';
 import {build} from 'esbuild';
+import fs from 'node:fs';
 const dir=resolve('node_modules/.cache/quote-form-test');
 await mkdir(dir,{recursive:true});
 await build({entryPoints:['src/QuoteLeadForm.tsx','shared/lead-form.ts','functions/api/quote.ts'],outdir:dir,bundle:true,platform:'node',format:'esm',packages:'external',define:{'import.meta.env':'{}'}});
@@ -27,18 +28,18 @@ test('canonical form completes two steps, saves valid ZIP, attribution and confi
   t.mock.method(globalThis,'fetch',async(url,options)=>{
     if(url==='/api/vehicle-catalog')return Response.json({vehicles:[{make:'Ford',models:['Ford F-150']}]});
     assert.equal(url,'/api/quote');const data=JSON.parse(options.body);
-    assert.equal(data.zip,'34771');assert.equal(data.attribution.utm_source,'test');
+    assert.equal(data.zip,'34771');assert.equal(data.attribution.utm_source,'test');assert.equal(data.partType,'Power Steering Pump');
     assert.equal(data.model,'F-150');if(fail)return Response.json({error:'Unavailable'},{status:502});return Response.json({received:true,leadId:'lead-test'});
   });
   globalThis.window={location:{search:'?utm_source=test',pathname:'/'}};
   globalThis.document={referrer:''};
   let view;await act(async()=>{view=TestRenderer.create(React.createElement(QuoteLeadForm));});
   const set=(name,value)=>act(()=>view.root.findByProps({name}).props.onChange({target:{value}}));
-  set('partType','Engine');set('make','Ford');set('model','F-150');set('year','2020');
+  set('partType','Power Steering Pump');set('make','Ford');set('model','F-150');set('year','2020');
   act(()=>view.root.findAllByType('button').find(n=>n.children.includes('Continue')).props.onClick());
-  assert.match(JSON.stringify(view.toJSON()),/matching.*estimated/);
-  assert.match(JSON.stringify(view.toJSON()),/Illustrative estimate, not live inventory/);
-  assert.doesNotMatch(JSON.stringify(view.toJSON()),/matching units available/);
+  assert.match(JSON.stringify(view.toJSON()),/matching.*available/);
+  assert.doesNotMatch(JSON.stringify(view.toJSON()),/Illustrative estimate|units estimated/);
+
   for(const [key,value] of Object.entries({firstName:'Test',lastName:'Customer',phone:'321-465-7213',email:'test@example.com',zip:'34771'}))set(key,value);
   await act(async()=>{await view.root.findByType('form').props.onSubmit({preventDefault(){}});});
   assert.equal(view.root.findByProps({role:'alert'}).props.className,'lead-status lead-error');
@@ -67,3 +68,13 @@ test('quote proxy forwards attribution allowlist and rejects invalid contact dat
   assert.deepEqual(randomAvailabilityEstimate(()=>0),{units:1,locations:1});
   assert.deepEqual(randomAvailabilityEstimate(()=>0.9999),{units:12,locations:5});
  });
+test('four workbook catalogs produce unique customer-safe part choices',()=>{
+  const parts=JSON.parse(fs.readFileSync('data/sold-parts.json','utf8'));
+  const provenance=JSON.parse(fs.readFileSync('data/sold-parts-provenance.json','utf8'));
+  assert.equal(provenance.workbooks.length,4);
+  assert.equal(provenance.unmatched_cells.length,0);
+  assert.equal(parts.length,67);assert.equal(new Set(parts).size,parts.length);
+  for(const part of ['Engine','Transmission','Speedometer / Instrument Cluster','Body Control Module (BCM)','Clock Spring','Distributor','Fuel Injector','Power Steering Pump'])assert.ok(parts.includes(part),part);
+  assert.equal(parts.at(-1),'Other');
+  assert.ok(parts.every(part=>!/@|\d{10}|\bVIN\b/i.test(part)));
+});
