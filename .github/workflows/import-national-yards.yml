@@ -1,11 +1,13 @@
-name: Publish USLN national free-yard data
+name: Publish USLN national directory data
 on:
   push:
     branches: [main]
     paths:
       - 'data/carpart-shards/**'
       - 'data/florida-free-yards.json'
+      - 'data/preferred-yards.json'
       - 'scripts/build-yard-data.mjs'
+      - 'scripts/preferred-yards.mjs'
       - '.github/workflows/import-national-yards.yml'
   workflow_dispatch:
 permissions:
@@ -22,10 +24,11 @@ jobs:
         run: node scripts/build-yard-data.mjs
       - name: Verify complete national directory
         run: |
-          node -e "const d=require('./src/data/yards.generated.json'); if(d.length<3500)process.exit(1); if(d.some(x=>x.tier!=='free'||x.verified!==false))process.exit(1); console.log(d.length,'unique free yards')"
+          node -e "const d=require('./src/data/yards.generated.json'); const p=new Set(require('./data/preferred-yards.json').map(x=>x.id)); const ids=new Set(d.map(x=>x.id)); if(d.length<3500||ids.size!==d.length)process.exit(1); if(d.some(x=>x.tier!==(p.has(x.id)?'preferred':'free')||x.verified!==false)||[...p].some(id=>!ids.has(id)))process.exit(1); console.log(d.length,'unique yards;',p.size,'preferred')"
       - name: Commit generated yard directory
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add src/data/yards.generated.json
-          git diff --cached --quiet || (git commit -m 'Publish imported national free yard directory' && git push)
+          git diff --cached --quiet || (git commit -m 'Publish national directory with preferred yards' && git push)
+
