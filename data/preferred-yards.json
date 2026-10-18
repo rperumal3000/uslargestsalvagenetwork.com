@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "5ed015c7ef50864dd3e2",
+    "name": "Big Sky Salvage",
+    "city": "St. Cloud",
+    "state": "FL",
+    "country": "US",
+    "website": "https://www.bigskysalvage.com/",
+    "sourceUrl": "https://www.bigskysalvage.com/",
+    "tier": "preferred",
+    "verified": false
+  },
+  {
+    "id": "cb609bf5a16f47a72b5c",
+    "name": "My Safari Auto Parts",
+    "city": "Kissimmee",
+    "state": "FL",
+    "country": "US",
+    "website": "https://mysafariautoparts.com/",
+    "sourceUrl": "https://mysafariautoparts.com/",
+    "tier": "preferred",
+    "verified": false
+  },
+  {
+    "id": "2c4ae4fe91b9a02d4af3",
+    "name": "Spikey Salvage",
+    "city": "St. Cloud",
+    "state": "FL",
+    "country": "US",
+    "website": "https://spikeysalvage.com/",
+    "sourceUrl": "https://spikeysalvage.com/",
+    "tier": "preferred",
+    "verified": false
+  },
+  {
+    "id": "18048110d8351c00f74d",
+    "name": "Safari Salvage",
+    "city": "Kissimmee",
+    "state": "FL",
+    "country": "US",
+    "website": "https://safariautosalvage.com/",
+    "sourceUrl": "https://safariautosalvage.com/",
+    "tier": "preferred",
+    "verified": false
+  }
+]

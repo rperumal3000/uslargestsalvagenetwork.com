@@ -29,3 +29,12 @@ test('participating workbook yards appear once in their corrected category',()=>
   assert.equal(new Set(result.map(y=>y.id)).size,result.length);
   assert.ok(!JSON.stringify(participating).includes('@'));
 });
+test('unlocated suppliers have explicit pending status instead of invented locations',()=>{
+  const pending={...yard,city:'',state:'',locationPending:true,tier:'participating'};
+  assert.equal(overlayClassified([],[pending],'participating')[0].city,'');
+  assert.throws(()=>overlayClassified([],[{...pending,locationPending:false}],'participating'),/Invalid/);
+  assert.throws(()=>overlayPreferred([],[{...pending,tier:'preferred'}]),/Invalid/);
+  const published=JSON.parse(fs.readFileSync(new URL('../data/participating-yards.json',import.meta.url),'utf8'));
+  assert.equal(published.length,309);
+  assert.equal(published.filter(y=>y.locationPending).length,3);
+});

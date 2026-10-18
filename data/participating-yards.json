@@ -1,5 +1,16 @@
 [
   {
+    "name": "11th Avenue Auto Recyclers",
+    "city": "Hialeah",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.AutoTruckRecyclers.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "d90b9ecd9a7e434c9e6a",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "797926f0592957ed6959",
     "name": "301 Auto Parts-PRP Freight, IPART, CDC",
     "city": "Olanta",
@@ -20,6 +31,26 @@
     "website": "http://www.4BrothersInc.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "f825304f3572fff7df79",
+    "name": "410 Auto Wrecking",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Buckley",
+    "state": "WA"
+  },
+  {
+    "name": "A & A Partners",
+    "city": "Brentwood",
+    "state": "CA",
+    "country": "US",
+    "website": "http://www.1800CaddysOne.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "5a395f7d26b4a3e176c8",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "ca50a0834bb9a5f4d10d",
@@ -99,6 +130,28 @@
     "tier": "participating"
   },
   {
+    "name": "A-1 Island Auto Salvage",
+    "city": "Merritt Island",
+    "state": "FL",
+    "country": "US",
+    "website": "http://trade3954.car-part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "7954e93da74919509081",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "A-1 Rylie Auto Parts",
+    "city": "Dallas",
+    "state": "TX",
+    "country": "US",
+    "website": "http://www.A1RylieAutoParts.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "c5db17fff2aef60f638a",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "a66df8b1146c730c916e",
     "name": "AA Auto",
     "city": "North Little Rock",
@@ -143,6 +196,17 @@
     "tier": "participating"
   },
   {
+    "name": "ABC Used Parts",
+    "city": "Colorado Springs",
+    "state": "CO",
+    "country": "US",
+    "website": "http://trade3528.Car-Part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "6426801c7b5e74c402ee",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "e959f2d0c4eb56e938f7",
     "name": "Abco Fridley Auto Parts",
     "city": "Fridley",
@@ -156,13 +220,22 @@
   {
     "id": "f065c7629c40d01d63b2",
     "name": "AC Auto Salvage",
-    "city": "Athens",
+    "city": "Hull",
     "state": "GA",
     "country": "US",
     "verified": false,
     "website": "http://www.ACAutoInc.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "78659b73d021984467af",
+    "name": "Ace Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Mobile",
+    "state": "AL"
   },
   {
     "id": "242c4fb57c687eee70c4",
@@ -198,6 +271,15 @@
     "tier": "participating"
   },
   {
+    "id": "936f55f1726c5d680621",
+    "name": "Advance Auto Parts, Inc.",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Raleigh",
+    "state": "NC"
+  },
+  {
     "id": "7e915c63b7293682d92d",
     "name": "Advanced Automotive Recyclers",
     "city": "Southfield",
@@ -229,6 +311,28 @@
     "website": "http://www.KnoxAuto.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Aesop Auto -Tri State Auto Parts - PRP Freight",
+    "city": "Walls",
+    "state": "MS",
+    "country": "US",
+    "website": "http://www.SmithsTriState.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "42e9d2d91d1897ebc156",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "Affordable Auto Salvage",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.AffordableAutoSalvageFL.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "938cfc8dcd6a4d2e29ca",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "69a4ab63c2d1d8268a80",
@@ -330,6 +434,24 @@
     "tier": "participating"
   },
   {
+    "id": "7ff77cedc7659e92d913",
+    "name": "Alpha-Omega Imports & American",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Kennedale",
+    "state": "TX"
+  },
+  {
+    "id": "0ec11985ae713188d6a2",
+    "name": "Andersen Wrecking Co., Inc.",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Kearney",
+    "state": "NE"
+  },
+  {
     "id": "fd84bab4022c08d42f99",
     "name": "Andre Auto Salvage",
     "city": "El Paso",
@@ -372,6 +494,15 @@
     "website": "http://www.ArizonaAutoParts.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "3fea8857719365fc049d",
+    "name": "Arkansas Pik-A-Part Auto Salvage",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Hartman",
+    "state": "AR"
   },
   {
     "id": "ef0bd35013048e9d0746",
@@ -418,6 +549,16 @@
     "tier": "participating"
   },
   {
+    "id": "1924e18a0c2edc72f3dd",
+    "name": "Auto Nation Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "",
+    "state": "",
+    "locationPending": true
+  },
+  {
     "id": "d4d0ea94704e915d5787",
     "name": "Awesome Auto Sales & Salvage LLC",
     "city": "Mondovi",
@@ -445,6 +586,15 @@
     "country": "US",
     "verified": false,
     "tier": "participating"
+  },
+  {
+    "id": "05cc16242ea70aea40f1",
+    "name": "B & R Auto Wrecking - Tacoma",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Spanaway",
+    "state": "WA"
   },
   {
     "id": "269f822d4a98db97526c",
@@ -489,6 +639,15 @@
     "website": "http://www.BandWSalvage.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "be7dd6561de8cea487e4",
+    "name": "B&R Auto Wrecking",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Oroville",
+    "state": "CA"
   },
   {
     "id": "e711460f50fdaaff1d5f",
@@ -546,6 +705,17 @@
     "tier": "participating"
   },
   {
+    "name": "Benzeen Auto Parts Hayward",
+    "city": "Hayward",
+    "state": "CA",
+    "country": "US",
+    "website": "http://trade6029.car-part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "dc420a7a4721423cc2c5",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "4c0d50fea6c9a85f336a",
     "name": "Benzeen Auto Parts Los Angeles",
     "city": "North Hollywood",
@@ -577,6 +747,17 @@
     "website": "http://www.BigSamAutoParts.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Binford Auto Wrecking",
+    "city": "Kent",
+    "state": "WA",
+    "country": "US",
+    "website": "http://www.BinfordMetals.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "f00f15b816bb6373a404",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "5acbad511ff7e2866ea6",
@@ -621,6 +802,17 @@
     "website": "http://www.BrewsterAuto.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Brickyard Imported Cars",
+    "city": "Brooklyn",
+    "state": "IN",
+    "country": "US",
+    "website": "http://www.BrickyardImportedCars.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "af932a0cb02b14b71680",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "3a442d3c176a9771eeae",
@@ -696,6 +888,15 @@
     "tier": "participating"
   },
   {
+    "id": "6684c23df022e35b8acc",
+    "name": "California Auto Parts & Auto Dismantlers",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Modesto",
+    "state": "CA"
+  },
+  {
     "id": "5e604dcac70e16e546e1",
     "name": "Callahan Auto Parts",
     "city": "Mesquite",
@@ -729,6 +930,15 @@
     "tier": "participating"
   },
   {
+    "id": "4c48b17afabba3628134",
+    "name": "Carz R Us 1",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Armington",
+    "state": "IL"
+  },
+  {
     "id": "0c045dcec4dfeff90e47",
     "name": "Celaya Used Auto Parts",
     "city": "Houston",
@@ -760,6 +970,17 @@
     "website": "http://www.CentralFloridaAutoSalvage.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Central Florida Auto Yard",
+    "city": "Auburndale",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.Cfay.net",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "63d5a0fcd202b7c8a121",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "fe5ce9d0fad225e2d4fe",
@@ -839,6 +1060,28 @@
     "tier": "participating"
   },
   {
+    "name": "Cocoa Auto Salvage - PRP Freight, RCD",
+    "city": "Cocoa",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.CocoaAutoSalvage.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "868d81ada6daaee8c00b",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "Columbia Used Auto Parts",
+    "city": "Decatur",
+    "state": "GA",
+    "country": "US",
+    "website": "http://www.CapUsedAutoParts.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "0c5aaac5134744e811e7",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "feb0b41ac11ed88a4400",
     "name": "Community Auto Recycling",
     "city": "Erie",
@@ -872,6 +1115,16 @@
     "tier": "participating"
   },
   {
+    "id": "3eea39575beec3605e00",
+    "name": "Cousineau Used Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "",
+    "state": "",
+    "locationPending": true
+  },
+  {
     "id": "15daac04fd6845b755a2",
     "name": "Coutu Truck Country",
     "city": "Willimantic",
@@ -892,6 +1145,17 @@
     "website": "http://www.CrosstownAutoParts.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Curtice Auto Parts LLC",
+    "city": "Curtice",
+    "state": "OH",
+    "country": "US",
+    "website": "http://www.CurticeAutoParts.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "ea657aed1584c658462e",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "b2b530573ea8b819eedb",
@@ -923,6 +1187,15 @@
     "website": "http://www.DavidsonUsedAutoParts.net",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "2c1a8a4332792370670f",
+    "name": "Davis Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Tazewell",
+    "state": "TN"
   },
   {
     "id": "641e3f3a5856483b5c30",
@@ -1064,6 +1337,28 @@
     "tier": "participating"
   },
   {
+    "name": "Eagle Auto Parts - PRP Freight, CDC",
+    "city": "Three Rivers",
+    "state": "MI",
+    "country": "US",
+    "website": "http://www.EagleAuto.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "8d6d915029bdec4d6846",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "Eco Auto Recycler, LLC",
+    "city": "Joliet",
+    "state": "IL",
+    "country": "US",
+    "website": "http://www.EcoAutoRecycler.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "5a63cade8c8a6e99bb8a",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "2a86c765a1a18c5214cf",
     "name": "ECO Green Auto Parts",
     "city": "Orlando",
@@ -1084,6 +1379,15 @@
     "website": "http://www.ELandMAuto.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "e4c082a8f6045bd72769",
+    "name": "El Pulpo Parts LV",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Las Vegas",
+    "state": "NV"
   },
   {
     "id": "9b84f20e79fc2b020a0f",
@@ -1108,6 +1412,16 @@
     "tier": "participating"
   },
   {
+    "name": "EPIC AUTO SALVAGE (Formerly Buy Rite)",
+    "city": "Auburndale",
+    "state": "FL",
+    "country": "US",
+    "sourceUrl": "https://www.localautosalvage.com/Florida/",
+    "id": "6912c55a542ca6b02555",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "7f2e6ba460a025535eb3",
     "name": "European Auto Recycling",
     "city": "Rancho Cordova",
@@ -1117,6 +1431,28 @@
     "website": "http://www.EuropeanAutoRecycling.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Farris Auto Salvage",
+    "city": "Grand Prairie",
+    "state": "TX",
+    "country": "US",
+    "website": "http://www.FarrisUsedAutoParts.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "a51bdc267dc758e91fd4",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "Farritor Auto Parts",
+    "city": "Broken Bow",
+    "state": "NE",
+    "country": "US",
+    "website": "http://www.FarritorAutoParts.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "7db9b2d886dafc505975",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "afce4419b8d71a401494",
@@ -1207,6 +1543,28 @@
     "tier": "participating"
   },
   {
+    "name": "Florida Dial-A-Part",
+    "city": "Riverview",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.FLDialAPart.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "1117d729587f20d45cad",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "Flower's Auto Wreckers",
+    "city": "Smithton",
+    "state": "PA",
+    "country": "US",
+    "website": "http://www.FlowersAutoWreckers.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "936c0d44706850126c69",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "67e77eb651de8d5b6311",
     "name": "Franks Auto & Truck Salvage, LLC",
     "city": "Apache Junction",
@@ -1236,6 +1594,17 @@
     "country": "US",
     "verified": false,
     "tier": "participating"
+  },
+  {
+    "name": "G & C Auto Parts",
+    "city": "Mims",
+    "state": "FL",
+    "country": "US",
+    "website": "http://trade5713.car-part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "24f671186053ccf155a9",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "bdb4fb193c660f86d700",
@@ -1271,6 +1640,17 @@
     "tier": "participating"
   },
   {
+    "name": "Glisson Auto",
+    "city": "Evansville",
+    "state": "IN",
+    "country": "US",
+    "website": "http://www.GlissonAuto.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "0c8aff4ade73dc92979c",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "dc700c4299cb1a02a9f5",
     "name": "Global Auto Recycling & Repair",
     "city": "Elgin",
@@ -1302,6 +1682,17 @@
     "website": "http://www.GreenMeadowAutoSalvage.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Green Star Auto Recyclers",
+    "city": "Orlando",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.GSARorlando.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "3c981cc23cecd312734b",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "918294e57108fc73cbee",
@@ -1370,6 +1761,17 @@
     "tier": "participating"
   },
   {
+    "name": "Hillbilly's Junkyard",
+    "city": "Bentonville",
+    "state": "VA",
+    "country": "US",
+    "website": "http://www.HillbillysJunkyard.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "23f843690aea618fdbe1",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "e6e130d9b73be479b170",
     "name": "HK Auto Salvage",
     "city": "Montebello",
@@ -1379,6 +1781,26 @@
     "website": "http://www.HKAutoParts.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "ddb7276fdaf81e0cfefa",
+    "name": "Holland's Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Hollister",
+    "state": "FL"
+  },
+  {
+    "name": "Howard Salvaging LLC",
+    "city": "Bristol",
+    "state": "IN",
+    "country": "US",
+    "website": "http://www.HowardSalvagingLLC.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "4bca3441cee9b0122955",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "2c89c2f1e5c76d08155e",
@@ -1425,6 +1847,28 @@
     "tier": "participating"
   },
   {
+    "name": "Hwy 60 Auto Salvage",
+    "city": "Houston",
+    "state": "AR",
+    "country": "US",
+    "website": "http://trade1272.car-part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "9de8d66353f8bb3be8b0",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "I-30 Auto Recyclers",
+    "city": "Cumby",
+    "state": "TX",
+    "country": "US",
+    "website": "http://trade1131.car-part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "13d86b00ccc0cdbf8dec",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "f7af9dff7a5d585e7f89",
     "name": "I-80 Auto Parts, Inc.- PRP Freight, CDC",
     "city": "Gary",
@@ -1447,6 +1891,28 @@
     "tier": "participating"
   },
   {
+    "name": "iDrive Auto Parts - PRP Freight, MICAR CERTIFIED, ARA Certified Recycler, ARA Gold Seal Certified, C",
+    "city": "Warren",
+    "state": "MI",
+    "country": "US",
+    "website": "http://www.iDriveAutoParts.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "6c6b96830841b00a1a19",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "Import Salvage Parts & Autos",
+    "city": "Nevada",
+    "state": "TX",
+    "country": "US",
+    "website": "http://www.ImportSalvageParts.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "605909a0c459a63dbb0f",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "85434aeb9c0c809f30ce",
     "name": "Intermountain Auto Recycling - PRP Freight",
     "city": "Idaho Falls",
@@ -1467,6 +1933,17 @@
     "website": "http://trade9807.Car-Part.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "J & T Auto Parts - PRP Freight",
+    "city": "Marion",
+    "state": "NC",
+    "country": "US",
+    "website": "http://www.JandTAuto.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "1995fc38f5540c888de2",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "fa6989e53064ec571652",
@@ -1566,6 +2043,15 @@
     "tier": "participating"
   },
   {
+    "id": "ee215f07a77041de9df7",
+    "name": "Lacy Auto Parts Inc",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Charles City",
+    "state": "VA"
+  },
+  {
     "id": "48a21eca70df369eff99",
     "name": "Lake Point Auto Recycling",
     "city": "Tooele",
@@ -1617,6 +2103,16 @@
     "website": "http://www.LashinsAutoSalvage.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "abcd1d1e634666f963c9",
+    "name": "Life Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "",
+    "state": "",
+    "locationPending": true
   },
   {
     "id": "c0becf1281fccdb0f077",
@@ -1694,6 +2190,48 @@
     "tier": "participating"
   },
   {
+    "id": "78e4aeff02a41ccc2225",
+    "name": "M.L. Norwood Auto Recycling",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "North Grafton",
+    "state": "MA"
+  },
+  {
+    "name": "Manuel's Used Auto Parts",
+    "city": "Pasadena",
+    "state": "TX",
+    "country": "US",
+    "website": "http://www.ManuelsUsedAutoParts.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "ac5c988789e53df66ac9",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "Matlock Used Car & Parts - Team PRP, ARA-Gold Seal, CAR, CDC (Claremont)",
+    "city": "Claremont",
+    "state": "NC",
+    "country": "US",
+    "website": "http://trade4145.Car-Part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "92bdc3ee22e972dbc32c",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "MAX AUTO PARTS",
+    "city": "Montgomery",
+    "state": "AL",
+    "country": "US",
+    "website": "http://www.MaxAutoParts2678.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "a9d770328b58c853ffa0",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "553d29d0246b6e8411c3",
     "name": "McCarty Auto Parts",
     "city": "Hazlehurst",
@@ -1703,6 +2241,15 @@
     "website": "http://www.McCartyAuto.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "8e463c39cce208b828b2",
+    "name": "Metro Auto Recyclers",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Valparaiso",
+    "state": "IN"
   },
   {
     "id": "9d002c522cde175bb66c",
@@ -1747,6 +2294,26 @@
     "website": "http://www.MikesAutoSalvageLLC.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "39baf7be6acf0e3dabf9",
+    "name": "MOPAR Genuine Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Westbury",
+    "state": "NY"
+  },
+  {
+    "name": "Morgan's Auto",
+    "city": "Paoli",
+    "state": "IN",
+    "country": "US",
+    "website": "http://www.MorgansAutoSalvage.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "0a74edf665afc9c32301",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "ed1d6d383226418de146",
@@ -1846,6 +2413,15 @@
     "tier": "participating"
   },
   {
+    "id": "eb75b25ab44536872a16",
+    "name": "North Brevard Auto Salvage",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Mims",
+    "state": "FL"
+  },
+  {
     "id": "6aa452870f7b8da3e123",
     "name": "North End Auto Wrecking Inc",
     "city": "Dubuque",
@@ -1875,6 +2451,17 @@
     "website": "http://www.ODRAutoWrecking.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Omni Auto LLC",
+    "city": "Detroit",
+    "state": "MI",
+    "country": "US",
+    "website": "http://trade5506.Car-Part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "afd37997f7f8848ab1de",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "b0ee3198410c6f860a70",
@@ -1943,6 +2530,26 @@
     "tier": "participating"
   },
   {
+    "id": "0a5ef958fb09c8cb6f49",
+    "name": "Parts Geek, LLC",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Las Vegas",
+    "state": "NV"
+  },
+  {
+    "name": "Parts World",
+    "city": "Roosevelt",
+    "state": "OK",
+    "country": "US",
+    "website": "http://www.PartsWorldRoosevelt.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "e94b654f4e6557cc27d2",
+    "tier": "participating",
+    "verified": false
+  },
+  {
     "id": "e1e5eeaa713324932ede",
     "name": "Patterson Auto Wrecking - PRP Freight, ARA, CDC",
     "city": "Cochranton",
@@ -1965,6 +2572,26 @@
     "tier": "participating"
   },
   {
+    "name": "Pitt-Mon Auto",
+    "city": "Monongahela",
+    "state": "PA",
+    "country": "US",
+    "website": "http://www.PittmonAuto.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "916f20ba85f1fa7a45b3",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "id": "87f2999bdd37a1008618",
+    "name": "Randy's Auto Sales and Salvage",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Eau Claire",
+    "state": "WI"
+  },
+  {
     "id": "6dac7011a3444aebb3e8",
     "name": "Rapid Auto Salvage",
     "city": "Rapid City",
@@ -1985,6 +2612,17 @@
     "website": "http://trade3353.car-part.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Raw Auto Parts",
+    "city": "Auburndale",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.rawautofl.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "583228e04dce2b1dae0f",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "11643f8580ebbfbdc3ab",
@@ -2097,6 +2735,25 @@
     "tier": "participating"
   },
   {
+    "name": "Rocco's New & Used Auto Parts",
+    "city": "West Palm Beach",
+    "state": "FL",
+    "country": "US",
+    "sourceUrl": "https://www.localautosalvage.com/Florida/",
+    "id": "46327a04f89dfb316fce",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "id": "63c6d8ac0df32a4bc56c",
+    "name": "RockAuto, LLC",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Madison",
+    "state": "WI"
+  },
+  {
     "id": "484e175a1969cb368c85",
     "name": "Rocki Top Auto Salvage - ARA, PRP Freight",
     "city": "Glen Flora",
@@ -2108,6 +2765,15 @@
     "tier": "participating"
   },
   {
+    "id": "75f415f44eec94974237",
+    "name": "Rogers Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Ellisville",
+    "state": "MS"
+  },
+  {
     "id": "0c89b4baa402f8860259",
     "name": "Route 57 Auto Salvage",
     "city": "Port Murray",
@@ -2117,6 +2783,37 @@
     "website": "http://www.RT57Parts.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "f1c131e78f05c35f1204",
+    "name": "Salvage One Used Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Coeburn",
+    "state": "VA"
+  },
+  {
+    "name": "Sam Auto Salvage",
+    "city": "Charlotte",
+    "state": "NC",
+    "country": "US",
+    "website": "http://www.SamsAutoSalvage.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "c57a78c6db4dceb2a61b",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "name": "Santa Maria Recycling Center",
+    "city": "Santa Maria",
+    "state": "CA",
+    "country": "US",
+    "website": "http://trade4826.car-part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "3675777bb50db510158d",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "a36f6a86b4039bb693e4",
@@ -2139,6 +2836,17 @@
     "website": "http://www.SchronceUsedParts.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Select Auto Parts",
+    "city": "Clearwater",
+    "state": "FL",
+    "country": "US",
+    "website": "http://www.SelectAutoPartsFL.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "06d93c578c0525e705cf",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "4386ac78bb36762f96f3",
@@ -2194,6 +2902,24 @@
     "website": "http://www.SmittysAutoRecycling.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "id": "da34fa1ba37d45f30181",
+    "name": "Southern Import Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Grover",
+    "state": "NC"
+  },
+  {
+    "id": "7f9e58ee5452b4c425e7",
+    "name": "Spalding Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Spokane Valley",
+    "state": "WA"
   },
   {
     "id": "6e6a1273a26b33c9e8f6",
@@ -2273,6 +2999,15 @@
     "tier": "participating"
   },
   {
+    "id": "3a8be8c14f4f48be96ea",
+    "name": "SuperNiceParts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Lumberton",
+    "state": "NJ"
+  },
+  {
     "id": "d9f1f57208b6dcc82907",
     "name": "Supreme Truck & Auto Parts LLC",
     "city": "Kennewick",
@@ -2282,6 +3017,17 @@
     "website": "http://trade8245.Car-Part.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "Tallant Bros. Auto Parts",
+    "city": "Cumming",
+    "state": "GA",
+    "country": "US",
+    "website": "http://www.TallantBrothers.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "16751ce64d52b950226e",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "f68f11a22e1b04b636d7",
@@ -2300,6 +3046,17 @@
     "country": "US",
     "verified": false,
     "tier": "participating"
+  },
+  {
+    "name": "Tapatio Auto Parts",
+    "city": "San Diego",
+    "state": "CA",
+    "country": "US",
+    "website": "http://trade6156.Car-Part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "10028bde0336de0408a8",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "be62bb1f4dbb719ab74f",
@@ -2335,6 +3092,35 @@
     "tier": "participating"
   },
   {
+    "name": "Toyo Pros Used Auto Parts, LLC",
+    "city": "Commerce City",
+    "state": "CO",
+    "country": "US",
+    "website": "http://www.ToyoPros.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "f99583bf0ae1806b5d81",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "id": "594d6b0968455f049557",
+    "name": "TOYS POWERSPORTS",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Jacksonville",
+    "state": "FL"
+  },
+  {
+    "id": "f0ad7043b56559020a95",
+    "name": "Trilenium Salvage Co",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Morganville",
+    "state": "NJ"
+  },
+  {
     "id": "c71f5da1893d87b2ad96",
     "name": "Tyrone Auto Salvage",
     "city": "Tyrone",
@@ -2346,6 +3132,26 @@
     "tier": "participating"
   },
   {
+    "name": "United Auto Recyclers - Team PRP",
+    "city": "Omaha",
+    "state": "NE",
+    "country": "US",
+    "website": "http://www.UnitedAutoRecyclers.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "779b563eb797fc0fbcb9",
+    "tier": "participating",
+    "verified": false
+  },
+  {
+    "id": "cec8db9a0477ee2b5dba",
+    "name": "US Auto Parts",
+    "country": "US",
+    "tier": "participating",
+    "verified": false,
+    "city": "Georgetown",
+    "state": "KY"
+  },
+  {
     "id": "023650239c84d351ffbd",
     "name": "USA Auto Recycling",
     "city": "Templeton",
@@ -2355,6 +3161,17 @@
     "website": "http://www.USAAutoRecyclingInc.com",
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
     "tier": "participating"
+  },
+  {
+    "name": "USA Auto Sales-Service & Salvage",
+    "city": "Shelbyville",
+    "state": "TN",
+    "country": "US",
+    "website": "http://trade1913.Car-Part.com",
+    "sourceUrl": "https://www.car-part.com/dealersaz.shtml",
+    "id": "c8d19109c15366b50f9a",
+    "tier": "participating",
+    "verified": false
   },
   {
     "id": "6a0ffa68ece9a68658dd",

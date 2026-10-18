@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-const fields = new Set(['id','name','city','state','country','website','phone','sourceUrl','verified','tier']);
+const fields = new Set(['id','name','city','state','country','website','phone','sourceUrl','verified','tier','locationPending']);
 export function overlayPreferred(yards, preferred) {
   return overlayClassified(yards, preferred, 'preferred');
 }
@@ -12,7 +12,9 @@ export function overlayClassified(yards, preferred, tier) {
   for (const yard of preferred) {
     if (!yard || Object.keys(yard).some(key => !fields.has(key)) ||
         !/^[a-f0-9]{20}$/.test(yard.id) || seen.has(yard.id) ||
-        !yard.name || !yard.city || !/^[A-Z]{2}$/.test(yard.state) ||
+        !yard.name || (yard.locationPending === true
+          ? (tier !== 'participating' || yard.city !== '' || yard.state !== '')
+          : (!yard.city || !/^[A-Z]{2}$/.test(yard.state))) ||
         !['US','CA'].includes(yard.country) || yard.tier !== tier || yard.verified !== false) {
       throw Error('Invalid or duplicate preferred business listing');
     }
