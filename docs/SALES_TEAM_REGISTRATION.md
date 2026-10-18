@@ -4,7 +4,7 @@ The `/salvagepilot` page asks only for an email. It does not collect company, te
 
 After explicit email confirmation, SalvagePilot sends a temporary password. The existing User security module requires the first password change and MFA. The person then enters their name before reaching the assigned portal. This same identity process applies to employees, parts purchasers, suppliers/vendors and subscribers. Internal roles require authorized assignment.
 
-A USLN SalvagePilot signup opens the subscriber portal after onboarding. The business administrator enters company name, sales team name (initially Sales 1) and license count. Each team requires at least five licenses: sales, support, purchase, accounting and delivery manager. Additional licenses can use those roles. A company may add more teams, each with an independent subscription and two-calendar-month trial. Current pricing is USD 30/license/month, with a minimum USD 150/team/month after the trial. No payment is collected at signup. Chase/Zelle access activates only after staff verifies payment.
+A USLN SalvagePilot signup opens the subscriber portal after onboarding. The business administrator enters company name, sales team name (initially Sales 1) and license count. Each team requires at least five licenses: sales, support, purchase, accounting and delivery manager. Additional licenses can use those roles. A company may add more teams, each with an independent subscription and 60-day trial. Current pricing is USD 30/license/month, with a minimum USD 150/team/month after the trial. No payment is collected at signup. Chase/Zelle access activates only after staff verifies payment.
 
 The business administrator manages subscriptions without receiving platform administrator permissions. New team users first receive email verification, then temporary credentials; each uses the same password/MFA/name setup. Existing company names require an audited staff ownership link. For Big Sky Salvage LLC, staff must link the existing tenant and reconcile existing team users rather than claim or duplicate them by company name.
 
@@ -17,3 +17,6 @@ The business administrator manages subscriptions without receiving platform admi
 5. Run a controlled staging signup and verify actual email delivery, one-use/24-hour verification, temporary-password delivery, first password change, MFA/recovery codes, name entry, portal routing, five-role licensing, independent trials and manual payment restoration before customer launch.
 
 Email transport is mocked in automated tests. Production secrets, real email delivery and production deployment have not been verified. Both public flows fail closed when required configuration is missing. The older structured review intake remains available for historical requests but the new USLN form no longer sends business/team arrays.
+
+
+Read-only configuration check: GET `/api/salvagepilot-registration` reports whether the public site key, server secret, private relay and enabled backend are configured. It does not send email or create an account. Gmail authorization and a complete live signup test remain separate.
