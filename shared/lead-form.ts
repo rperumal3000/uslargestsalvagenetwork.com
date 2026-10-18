@@ -1,4 +1,5 @@
 /** Canonical, yard-independent customer lead rules for PilotCore sites. */
+import soldParts from '../data/sold-parts.json';
 export type VehicleSelection={partType:string;make:string;model:string;year:string};
 export type InventoryAvailability={units:number;locations:number;confirmedAt:string};
 export type AvailabilityEstimate={units:number;locations:number};
@@ -7,7 +8,7 @@ export function randomAvailabilityEstimate(random:()=>number=Math.random):Availa
   return {units:1+Math.floor(random()*12),locations:1+Math.floor(random()*5)};
 }
 export type AvailabilityLookup=(selection:VehicleSelection,signal:AbortSignal)=>Promise<InventoryAvailability|null>;
-export const defaultParts=['Engine','Transmission','ABS Module','Transfer Case','Axle Assembly','Airbag','Steering Column','Driveshaft','Wheel','Headlight','Radiator','A/C Compressor','Door','Bumper','Other'];
+export const defaultParts:string[]=soldParts;
 export const attributionKeys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','msclkid','google_ads_account_id','google_ads_campaign_id','google_ads_ad_group_id','google_ads_ad_id','keyword','matchtype','device','network'] as const;
 export function validAvailability(value:InventoryAvailability|null,now=Date.now()):value is InventoryAvailability {
   if(!value)return false;
