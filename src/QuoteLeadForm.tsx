@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {emailStatus,quoteReceiptMessage} from '../shared/communication-hub';
 import {captureAttribution,contactError,defaultParts,validAvailability,randomAvailabilityEstimate,type AvailabilityEstimate,type AvailabilityLookup,type InventoryAvailability} from '../shared/lead-form';
 
 export const turnstileSiteKey=import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
@@ -93,7 +94,7 @@ export function QuoteLeadForm({brandName='USLN',catalogUrl='/api/vehicle-catalog
       const response=await fetch(submitUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,attribution,turnstileToken,website:values.website||'',landingPage:window.location.pathname+window.location.search,referrer:document.referrer,submittedAt:new Date().toISOString()})});
       const result=await response.json().catch(()=>({}));
       if(!response.ok||result.received!==true||!result.leadId)throw new Error('Your request could not be saved. Please try again.');
-      setReceived(true);setStatus('Your quote request was received. Our parts team will contact you after confirming compatibility and availability.');
+      setReceived(true);setStatus(quoteReceiptMessage(emailStatus(result.emailStatus)));
       const events=window as unknown as {dataLayer?:Record<string,unknown>[]};
       events.dataLayer??=[];events.dataLayer.push({event:'salvagepilot_lead_submitted',lead_id:result.leadId});
     }catch(err){setStatus(err instanceof Error?err.message:'Unable to send request. Please try again.');}

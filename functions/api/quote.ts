@@ -1,5 +1,6 @@
 /** Durable customer lead intake. Email delivery is configured separately. */
 import {attributionKeys,contactError} from '../../shared/lead-form';
+import {emailStatus} from '../../shared/communication-hub';
 interface Env { TURNSTILE_SECRET_KEY?:string; USLN_LISTING_INTAKE_KEY?:string; }
 interface Context { request:Request; env:Env; }
 const json=(payload:object,status=200)=>new Response(JSON.stringify(payload),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
@@ -64,9 +65,9 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   const target='https://api.salvagepilot.com/api/leads';
   const response=await fetch(target,{method:'POST',headers:{'Content-Type':'application/json','X-USLN-Intake-Key':env.USLN_LISTING_INTAKE_KEY},body:JSON.stringify(data)}).catch(()=>null);
   if(!response?.ok)return json({error:'SalvagePilot could not store the request. Confirm this domain has an active Main Contact form.'},502);
-  const result=await response.json() as {success?:boolean;lead_id?:string};
+  const result=await response.json() as {success?:boolean;lead_id?:string;email_status?:string};
   if(result.success!==true || !result.lead_id)return json({error:'Lead persistence was not confirmed'},502);
-  return json({received:true,leadId:result.lead_id});
+  return json({received:true,leadId:result.lead_id,emailStatus:emailStatus(result.email_status)});
 }
 
 

@@ -1,0 +1,130 @@
+[
+  {
+    "name": "BackToRoad Auto Parts",
+    "city": "Las Vegas",
+    "state": "NV",
+    "phone": "+1 775-312-2799",
+    "description": "Used auto parts supplier in Las Vegas, NV. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "A-1 Auto Parts & Salvage",
+    "city": "Tulsa",
+    "state": "OK",
+    "phone": "+1 918-234-4022",
+    "description": "Used auto parts supplier in Tulsa, OK. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "Barry's U Pull It Auto Parts",
+    "city": "Theodore",
+    "state": "AL",
+    "phone": "+1 251-653-2925",
+    "description": "Used auto parts supplier in Theodore, AL. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "Dukes Auto Salvage",
+    "city": "Augusta",
+    "state": "GA",
+    "phone": "+1 706-790-5633",
+    "description": "Used auto parts supplier in Augusta, GA. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "Starz Auto Parts",
+    "city": "Byram",
+    "state": "MS",
+    "phone": "+1 601-373-2511",
+    "description": "Used auto parts supplier in Byram, MS. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "A & B Wrecking Yard",
+    "city": "Helena",
+    "state": "MT",
+    "phone": "+1 406-458-5524",
+    "description": "Used auto parts supplier in Helena, MT. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "Adams Auto Parts",
+    "city": "Greenville",
+    "state": "SC",
+    "phone": "+1 864-269-3521",
+    "description": "Used auto parts supplier in Greenville, SC. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "Farrell's Auto Wrecking",
+    "city": "Mount Vernon",
+    "state": "WA",
+    "phone": "+1 360-424-4231",
+    "description": "Used auto parts supplier in Mount Vernon, WA. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "U Need a Part",
+    "city": "East Patchogue",
+    "state": "NY",
+    "phone": "+1 631-286-7800",
+    "description": "Used auto parts supplier in East Patchogue, NY. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "AM Used Auto Parts, LLC",
+    "city": "",
+    "state": "FL",
+    "phone": "+1 813-463-0955",
+    "description": "Used auto parts supplier in Florida. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "Florida auto recycling",
+    "city": "Apopka",
+    "state": "FL",
+    "phone": "+1 407-291-6999",
+    "description": "Used auto parts supplier in Apopka, FL. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "Ernie's Affordable Auto Salvage",
+    "city": "Lake Worth Beach",
+    "state": "FL",
+    "phone": "+1 561-721-1111",
+    "description": "Used auto parts supplier in Lake Worth Beach, FL. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "Branif Used Auto Parts",
+    "city": "Miami",
+    "state": "FL",
+    "phone": "+1 305-638-9956",
+    "description": "Used auto parts supplier in Miami, FL. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "A1A Auto Parts Inc",
+    "city": "Lakeland",
+    "state": "FL",
+    "phone": "+1 863-646-5785",
+    "description": "Used auto parts supplier in Lakeland, FL. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "MSB Junk Cars & Used Auto Parts",
+    "city": "Punta Gorda",
+    "state": "FL",
+    "phone": "+1 941-575-4008",
+    "description": "Used auto parts supplier in Punta Gorda, FL. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  },
+  {
+    "name": "International Auto Parts",
+    "city": "Spring Hill",
+    "state": "FL",
+    "phone": "+1 813-995-9350",
+    "description": "Used auto parts supplier in Spring Hill, FL. Contact the business to confirm parts and service availability.",
+    "category": "reseller"
+  }
+]

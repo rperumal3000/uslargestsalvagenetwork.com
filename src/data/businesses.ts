@@ -1,7 +1,8 @@
 /** Editorial starter catalog. No asserted revenue/sales ranking or affiliation. */
 export type BusinessCategory = 'reseller' | 'network' | 'directory' | 'supplier';
-export interface BusinessListing { name:string; url:string; description:string; category:BusinessCategory; }
-export const businesses:BusinessListing[] = [
+import additionalResellers from '../../data/additional-resellers.json';
+export interface BusinessListing { id?:string; name:string; url?:string; description:string; category:BusinessCategory; city?:string; state?:string; phone?:string; }
+const starterBusinesses:BusinessListing[] = [
   {name:'LKQ Online',url:'https://www.ebay.com/str/LKQonline',description:'Online storefront for recycled automotive parts',category:'reseller'},
   {name:'CarParts.com',url:'https://www.carparts.com',description:'Online replacement auto parts retailer; product availability varies',category:'reseller'},
   {name:'RockAuto',url:'https://www.rockauto.com',description:'Online auto parts catalog and retailer',category:'reseller'},
@@ -27,3 +28,5 @@ export const businesses:BusinessListing[] = [
   {name:'DENSO',url:'https://www.denso.com',description:'Original-equipment automotive technology and components supplier',category:'supplier'},
   {name:'Bosch',url:'https://www.bosch.com',description:'Automotive systems and component manufacturer serving vehicle makers',category:'supplier'}
 ];
+export const businesses:BusinessListing[]=[...starterBusinesses,...additionalResellers as BusinessListing[]];
+

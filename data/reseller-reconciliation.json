@@ -1,0 +1,339 @@
+{
+  "added": [
+    {
+      "name": "BackToRoad Auto Parts",
+      "city": "Las Vegas",
+      "state": "NV",
+      "phone": "+1 775-312-2799",
+      "description": "Used auto parts supplier in Las Vegas, NV. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "A-1 Auto Parts & Salvage",
+      "city": "Tulsa",
+      "state": "OK",
+      "phone": "+1 918-234-4022",
+      "description": "Used auto parts supplier in Tulsa, OK. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "Barry's U Pull It Auto Parts",
+      "city": "Theodore",
+      "state": "AL",
+      "phone": "+1 251-653-2925",
+      "description": "Used auto parts supplier in Theodore, AL. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "Dukes Auto Salvage",
+      "city": "Augusta",
+      "state": "GA",
+      "phone": "+1 706-790-5633",
+      "description": "Used auto parts supplier in Augusta, GA. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "Starz Auto Parts",
+      "city": "Byram",
+      "state": "MS",
+      "phone": "+1 601-373-2511",
+      "description": "Used auto parts supplier in Byram, MS. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "A & B Wrecking Yard",
+      "city": "Helena",
+      "state": "MT",
+      "phone": "+1 406-458-5524",
+      "description": "Used auto parts supplier in Helena, MT. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "Adams Auto Parts",
+      "city": "Greenville",
+      "state": "SC",
+      "phone": "+1 864-269-3521",
+      "description": "Used auto parts supplier in Greenville, SC. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "Farrell's Auto Wrecking",
+      "city": "Mount Vernon",
+      "state": "WA",
+      "phone": "+1 360-424-4231",
+      "description": "Used auto parts supplier in Mount Vernon, WA. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "U Need a Part",
+      "city": "East Patchogue",
+      "state": "NY",
+      "phone": "+1 631-286-7800",
+      "description": "Used auto parts supplier in East Patchogue, NY. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "AM Used Auto Parts, LLC",
+      "city": "",
+      "state": "FL",
+      "phone": "+1 813-463-0955",
+      "description": "Used auto parts supplier in Florida. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "Florida auto recycling",
+      "city": "Apopka",
+      "state": "FL",
+      "phone": "+1 407-291-6999",
+      "description": "Used auto parts supplier in Apopka, FL. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "Ernie's Affordable Auto Salvage",
+      "city": "Lake Worth Beach",
+      "state": "FL",
+      "phone": "+1 561-721-1111",
+      "description": "Used auto parts supplier in Lake Worth Beach, FL. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "Branif Used Auto Parts",
+      "city": "Miami",
+      "state": "FL",
+      "phone": "+1 305-638-9956",
+      "description": "Used auto parts supplier in Miami, FL. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "A1A Auto Parts Inc",
+      "city": "Lakeland",
+      "state": "FL",
+      "phone": "+1 863-646-5785",
+      "description": "Used auto parts supplier in Lakeland, FL. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "MSB Junk Cars & Used Auto Parts",
+      "city": "Punta Gorda",
+      "state": "FL",
+      "phone": "+1 941-575-4008",
+      "description": "Used auto parts supplier in Punta Gorda, FL. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    },
+    {
+      "name": "International Auto Parts",
+      "city": "Spring Hill",
+      "state": "FL",
+      "phone": "+1 813-995-9350",
+      "description": "Used auto parts supplier in Spring Hill, FL. Contact the business to confirm parts and service availability.",
+      "category": "reseller"
+    }
+  ],
+  "skipped": [
+    {
+      "name": "Quality Used Auto Parts",
+      "matched": "Quality Used Auto Parts",
+      "id": "4c31698a0081927bdcfa"
+    },
+    {
+      "name": "Phoenix Salvage Auto Parts",
+      "matched": "Phoenix Salvage Auto Parts, LLC",
+      "id": "dab154a78308660fc0fe"
+    },
+    {
+      "name": "Bow Auto Parts",
+      "matched": "Bow Auto Parts - Autoly - PRP Freight",
+      "id": "3d4eb651c158c831fe73"
+    },
+    {
+      "name": "Nationwide Auto Recycling, Inc.",
+      "matched": "Nationwide Auto Recycling - ARA Gold Seal",
+      "id": "6eb96c501435d651c65f"
+    },
+    {
+      "name": "Heritage Used Car & Truck Parts LLC",
+      "matched": "Heritage Used Car & Truck Parts - URG, ARA, CDC, RCD",
+      "id": "03e2b9578a9c0d067317"
+    },
+    {
+      "name": "Tom's Used Auto Parts",
+      "matched": "Tom's Used Auto Parts",
+      "id": "98996e072db7560a3722"
+    },
+    {
+      "name": "Auto World Salvage & Sales",
+      "matched": "Auto World Salvage & Sales",
+      "id": "684219edaeab82d4748b"
+    },
+    {
+      "name": "Tom's Foreign Auto Parts",
+      "matched": "Toms Foreign Auto Parts - PRP Freight, RCD",
+      "id": "2fb3da5aa5f0fb5c7db2"
+    },
+    {
+      "name": "US Auto Savage",
+      "matched": "US Auto Salvage",
+      "id": "c0c1b28f6a1f0688ab45"
+    },
+    {
+      "name": "Automotive Recyclers",
+      "matched": "Automotive Recyclers",
+      "id": "a48e0a57ce8bc0cdc810"
+    },
+    {
+      "name": "Car-Part.com",
+      "matched": "Existing section 01 business"
+    },
+    {
+      "name": "Central Florida Auto Salvage",
+      "matched": "Central Florida Auto Salvage",
+      "id": "f77be6bf6d4320c7cdb4"
+    },
+    {
+      "name": "Orlando Auto Parts & Recycling",
+      "matched": "Orlando Auto Parts & Recycling",
+      "id": "d235643df056b1a756fa"
+    },
+    {
+      "name": "Florida Cars Used Auto Parts",
+      "matched": "Florida Cars & Used Auto Parts",
+      "id": "07592d8407b40c13d29c"
+    },
+    {
+      "name": "Langston's Used Auto Parts",
+      "matched": "Langston's Used Auto Parts",
+      "id": "f2b2f0bbe2a3d45897db"
+    },
+    {
+      "name": "Adams Used Auto Parts Inc",
+      "matched": "Adams Used Auto Parts",
+      "id": "ac14473e46ce47c1a056"
+    },
+    {
+      "name": "Central Florida Pick & Pay",
+      "matched": "Central Florida Pick & Pay",
+      "id": "e685a8976eb11ca246cc"
+    },
+    {
+      "name": "Fenix Parts Auburndale (Previously All Pro)",
+      "matched": "Fenix / All Pro Auto Parts",
+      "id": "89e5fbbf44f2a95da8ee"
+    },
+    {
+      "name": "Auto Parts Pros",
+      "matched": "Auto Parts Pros",
+      "id": "0ea771f55d5726258821"
+    },
+    {
+      "name": "Central Florida Auto Yard",
+      "matched": "Central Florida Auto Yard",
+      "id": "63d5a0fcd202b7c8a121"
+    },
+    {
+      "name": "Davidson Used Auto Parts Inc",
+      "matched": "Davidson Used Auto Parts",
+      "id": "63b1422b2b4695372c9b"
+    },
+    {
+      "name": "Elite Used Auto Parts",
+      "matched": "Elite Used Auto Parts",
+      "id": "0957bf98b65564027ac3"
+    },
+    {
+      "name": "B&T Used Auto Parts",
+      "matched": "B & T Used Auto Parts",
+      "id": "5924e4478c91cf50fb49"
+    },
+    {
+      "name": "Quarno's Auto Salvage",
+      "matched": "Quarno's Auto Salvage",
+      "id": "52ebe99c14e76be883b1"
+    },
+    {
+      "name": "US1 Used Auto Parts",
+      "matched": "US1 Used Auto Parts",
+      "id": "7260a85ad0ab9d973400"
+    },
+    {
+      "name": "Lakeland Auto Salvage",
+      "matched": "Lakeland Auto Salvage",
+      "id": "2aa07042e12643620e11"
+    },
+    {
+      "name": "Rastro MR Used Auto Parts",
+      "matched": "Rastro Mr Used Auto Parts, LLC",
+      "id": "d3e2bd11c8dedb5dbc2d"
+    },
+    {
+      "name": "Jim's Auto Salvage",
+      "matched": "Jim's Auto Salvage",
+      "id": "56e5d1cd96bf82fcbcc6"
+    },
+    {
+      "name": "Spivey's Auto Salvage",
+      "matched": "Spivey's Auto Salvage, Inc",
+      "id": "5f96fe1c978fa49a44ec"
+    },
+    {
+      "name": "Ole South Auto Salvage",
+      "matched": "Ole South Auto Salvage - CDC",
+      "id": "b2fb74da0dcfee0ea5ed"
+    },
+    {
+      "name": "Bee Used Auto Parts",
+      "matched": "Bee Used Auto Parts",
+      "id": "5e6c11ca3dd1c42a9c23"
+    },
+    {
+      "name": "Jim's Import Auto Salvage",
+      "matched": "Jim's Import Auto Salvage",
+      "id": "81f7b32d4468f0c12889"
+    },
+    {
+      "name": "Palmetto Used Auto Parts",
+      "matched": "Palmetto Used Auto Parts",
+      "id": "fed86d7124b054382c58"
+    },
+    {
+      "name": "SOUTH FLORIDA AUTO RECYCLING",
+      "matched": "South Florida Auto Recycling 3",
+      "id": "49ae98fb48743408341f"
+    },
+    {
+      "name": "Oscar's Used Auto Parts",
+      "matched": "Oscar Used Auto Parts",
+      "id": "dcb242095d8a94d515e0"
+    },
+    {
+      "name": "Mac's Used Auto Parts",
+      "matched": "Mac's Auto Parts",
+      "id": "d0c3950b9a7f0c03aecf"
+    },
+    {
+      "name": "Florida Dial-A-Part Inc",
+      "matched": "Florida Dial-A-Part",
+      "id": "1117d729587f20d45cad"
+    },
+    {
+      "name": "ACL AUTO PARTS",
+      "matched": "ACL Auto Parts",
+      "id": "e0dad684d2dd5e815e1f"
+    },
+    {
+      "name": "ABC Used Auto Parts UAPFL",
+      "matched": "#1 A.B.C. Auto Parts",
+      "reason": "Official business website confirms same public phone number"
+    },
+    {
+      "name": "ACE Used Auto Parts",
+      "matched": "Ace AA Used Auto Parts LLC",
+      "reason": "Official business website confirms same public phone number"
+    }
+  ],
+  "summary": {
+    "supplied": 56,
+    "added_to_section_04": 16,
+    "already_in_free_directory": 39,
+    "already_in_other_sections": 1
+  }
+}
