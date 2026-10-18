@@ -303,7 +303,7 @@
     "state": "SC",
     "country": "US",
     "website": "http://www.301AutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -358,7 +358,7 @@
     "state": "NE",
     "country": "US",
     "website": "http://www.4BrothersInc.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -764,7 +764,7 @@
     "state": "GA",
     "country": "US",
     "website": "http://www.ABAutoSalvage.net",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -786,7 +786,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.ABTruckRecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -927,7 +927,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.ASAutosalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -960,7 +960,7 @@
     "state": "FL",
     "country": "US",
     "website": "http://www.AAndZAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -1169,7 +1169,7 @@
     "state": "NM",
     "country": "US",
     "website": "http://www.A1AutoRecyclersNM.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -1213,7 +1213,7 @@
     "state": "TN",
     "country": "US",
     "website": "http://www.A-1AutoSalvageAndUsedCars.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -1235,7 +1235,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://trade4779.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -1740,7 +1740,7 @@
     "state": "AR",
     "country": "US",
     "website": "http://www.AAForeign.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -1861,7 +1861,7 @@
     "state": "IN",
     "country": "US",
     "website": "http://trade2109.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -1894,7 +1894,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.BestUsedAutoPartsNC.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -2080,7 +2080,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade9041.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -2298,7 +2298,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.AbcoFridleyAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -2375,7 +2375,7 @@
     "state": "GA",
     "country": "US",
     "website": "http://www.ACAutoInc.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -2650,7 +2650,7 @@
     "state": "NJ",
     "country": "US",
     "website": "http://trade7584.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -2716,7 +2716,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://www.ActionAutoRecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -2815,7 +2815,7 @@
     "state": "IN",
     "country": "US",
     "website": "http://www.AdamsAutoSalvageIN.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -2947,7 +2947,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://trade8402.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -2991,7 +2991,7 @@
     "state": "IL",
     "country": "US",
     "website": "http://www.AeroAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -3057,7 +3057,7 @@
     "state": "TN",
     "country": "US",
     "website": "http://www.KnoxAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -3222,7 +3222,7 @@
     "state": "FL",
     "country": "US",
     "website": "http://www.AfterHoursSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -3266,7 +3266,7 @@
     "state": "SC",
     "country": "US",
     "website": "http://www.GravesUsedAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -3321,7 +3321,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.AirportAutoPartsInc.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -3726,7 +3726,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.We-Have-Parts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -3846,7 +3846,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.AllCarandTruck.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -3967,7 +3967,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.AllForeignAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -4110,7 +4110,7 @@
     "state": "MO",
     "country": "US",
     "website": "http://www.AllStarAutoParts.net",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -4406,7 +4406,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://trade6440.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -4417,7 +4417,7 @@
     "state": "AZ",
     "country": "US",
     "website": "http://www.AlmaImportsAZ.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -4956,7 +4956,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://www.AndreAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -5142,7 +5142,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.ApexAutoMN.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -5274,7 +5274,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.SavageUsedParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -5384,7 +5384,7 @@
     "state": "AZ",
     "country": "US",
     "website": "http://www.ArizonaAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -5527,7 +5527,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade8964.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -5615,7 +5615,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://trade3229.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -5735,7 +5735,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.MarengoAutoandTruck.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -5823,7 +5823,7 @@
     "state": "CO",
     "country": "US",
     "website": "http://trade1533.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -6388,6 +6388,15 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "d4d0ea94704e915d5787",
+    "name": "Awesome Auto Sales & Salvage LLC",
+    "city": "Mondovi",
+    "state": "WI",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "c361bc4f0fc681a661f5",
     "name": "Awesome Auto Salvage",
     "city": "Grand Prairie",
@@ -6581,7 +6590,7 @@
     "state": "IL",
     "country": "US",
     "website": "http://www.BHAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -6663,6 +6672,15 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "34b5e5b7894a2356a08f",
+    "name": "B & R Auto Wrecking",
+    "city": "Farmington",
+    "state": "NM",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "c67417532cea498c7d2c",
     "name": "B & R Auto Wrecking - Marler Auto",
     "city": "Idaho Falls",
@@ -6702,7 +6720,7 @@
     "state": "AZ",
     "country": "US",
     "website": "http://trade3357.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -6724,7 +6742,7 @@
     "state": "OR",
     "country": "US",
     "website": "http://trade2001.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -6812,7 +6830,7 @@
     "state": "FL",
     "country": "US",
     "website": "http://www.BTUsedAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -6823,7 +6841,7 @@
     "state": "GA",
     "country": "US",
     "website": "http://www.BandWSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -6922,7 +6940,7 @@
     "state": "NV",
     "country": "US",
     "website": "http://trade9071.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -7208,7 +7226,7 @@
     "state": "IN",
     "country": "US",
     "website": "http://www.Baseline4x4.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -7362,7 +7380,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.BeaversHondaSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -7527,7 +7545,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade8691.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -7538,7 +7556,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.Benzeenautoparts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -7560,7 +7578,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade6534.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -7571,7 +7589,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade6787.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -7901,7 +7919,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://www.BigSamAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -8198,7 +8216,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://trade5054.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -8297,7 +8315,7 @@
     "state": "LA",
     "country": "US",
     "website": "http://www.BlacksAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -8704,7 +8722,7 @@
     "state": "NH",
     "country": "US",
     "website": "http://www.BrandyBrowAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -8803,7 +8821,7 @@
     "state": "NY",
     "country": "US",
     "website": "http://www.BrewsterAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -8869,7 +8887,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.BrimsImport.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -9021,7 +9039,7 @@
     "state": "VA",
     "country": "US",
     "website": "http://www.BrooksAutoSales.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -9032,7 +9050,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.BrooksAutoWreckers.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -9152,7 +9170,7 @@
     "state": "VT",
     "country": "US",
     "website": "http://www.BrownsAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -9207,7 +9225,7 @@
     "state": "VA",
     "country": "US",
     "website": "http://www.BruceAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -9520,6 +9538,15 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "cfdb82cec05e4d0d5add",
+    "name": "Butchko Bros Inc",
+    "city": "Dunbar",
+    "state": "PA",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "29921888748de86c675c",
     "name": "Butchko Bros.",
     "city": "Connellsville",
@@ -9663,6 +9690,15 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "1613900dc3b38a429b4a",
+    "name": "C & W Auto Salvage Inc/Priest Brothers",
+    "city": "Lawton",
+    "state": "OK",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "18b8f4f8c9e05be699ce",
     "name": "C F Core",
     "city": "Lakeland",
@@ -9767,7 +9803,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://www.CallahanUsedAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10064,7 +10100,7 @@
     "state": "CO",
     "country": "US",
     "website": "http://www.CarBonesAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10086,7 +10122,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://www.RaptoPart.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10393,7 +10429,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://www.CelayaAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10470,7 +10506,7 @@
     "state": "CO",
     "country": "US",
     "website": "http://www.CentralForeign.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10524,7 +10560,7 @@
     "state": "FL",
     "country": "US",
     "website": "http://www.CentralFloridaAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10711,7 +10747,7 @@
     "state": "MD",
     "country": "US",
     "website": "http://www.championusedautopartsmd.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10810,7 +10846,7 @@
     "state": "MD",
     "country": "US",
     "website": "http://www.ChazsAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10821,7 +10857,7 @@
     "state": "OK",
     "country": "US",
     "website": "http://www.CheckerAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10854,7 +10890,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.ChesneyAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10898,7 +10934,7 @@
     "state": "KS",
     "country": "US",
     "website": "http://trade8670.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -10909,7 +10945,7 @@
     "state": "CT",
     "country": "US",
     "website": "http://www.ChuckandEddies.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -11305,7 +11341,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.IsantiAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -11503,7 +11539,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.CommunityAutoRecyclingPA.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -11657,7 +11693,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://www.CooksAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -11679,7 +11715,7 @@
     "state": "FL",
     "country": "US",
     "website": "http://www.Cor-Auto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -11932,7 +11968,7 @@
     "state": "CT",
     "country": "US",
     "website": "http://www.TruckCountry.US",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -12152,7 +12188,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.CrosstownAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -12552,13 +12588,22 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "b2b530573ea8b819eedb",
+    "name": "Dale Adams Custom Auto Services",
+    "city": "Arcadia",
+    "state": "MO",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "dac3a5f00abbcefd47d2",
     "name": "Dallas Auto Recycling",
     "city": "Dallas",
     "state": "TX",
     "country": "US",
     "website": "http://www.DallasAutoRecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -12734,7 +12779,7 @@
     "state": "FL",
     "country": "US",
     "website": "http://www.DavidsonUsedAutoParts.net",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -12800,7 +12845,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://www.DavisonAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -12877,7 +12922,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.DeerfootAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -12992,6 +13037,15 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "605ef895b6f7f54f804f",
+    "name": "Denton Auto Salvage",
+    "city": "St Marys",
+    "state": "KS",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "0cdc01171abc86a2f798",
     "name": "Denton Auto Salvage - Team PRP",
     "city": "Carbondale",
@@ -13009,7 +13063,7 @@
     "state": "WI",
     "country": "US",
     "website": "http://www.DependableAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -13119,7 +13173,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.DicksAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -13295,7 +13349,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade6522.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -13624,7 +13678,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.DriveLineAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -13646,7 +13700,7 @@
     "state": "WV",
     "country": "US",
     "website": "http://www.DuckysAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -13701,7 +13755,7 @@
     "state": "IA",
     "country": "US",
     "website": "http://trade9215.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -13734,7 +13788,7 @@
     "state": "NY",
     "country": "US",
     "website": "http://www.DutchersInc.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -13794,13 +13848,22 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "dc1e0e2b15924b221e81",
+    "name": "E & J Cocoa Used Engines",
+    "city": "Cocoa",
+    "state": "FL",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "b03312a74d8bfd4d3158",
     "name": "E & J OpaLocka Corp",
     "city": "Opa Locka",
     "state": "FL",
     "country": "US",
     "website": "http://www.EJUsedAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -13855,7 +13918,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade8017.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -14293,7 +14356,7 @@
     "state": "FL",
     "country": "US",
     "website": "http://www.EcoGAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -14425,7 +14488,7 @@
     "state": "NJ",
     "country": "US",
     "website": "http://www.ELandMAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -14502,7 +14565,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.EliteAutoParts.net",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -14612,7 +14675,7 @@
     "state": "WI",
     "country": "US",
     "website": "http://www.ElmersAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15017,7 +15080,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.EuropeanAutoRecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15435,7 +15498,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.FeezleAutoWrecking.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15490,7 +15553,7 @@
     "state": "IL",
     "country": "US",
     "website": "http://trade1282.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15556,7 +15619,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://trade1237.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15644,7 +15707,7 @@
     "state": "NJ",
     "country": "US",
     "website": "http://www.CosmosAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15655,7 +15718,7 @@
     "state": "GA",
     "country": "US",
     "website": "http://www.CTVga.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15688,7 +15751,7 @@
     "state": "NY",
     "country": "US",
     "website": "http://www.EissBrothers.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15897,7 +15960,7 @@
     "state": "NY",
     "country": "US",
     "website": "http://www.FitzAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -15996,7 +16059,7 @@
     "state": "TN",
     "country": "US",
     "website": "http://www.FlatrockAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -16346,7 +16409,7 @@
     "state": "AZ",
     "country": "US",
     "website": "http://trade5203.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -16401,7 +16464,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.Fresno-TapRecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -16492,6 +16555,15 @@
     "tier": "free",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
+  },
+  {
+    "id": "c4b3ae1f5ab5bd8a0bce",
+    "name": "Fusco Auto Salvage",
+    "city": "Watertown",
+    "state": "CT",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
   },
   {
     "id": "a1420ce8d5195d9297f7",
@@ -16665,7 +16737,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://www.GTCarParts.us",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -16983,7 +17055,7 @@
     "state": "IL",
     "country": "US",
     "website": "http://www.General-Auto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -17236,7 +17308,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://www.GlensCarandTruck.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -17335,7 +17407,7 @@
     "state": "IL",
     "country": "US",
     "website": "http://www.GlobalAutoRecyclers.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -17511,7 +17583,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.GosnellAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -17697,7 +17769,7 @@
     "state": "MT",
     "country": "US",
     "website": "http://www.GreenMeadowAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -17883,7 +17955,7 @@
     "state": "WA",
     "country": "US",
     "website": "http://trade5233.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -18268,7 +18340,7 @@
     "state": "CO",
     "country": "US",
     "website": "http://www.HarrisUsedParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -18366,7 +18438,7 @@
     "state": "AL",
     "country": "US",
     "website": "http://trade9385.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -18498,7 +18570,7 @@
     "state": "NH",
     "country": "US",
     "website": "http://www.HebertsUsedAutoParts.net",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -18696,7 +18768,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.HigginsAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -18795,7 +18867,7 @@
     "state": "TN",
     "country": "US",
     "website": "http://www.Highway70AutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -18960,7 +19032,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.HKAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -19421,7 +19493,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.HugoAutoSales.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -19454,7 +19526,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.HuntsAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -19487,7 +19559,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://trade9662.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -19498,7 +19570,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.HutchAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -19630,7 +19702,7 @@
     "state": "IN",
     "country": "US",
     "website": "http://trade5007.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -19663,7 +19735,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://www.i94autoparts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -19925,7 +19997,7 @@
     "state": "ID",
     "country": "US",
     "website": "http://www.IntermountainAutoRecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -20013,7 +20085,7 @@
     "state": "SC",
     "country": "US",
     "website": "http://trade9807.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -20375,7 +20447,7 @@
     "state": "IL",
     "country": "US",
     "website": "http://trade3126.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -20540,7 +20612,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.JacksonAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -20573,7 +20645,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://www.JakesAutoParts.net",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -20862,6 +20934,15 @@
     "tier": "free",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
+  },
+  {
+    "id": "d6d3821a3ed5905b97ac",
+    "name": "Jellison's Auto",
+    "city": "Andover",
+    "state": "MN",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
   },
   {
     "id": "8ceea262a7ab03e56f8d",
@@ -21211,7 +21292,7 @@
     "state": "NH",
     "country": "US",
     "website": "http://www.JohnsTruckandAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -21826,7 +21907,7 @@
     "state": "NH",
     "country": "US",
     "website": "http://www.walkerindustriesusa.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -21881,7 +21962,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.KennysAutoWrecking.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -22045,7 +22126,7 @@
     "state": "IA",
     "country": "US",
     "website": "http://www.KingSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -22243,7 +22324,7 @@
     "state": "NE",
     "country": "US",
     "website": "http://www.KramersAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -22479,6 +22560,15 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "48a21eca70df369eff99",
+    "name": "Lake Point Auto Recycling",
+    "city": "Tooele",
+    "state": "UT",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "2aa07042e12643620e11",
     "name": "Lakeland Auto Salvage",
     "city": "Lakeland",
@@ -22507,7 +22597,7 @@
     "state": "TN",
     "country": "US",
     "website": "http://trade4956.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -22518,7 +22608,7 @@
     "state": "MS",
     "country": "US",
     "website": "http://www.LambertSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -22595,7 +22685,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://www.LaneRecyclers.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -22715,7 +22805,7 @@
     "state": "ME",
     "country": "US",
     "website": "http://www.LashinsAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -23078,7 +23168,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.LifetimeAudiParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -23089,7 +23179,7 @@
     "state": "SD",
     "country": "US",
     "website": "http://www.LincolnAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -24815,7 +24905,7 @@
     "state": "TN",
     "country": "US",
     "website": "http://www.LowesAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -25045,7 +25135,7 @@
     "state": "KY",
     "country": "US",
     "website": "http://www.MMImportSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -25078,7 +25168,7 @@
     "state": "VA",
     "country": "US",
     "website": "http://www.MandMAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -25177,7 +25267,7 @@
     "state": "SC",
     "country": "US",
     "website": "http://www.mandwautoparts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -25191,6 +25281,15 @@
     "tier": "free",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
+  },
+  {
+    "id": "f0295d478f2d37b63268",
+    "name": "M and M Auto Parts",
+    "city": "Fredericksburg",
+    "state": "VA",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
   },
   {
     "id": "da09efbff98a3811a5c9",
@@ -26035,7 +26134,7 @@
     "state": "GA",
     "country": "US",
     "website": "http://www.McCartyAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -26409,7 +26508,7 @@
     "state": "VA",
     "country": "US",
     "website": "http://www.MetroUsedAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -26453,7 +26552,7 @@
     "state": "FL",
     "country": "US",
     "website": "http://www.miamiautorecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -26662,7 +26761,7 @@
     "state": "MI",
     "country": "US",
     "website": "http://www.MidwestAutoTruckSpring.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -26759,7 +26858,7 @@
     "state": "KY",
     "country": "US",
     "website": "http://www.MikesAutoSalvageLLC.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -27253,7 +27352,7 @@
     "state": "WI",
     "country": "US",
     "website": "http://www.MorrisonsAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -27264,7 +27363,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.MorrowMotors.net",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -27308,7 +27407,7 @@
     "state": "KY",
     "country": "US",
     "website": "http://www.MoyerAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -27522,13 +27621,22 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "c528b4954631f66502c2",
+    "name": "My Auto Store",
+    "city": "Brooklyn",
+    "state": "NY",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "cf05128828da39c4f92a",
     "name": "My Auto Store - PRP Freight",
     "city": "Camden",
     "state": "NJ",
     "country": "US",
     "website": "http://www.MyAutoStore.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -27649,7 +27757,7 @@
     "state": "MA",
     "country": "US",
     "website": "http://www.NationwideAutoRecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -27792,7 +27900,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.NestersAutoWorks.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -28034,7 +28142,7 @@
     "state": "NJ",
     "country": "US",
     "website": "http://www.nj-karz.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -28100,7 +28208,7 @@
     "state": "WI",
     "country": "US",
     "website": "http://www.NorbsAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -28171,6 +28279,15 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "6aa452870f7b8da3e123",
+    "name": "North End Auto Wrecking Inc",
+    "city": "Dubuque",
+    "state": "IA",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "e17fcc78da4874eb222f",
     "name": "North Parkway Auto Salvage",
     "city": "Meridianville",
@@ -28232,7 +28349,7 @@
     "state": "NY",
     "country": "US",
     "website": "http://www.IWantScrap.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -28507,7 +28624,7 @@
     "state": "AZ",
     "country": "US",
     "website": "http://www.ODRAutoWrecking.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -28859,7 +28976,7 @@
     "state": "AZ",
     "country": "US",
     "website": "http://trade2593.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -28958,7 +29075,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.OverdriveAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -29178,7 +29295,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.PamsAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -29244,7 +29361,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.ParkerMotors.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -29277,7 +29394,7 @@
     "state": "KS",
     "country": "US",
     "website": "http://www.ParsonsAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -29343,7 +29460,7 @@
     "state": "SC",
     "country": "US",
     "website": "http://Belton.PartsBoxOnline.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -29508,7 +29625,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.PattersonAW.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -29871,7 +29988,7 @@
     "state": "AZ",
     "country": "US",
     "website": "http://trade4733.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -31629,7 +31746,7 @@
     "state": "SD",
     "country": "US",
     "website": "http://www.RapidAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -31717,7 +31834,7 @@
     "state": "CO",
     "country": "US",
     "website": "http://trade3353.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -31750,7 +31867,7 @@
     "state": "IN",
     "country": "US",
     "website": "http://www.RaysAutoParts.net",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -31805,7 +31922,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.ReapersChoice.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -32320,7 +32437,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.RevolutionAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -32430,7 +32547,7 @@
     "state": "IL",
     "country": "US",
     "website": "http://www.RhodesAutoSSS.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -32441,7 +32558,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade2225.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -32529,7 +32646,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.RicksAutopartsMN.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -32672,7 +32789,7 @@
     "state": "AL",
     "country": "US",
     "website": "http://www.RitewayAutos.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -32903,7 +33020,7 @@
     "state": "WY",
     "country": "US",
     "website": "http://www.MrRsAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -32991,7 +33108,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://www.RoadsideSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -33057,7 +33174,7 @@
     "state": "MA",
     "country": "US",
     "website": "http://www.RobertsonAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -33155,7 +33272,7 @@
     "state": "WI",
     "country": "US",
     "website": "http://www.RockiTopAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -33437,11 +33554,11 @@
   {
     "id": "0c89b4baa402f8860259",
     "name": "Route 57 Auto Salvage",
-    "city": "Port Murrary",
+    "city": "Port Murray",
     "state": "NJ",
     "country": "US",
     "website": "http://www.RT57Parts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -34353,7 +34470,7 @@
     "state": "WI",
     "country": "US",
     "website": "http://www.DonsSportcars.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -34452,7 +34569,7 @@
     "state": "NC",
     "country": "US",
     "website": "http://www.SchronceUsedParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -34649,7 +34766,7 @@
     "state": "CT",
     "country": "US",
     "website": "http://www.SeymourAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -34770,7 +34887,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.ShamrockAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -34924,7 +35041,7 @@
     "state": "MN",
     "country": "US",
     "website": "http://trade2653.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -35022,7 +35139,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade7270.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -35242,7 +35359,7 @@
     "state": "IA",
     "country": "US",
     "website": "http://www.SmittysAutoRecycling.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -35814,7 +35931,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.SpeedieAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -35902,7 +36019,7 @@
     "state": "IA",
     "country": "US",
     "website": "http://www.SpilmanAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -35957,7 +36074,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.SpringhillsAutoWrecking.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -36177,7 +36294,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://trade3486.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -36407,7 +36524,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.SToystownAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -36440,7 +36557,7 @@
     "state": "TN",
     "country": "US",
     "website": "http://www.StrangeAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -36627,7 +36744,7 @@
     "state": "WI",
     "country": "US",
     "website": "http://www.SunsetCurve.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -36737,7 +36854,7 @@
     "state": "WA",
     "country": "US",
     "website": "http://trade8245.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -36951,6 +37068,24 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "f68f11a22e1b04b636d7",
+    "name": "Tapatio Auto & Truck Recycling",
+    "city": "Chula Vista",
+    "state": "CA",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
+    "id": "83ae8b08e8e772f17b14",
+    "name": "Tapatio Auto & Truck Recycling - Lalos Auto Parts Division",
+    "city": "Natalia",
+    "state": "TX",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "44d7b106b987f1e2fcc7",
     "name": "Tapatio Auto & Truck Wrecking",
     "city": "San Antonio",
@@ -36990,7 +37125,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://trade9388.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -37165,7 +37300,7 @@
     "state": "TN",
     "country": "US",
     "website": "http://www.TennesseeAutoSalvage.online",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -37473,7 +37608,7 @@
     "state": "CA",
     "country": "US",
     "website": "http://www.TimosAutoSales.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -38408,7 +38543,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.TyroneAutoSalvage.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -38902,7 +39037,7 @@
     "state": "MA",
     "country": "US",
     "website": "http://www.USAAutoRecyclingInc.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -39263,7 +39398,7 @@
     "state": "NY",
     "country": "US",
     "website": "http://trade6357.car-part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -39461,7 +39596,7 @@
     "state": "WI",
     "country": "US",
     "website": "http://trade5643.Car-Part.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -39472,7 +39607,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.WaltsAutoParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -39689,7 +39824,7 @@
     "state": "PA",
     "country": "US",
     "website": "http://www.WeberBrosAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -39876,7 +40011,7 @@
     "state": "DE",
     "country": "US",
     "website": "http://www.WestSideParts.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -39920,7 +40055,7 @@
     "state": "CO",
     "country": "US",
     "website": "http://www.WesternAutoRecyclingDenver.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -40041,7 +40176,7 @@
     "state": "TX",
     "country": "US",
     "website": "http://www.WheelsTx.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -40129,7 +40264,7 @@
     "state": "WA",
     "country": "US",
     "website": "http://www.WhiteysWrecking.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -40272,7 +40407,7 @@
     "state": "IN",
     "country": "US",
     "website": "http://www.WilliamsAutoPartsInc.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -40491,7 +40626,7 @@
     "state": "NY",
     "country": "US",
     "website": "http://www.WoodhullAuto.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
@@ -40715,6 +40850,15 @@
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
   {
+    "id": "1bd72f03df3257005cd6",
+    "name": "Yaeger Auto Salvage",
+    "city": "Weston",
+    "state": "WI",
+    "country": "US",
+    "verified": false,
+    "tier": "preferred"
+  },
+  {
     "id": "db4bc132e99a72a570e9",
     "name": "Yaeger Auto Salvage, Inc",
     "city": "Schofield",
@@ -40886,7 +41030,7 @@
     "state": "OH",
     "country": "US",
     "website": "http://www.YoungstownAutoWrecking.com",
-    "tier": "free",
+    "tier": "preferred",
     "verified": false,
     "sourceUrl": "https://www.car-part.com/dealersaz.shtml"
   },
