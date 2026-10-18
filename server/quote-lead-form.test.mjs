@@ -60,7 +60,7 @@ test('quote proxy forwards attribution allowlist and rejects invalid contact dat
   const env={USLN_LISTING_INTAKE_KEY:'x'.repeat(32)};
   assert.equal((await onRequestPost({request:request({...payload,zip:'xxxxx'}),env})).status,400);
   const response=await onRequestPost({request:request(payload),env});
-  assert.equal(response.status,200);assert.deepEqual(await response.json(),{received:true,leadId:'saved'});
+  assert.equal(response.status,200);assert.deepEqual(await response.json(),{received:true,leadId:'saved',emailStatus:'unknown'});
 });
 
  test('BigSky display ranges stay 1–12 units and 1–5 locations',()=>{
