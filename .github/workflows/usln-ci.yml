@@ -24,10 +24,11 @@ jobs:
         run: node scripts/check-launch-readiness.mjs
       - name: Verify national directory and SEO coverage
         run: |
-          node -e "const d=require('./src/data/yards.generated.json'); if(d.length<3500) throw Error('Insufficient national yard records: '+d.length); if(d.some(y=>y.verified!==false||y.tier!=='free')) throw Error('Invalid imported yard tier or verification'); console.log(d.length+' free yards')"
+          node scripts/check-launch-readiness.mjs
           test -s dist/sitemap.xml
           test -s dist/yards/us/fl/index.html
           test -s dist/yards/us/ca/index.html
           test -s dist/yards/us/tx/index.html
           grep -q '2nd Chance Salvage' dist/yards/us/fl/fort-pierce/index.html
+
 

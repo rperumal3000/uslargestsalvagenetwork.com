@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {spawnSync} from 'node:child_process';
+import {applyPreferredFile} from './preferred-yards.mjs';
 
 const florida=JSON.parse(fs.readFileSync('data/florida-free-yards.json','utf8'));
 const shardDir='data/carpart-shards';
@@ -29,4 +30,6 @@ try{
   const result=spawnSync(process.execPath,['scripts/import-yards.mjs',input],{stdio:'inherit'});
   if(result.error)throw result.error;
   if(result.status!==0)process.exitCode=result.status||1;
+  else applyPreferredFile();
 }finally{fs.rmSync(directory,{recursive:true,force:true})}
+
