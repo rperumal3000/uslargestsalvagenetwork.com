@@ -41,7 +41,7 @@ export function SalvagePilotRegistrationForm() {
       {turnstileSiteKey && <QuoteTurnstile key={version} onToken={setToken} />}
       <button className="cta lead-submit" type="submit" disabled={busy}>{busy ? 'Sending verification…' : 'Sign up — verify my email'}</button>
       {error && <p className="sp-error" role="alert">{error}</p>}
-      <p className="sp-help">After secure login, set up your business, work location and operating team. Each team starts with at least five paid workforce licenses for executive roles in sales, support, purchase, accounting or administration. Each workforce license includes one introductory management slot, reserved for managers and owners. Default trials are 60 days for workforce and 90 days for management; Superadmin may adjust your team’s dates. After each trial, assigned licenses cost $30 per month. Your Admin Manager can invite people, assign multiple roles and maintain the organization chart. Vacant positions do not consume licenses.</p>
+      <p className="sp-help">After secure login, set up your business, work location and operating team. Each team starts with at least five paid workforce licenses for executive roles in sales, support, purchase, accounting or administration. Each workforce license includes one introductory management slot, reserved for managers and owners. Default trials are 60 days for workforce and 60 days for management; Superadmin may adjust your team’s dates. After each trial, assigned licenses cost $30 per month. Your Admin Manager can invite people, assign multiple roles and maintain the organization chart. Vacant positions do not consume licenses.</p>
     </form>}
   </section>;
 }
