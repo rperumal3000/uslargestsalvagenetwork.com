@@ -55,7 +55,7 @@ test('Readiness checks authenticated relay without sending signup or challenge r
     assert.equal(url,'https://private.example.com/api/v1/internal/usln/subscription-signup-readiness');
     assert.equal(options.headers['X-USLN-Intake-Key'],env.USLN_LISTING_INTAKE_KEY);
     assert.equal(options.body,undefined);
-    return Response.json({usln_backend_ready:true,trial_days:60,private_extra:'must not expose'});
+    return Response.json({usln_backend_ready:true,trial_days:60,sender_ready:true,private_extra:'must not expose'});
   });
   const result=await onRequestGet({env:{...env,VITE_TURNSTILE_SITE_KEY:'public-site-key'}});
   assert.equal(result.status,200);
@@ -65,7 +65,7 @@ test('Readiness checks authenticated relay without sending signup or challenge r
 });
 
 test('Readiness identifies missing configuration and rejects failed relay receipts',async t=>{
-  t.mock.method(globalThis,'fetch',async()=>Response.json({usln_backend_ready:true,trial_days:60}));
+  t.mock.method(globalThis,'fetch',async()=>Response.json({usln_backend_ready:true,trial_days:60,sender_ready:true}));
   const missing=await onRequestGet({env});
   assert.equal(missing.status,503);assert.equal((await missing.json()).turnstileSiteKeyConfigured,false);
   t.mock.restoreAll();

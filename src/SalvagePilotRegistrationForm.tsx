@@ -1,4 +1,4 @@
-import React, { useId, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { QuoteTurnstile, turnstileSiteKey } from './QuoteLeadForm';
 
 export function SalvagePilotRegistrationForm() {
@@ -10,8 +10,14 @@ export function SalvagePilotRegistrationForm() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
+  const [remaining, setRemaining] = useState(0);
+  useEffect(() => {
+    if (!remaining) return;
+    const timer = setTimeout(() => setRemaining(value => Math.max(0, value - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [remaining]);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setError('');
+    event.preventDefault(); if (busy || remaining > 0) return; setError('');
     if (turnstileSiteKey && !token) { setError('Complete security verification.'); return; }
     setBusy(true);
     try {
@@ -19,7 +25,7 @@ export function SalvagePilotRegistrationForm() {
         body: JSON.stringify({ email: email.trim(), websiteTrap: trap, turnstileToken: token }) });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.received !== true) throw new Error(result?.error || 'Signup could not be confirmed. Please try again.');
-      setSent(true);
+      setSent(true); setRemaining(60); setToken(''); setVersion(value => value + 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign up. Please try again.');
       setToken(''); setVersion(value => value + 1);
@@ -32,16 +38,18 @@ export function SalvagePilotRegistrationForm() {
     </div>
     {sent ? <div className="sp-receipt" role="status" aria-live="polite"><h3>Check your email</h3>
       <p>If this email is eligible for a new account, a verification link is on its way. Confirm your email to receive your temporary password. The link and temporary password each expire after 24 hours.</p>
-      <p>Already have an account? Use your existing SalvagePilot login. Need help? Call <a href="tel:4076101998">407-610-1998</a>.</p>
-    </div> : <form className="sp-registration-form" onSubmit={submit}>
-      <fieldset disabled={busy}><legend>Business administrator email</legend>
+      <p>Already have an account? Use your <a href="/workspace">existing SalvagePilot login</a>. Need help? Email <a href="mailto:support@uslargestsalvagenetwork.com">support@uslargestsalvagenetwork.com</a>.</p>
+    </div> : null}
+    <form className="sp-registration-form" onSubmit={submit}>
+      <fieldset disabled={busy || sent}><legend>Business Admin Manager email</legend>
         <label className="lead-hp" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={trap} onChange={event => setTrap(event.target.value)} /></label>
         <label htmlFor={`${id}-email`}>Email address<input id={`${id}-email`} type="email" autoComplete="email" required maxLength={254} value={email} onChange={event => setEmail(event.target.value)} /></label>
       </fieldset>
       {turnstileSiteKey && <QuoteTurnstile key={version} onToken={setToken} />}
-      <button className="cta lead-submit" type="submit" disabled={busy}>{busy ? 'Sending verification…' : 'Sign up — verify my email'}</button>
+      <button className="cta lead-submit" type="submit" disabled={busy || remaining > 0}>{busy ? 'Sending verification…' : sent ? `Resend verification email${remaining ? ` (${remaining}s)` : ''}` : 'Sign up — verify my email'}</button>
       {error && <p className="sp-error" role="alert">{error}</p>}
       <p className="sp-help">After secure login, set up your business, work location and operating team. Each team starts with at least five paid workforce licenses for executive roles in sales, support, purchase, accounting or administration. Each workforce license includes one introductory management slot, reserved for managers and owners. Default trials are 60 days for workforce and 60 days for management; Superadmin may adjust your team’s dates. After each trial, assigned licenses cost $30 per month. Your Admin Manager can invite people, assign multiple roles and maintain the organization chart. Vacant positions do not consume licenses.</p>
-    </form>}
+      {sent && <button type="button" className="secondary-cta" disabled={busy} onClick={() => { setSent(false); setRemaining(0); setError(''); setToken(''); setVersion(value => value + 1); }}>Use a different email</button>}
+    </form>
   </section>;
 }

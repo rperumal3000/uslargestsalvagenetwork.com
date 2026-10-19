@@ -24,7 +24,12 @@ test('Signup asks for email only and sends no company, team or license fields',a
   });
   await act(async()=>{await root.findByType('form').props.onSubmit({preventDefault(){}});});
   assert.match(JSON.stringify(view.toJSON()),/Check your email/);
-  assert.equal(root.findAllByType('form').length,0);act(()=>view.unmount());
+  assert.equal(root.findAllByType('form').length,1);
+  assert.match(JSON.stringify(view.toJSON()),/Resend verification email/);
+  assert.match(JSON.stringify(view.toJSON()),/mailto:support@uslargestsalvagenetwork.com/);
+  await act(async()=>{await root.findByType('form').props.onSubmit({preventDefault(){}});});
+  assert.match(JSON.stringify(view.toJSON()),/Check your email/);
+  act(()=>view.unmount());
 });
 
 test('Failure preserves email and lets user retry',async t=>{
