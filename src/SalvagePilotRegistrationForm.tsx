@@ -46,7 +46,7 @@ export function SalvagePilotRegistrationForm() {
         <label htmlFor={`${id}-email`}>Email address<input id={`${id}-email`} type="email" autoComplete="email" required maxLength={254} value={email} onChange={event => setEmail(event.target.value)} /></label>
       </fieldset>
       {turnstileSiteKey && <QuoteTurnstile key={version} onToken={setToken} />}
-      <button className="cta lead-submit" type="submit" disabled={busy || remaining > 0}>{busy ? 'Sending verification…' : sent ? `Resend verification email${remaining ? ` (${remaining}s)` : ''}` : 'Sign up — verify my email'}</button>
+      <button className="cta lead-submit" type="submit" disabled={busy || remaining > 0}>{busy ? 'Sending verification…' : sent ? `Resend verification email${remaining ? ` (${remaining}s)` : ''}` : 'Sign up'}</button>
       {!sent && <button className="secondary-cta" type="submit" disabled={busy}>Resend verification email</button>}
       {error && <p className="sp-error" role="alert">{error}</p>}
       <p className="sp-help">After secure login, set up your business, work location and operating team. Each team starts with at least five paid workforce licenses for executive roles in sales, support, purchase, accounting or administration. Each workforce license includes one introductory management slot, reserved for managers and owners. Default trials are 60 days for workforce and 60 days for management; Superadmin may adjust your team’s dates. After each trial, assigned licenses cost $30 per month. Your Admin Manager can invite people, assign multiple roles and maintain the organization chart. Vacant positions do not consume licenses.</p>
