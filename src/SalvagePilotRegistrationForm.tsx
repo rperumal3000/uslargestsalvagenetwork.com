@@ -38,7 +38,7 @@ export function SalvagePilotRegistrationForm() {
     </div>
     {sent ? <div className="sp-receipt" role="status" aria-live="polite"><h3>Check your email</h3>
       <p>If this email is eligible for a new account, a verification link is on its way. Confirm your email to receive your temporary password. The link and temporary password each expire after 24 hours.</p>
-      <p>Already have an account? Use your <a href="/workspace">existing SalvagePilot login</a>. Need help? Email <a href="mailto:support@uslargestsalvagenetwork.com">support@uslargestsalvagenetwork.com</a>.</p>
+      <p>Already have an account? Use your <a href="https://app.salvagepilot.com/login">existing SalvagePilot login</a>. Need help? Email <a href="mailto:support@uslargestsalvagenetwork.com">support@uslargestsalvagenetwork.com</a>.</p>
     </div> : null}
     <form className="sp-registration-form" onSubmit={submit}>
       <fieldset disabled={busy || sent}><legend>Business Admin Manager email</legend>
