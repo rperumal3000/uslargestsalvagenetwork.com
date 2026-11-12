@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1 — Vendor shop addresses
+- Serve email-derived company/sales-team shop paths under the USLN domain.
+- Resolve enabled vendor addresses from Superadmin settings while preserving directory routes and legacy shop links.
+- Preserve browser/device and coarse-geography context through the shop API proxy.
+- Add focused middleware routing tests.
+
 ## v0.2.0 — Email-first SalvagePilot signup
 - Add email-only signup, verification email delivery through SalvagePilot, and post-login company and team subscription setup with a five-license minimum.
 - Retain all team requests through a structured private persistence contract with safe retries.
