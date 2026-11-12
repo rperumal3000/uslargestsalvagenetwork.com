@@ -1,31 +1,100 @@
-/** Serve the shared SalvagePilot app on USLN, with isolated API forwarding. */
+/** Route public vendor pages to pre-rendered shop content and keep workspace private. */
 interface Context { request: Request; next(): Promise<Response>; }
 const appRoutes = new Set(['workspace','login','subscription','subscription-payment','subscription-verify','complete-profile','signup','account-pending','customer','customer-portal','supplier-portal','vendor-portal','customer-invite','pay','business-licenses','business-organization','business-users','organization','screen-settings','my-settings','dashboard','leads','auto-quote-engine','quotes','orders','invoices','payments','purchase-orders','inventory-receiving','yard-portal','shipping-delivery','returns-warranty','reporting','communications','payment-risk','customer-intelligence','supplier-intelligence','pricing-intelligence','campaign-intelligence','publisher','google-ads-forms','seo-engine','marketplace-engine','workflow-automation','ai-sales-coach','ai-purchase-coach','ai-support-coach','ai-marketing-coach','ai-manager','ai-assistant','prices','products','platform-settings','platform-admin','users','roles','security','permissions','audit-logs','workspace-mailboxes','usln-directory','usln-supplier-mappings','provider-configuration','production-readiness','operational-controls','ai-policy-admin','ai-exception-admin','settlement-reconciliation-admin','subscription-payment-admin']);
-export async function onRequest({request,next}:Context):Promise<Response>{
- const url=new URL(request.url);const first=url.pathname.split('/')[1];
- const api=url.pathname.startsWith('/api/v1/');
- let vendorShop=false;
- // Resolve exactly one company/team path; never replace existing site/app routes.
- const parts=url.pathname.split('/').filter(Boolean);
- if(!api&&!appRoutes.has(first)&&!['api','assets','directory','yards','states','cities','privacy','salvagepilot'].includes(first)
-    && parts.length===2 && parts.every(part=>/^[a-z0-9][a-z0-9-]{0,79}$/i.test(part)) && ['GET','HEAD'].includes(request.method)){
-  const resolve=new URL('/api/v1/shops/resolve-address','https://salvagepilot-api.onrender.com');
-  resolve.searchParams.set('company',parts[0]);resolve.searchParams.set('team',parts[1]);resolve.searchParams.set('base_domain',url.hostname);
-  try{const found=await fetch(resolve,{headers:{accept:'application/json'},redirect:'manual'});vendorShop=found.ok;}catch{return new Response('Shop is temporarily unavailable.',{status:503});}
- }
+const API='https://salvagepilot-api.onrender.com';
+const APP='https://app.salvagepilot.com';
+const htmlEntities:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'};
+const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,char=>htmlEntities[char]);
+type Vendor={slug:string;url:string;shop_url:string;home_url:string;name:string;redirect?:boolean};
+type Document={canonical_url?:string;redirect_url?:string|null;head_html:string;body_html:string};
 
+async function publicXml(path:string,method:string):Promise<Response>{
+ try{
+  const response=await fetch(new URL(path,API),{method:'GET',headers:{accept:'application/xml'},redirect:'manual'});
+  if(response.status>=300&&response.status<400)return new Response('Unexpected upstream redirect',{status:502});
+  const headers=new Headers(response.headers);headers.delete('set-cookie');headers.delete('access-control-allow-origin');
+  headers.set('cache-control','no-store');
+  if(method==='HEAD'){await response.body?.cancel();return new Response(null,{status:response.status,headers});}
+  return new Response(response.body,{status:response.status,headers});
+ }catch{return new Response('Shop sitemap is temporarily unavailable.',{status:503});}
+}
+
+export async function onRequest({request,next}:Context):Promise<Response>{
+ const url=new URL(request.url),parts=url.pathname.split('/').filter(Boolean),first=parts[0]||'';
+ const api=url.pathname.startsWith('/api/v1/');
+ const read=['GET','HEAD'].includes(request.method);
+ if(url.pathname==='/vendor-shops-sitemap.xml'&&read){
+  return publicXml('/api/v1/shops/sitemaps/index.xml?'+new URLSearchParams({base_domain:url.hostname}),request.method);
+ }
+ if(url.pathname==='/robots.txt'&&request.method==='GET'){
+  const response=await next();
+  if(!response.ok)return response;
+  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('content-encoding');
+  headers.set('content-type','text/plain; charset=utf-8');
+  return new Response((await response.text())+'\nSitemap: '+url.origin+'/vendor-shops-sitemap.xml\n',{status:response.status,headers});
+ }
+ let vendor:Vendor|null=null,document:Document|null=null;
+ const reserved=['api','assets','directory','yards','states','cities','privacy','salvagepilot'];
+ const pair=parts.length>=2&&parts.slice(0,2).every(part=>/^[a-z0-9][a-z0-9-]{0,79}$/i.test(part));
+ const vendorPath=parts.length===2||(parts.length===3&&['home','shop'].includes(parts[2]))
+  ||(parts.length===4&&parts[2]==='shop'&&(parts[3]==='sitemap.xml'||/^[a-z0-9][a-z0-9-]{0,499}$/.test(parts[3])));
+ if(read&&!api&&!appRoutes.has(first)&&!reserved.includes(first)&&pair&&vendorPath){
+  const resolve=new URL('/api/v1/shops/resolve-address',API);
+  resolve.searchParams.set('company',parts[0]);resolve.searchParams.set('team',parts[1]);resolve.searchParams.set('base_domain',url.hostname);
+  try{
+   const response=await fetch(resolve,{headers:{accept:'application/json'},redirect:'manual'});
+   if(response.ok){vendor=await response.json() as Vendor;
+    if(!vendor.slug||!vendor.shop_url||!vendor.home_url||!vendor.url)return new Response('Shop address is being configured.',{status:503});
+   }else if(response.status!==404)return new Response('Shop is temporarily unavailable.',{status:503});
+  }catch{return new Response('Shop is temporarily unavailable.',{status:503});}
+  if(vendor){
+   if(vendor.redirect)return Response.redirect(vendor.url+'/'+(parts.slice(2).join('/')||'shop')+url.search,308);
+   if(parts.length===2)return Response.redirect(vendor.shop_url+url.search,308);
+   if(parts.length===4&&parts[3]==='sitemap.xml')return publicXml('/api/v1/shops/'+encodeURIComponent(vendor.slug)+'/sitemap.xml',request.method);
+   if(parts.length===4){
+    try{
+     const response=await fetch(new URL('/api/v1/shops/'+encodeURIComponent(vendor.slug)+'/products/'+encodeURIComponent(parts[3])+'/document',API),
+      {headers:{accept:'application/json'},redirect:'manual'});
+     if(!response.ok)return new Response(response.status===404?'Product not found.':'Product page is being prepared.',{status:response.status===404?404:503,headers:{'retry-after':'5'}});
+     document=await response.json() as Document;
+     if(typeof document.head_html!=='string'||typeof document.body_html!=='string')return new Response('Product page is unavailable.',{status:503});
+     const canonical=document.canonical_url||'';
+     if(!canonical.startsWith(vendor.shop_url+'/'))return new Response('Product address is unavailable.',{status:503});
+     if(document.redirect_url||new URL(canonical).pathname!==url.pathname)return Response.redirect(canonical+url.search,308);
+    }catch{return new Response('Product page is temporarily unavailable.',{status:503});}
+   }else{
+    const canonical=parts[2]==='home'?vendor.home_url:vendor.shop_url;
+    if(new URL(canonical).pathname!==url.pathname)return Response.redirect(canonical+url.search,308);
+    const title=vendor.name+(parts[2]==='home'?' · Parts quotes':' · Parts shop');
+    document={head_html:'<title>'+escapeHtml(title)+'</title><link rel="canonical" href="'+escapeHtml(canonical)+'"><meta name="robots" content="index,follow">',
+     body_html:'<main><h1>'+escapeHtml(vendor.name)+'</h1><p>'+(parts[2]==='home'?'Request a vehicle parts quote from this sales team.':'Browse this sales team’s parts shop.')+'</p></main>'};
+   }
+  }
+ }
  const asset=first==='assets'||['/favicon.ico','/favicon.svg'].includes(url.pathname);
- if(!api&&!asset&&!vendorShop&&first!=='shops'&&!appRoutes.has(first))return next();
- if(!api&&!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
- const upstream=new URL(api?url.pathname+url.search:asset?url.pathname:'/',api?'https://salvagepilot-api.onrender.com':'https://app.salvagepilot.com');
+ if(!api&&!asset&&!vendor&&first!=='shops'&&!appRoutes.has(first))return next();
+ if(!api&&!read)return new Response('Method not allowed',{status:405});
+ const upstream=new URL(api?url.pathname+url.search:asset?url.pathname:'/',api?API:APP);
  const headers=new Headers();
- if(api){for(const name of ['authorization','content-type','accept','if-match','idempotency-key','user-agent','cf-connecting-ip']){const value=request.headers.get(name);if(value)headers.set(name,value);}}
+ if(api){for(const name of ['authorization','content-type','accept','if-match','idempotency-key','user-agent','cf-connecting-ip','origin']){const value=request.headers.get(name);if(value)headers.set(name,value);}}
  else headers.set('accept',asset?'*/*':'text/html');
  let response:Response;
- try{response=await fetch(upstream,{method:request.method,headers,body:api&&!['GET','HEAD'].includes(request.method)?request.body:undefined,redirect:'manual'});}catch{return new Response('SalvagePilot is temporarily unavailable.',{status:503});}
+ try{response=await fetch(upstream,{method:request.method,headers,body:api&&!read?request.body:undefined,redirect:'manual'});}
+ catch{return new Response('SalvagePilot is temporarily unavailable.',{status:503});}
  if(response.status>=300&&response.status<400)return new Response('Unexpected upstream redirect',{status:502});
  const result=new Headers(response.headers);result.delete('set-cookie');result.delete('access-control-allow-origin');
  if(api||!asset)result.set('cache-control','no-store');
- if(!api&&!asset)result.set('x-robots-tag','noindex, nofollow');
+ if(!api&&!asset){result.set('x-robots-tag',vendor?'index, follow':'noindex, nofollow');result.delete('content-length');}
+ if(document&&response.ok&&request.method==='GET'){
+  let html=await response.text();
+  html=html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi,'')
+   .replace(/<meta\s+[^>]*name=["'](?:description|robots)["'][^>]*>/gi,'')
+   .replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi,'');
+  if(!/<div\s+id=["']root["']\s*>\s*<\/div>/.test(html))return new Response('Shop application is temporarily unavailable.',{status:503});
+  html=html.replace(/<\/head>/i,()=>document!.head_html+'</head>')
+   .replace(/<div\s+id=["']root["']\s*>\s*<\/div>/,()=>'<div id="root">'+document!.body_html+'</div>');
+  result.delete('content-encoding');result.set('content-type','text/html; charset=utf-8');
+  return new Response(html,{status:response.status,headers:result});
+ }
  return new Response(response.body,{status:response.status,headers:result});
 }

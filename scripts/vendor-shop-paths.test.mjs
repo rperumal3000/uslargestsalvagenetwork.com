@@ -5,29 +5,105 @@ import {transform} from 'esbuild';
 const source=await readFile(new URL('../functions/_middleware.ts',import.meta.url),'utf8');
 const compiled=await transform(source,{loader:'ts',format:'esm'});
 const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(compiled.code).toString('base64'));
-test('vendor path serves app with path retained in browser and routes API separately',async()=>{
- const prior=globalThis.fetch,calls=[];
- globalThis.fetch=async(input,options)=>{if(options?.redirect==='error')throw new TypeError('Workers does not implement redirect error mode');calls.push([String(input),options]);return String(input).includes('resolve-address')?Response.json({slug:'team-shop'}):new Response('<html>shop app</html>',{headers:{'content-type':'text/html'}})};
+const base='https://www.uslargestsalvagenetwork.com/bigskysalvage/sales1';
+const vendor={slug:'team-shop',url:base,shop_url:base+'/shop',home_url:base+'/home',name:'Big Sky · Sales 1'};
+const app='<html><head><title>SalvagePilot</title></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';
+const code='2018-honda-civic-engine-orlando-fl-0123456789abcdef0123456789abcdef';
+const canonical=vendor.shop_url+'/'+code;
+const document={canonical_url:canonical,redirect_url:null,
+ head_html:'<title>2018 Honda Civic engine</title><link rel="canonical" href="'+canonical+'"><script type="application/ld+json">{"@type":"Product"}</script>',
+ body_html:'<article><h1>2018 Honda Civic engine</h1><p>125.00 USD</p></article>'};
+async function run(path,reply,options={}){
+ const previous=globalThis.fetch,calls=[];
+ globalThis.fetch=async(input,settings)=>{
+  if(settings?.redirect==='error')throw new TypeError('Workers does not implement redirect error mode');
+  calls.push([String(input),settings]);return reply(String(input),settings);
+ };
  try{
- const r=await onRequest({request:new Request('https://www.uslargestsalvagenetwork.com/bigskysalvage/sales1'),next:async()=>new Response('directory')});
- assert.equal(await r.text(),'<html>shop app</html>');
- assert.equal(new URL(calls[0][0]).searchParams.get('base_domain'),'www.uslargestsalvagenetwork.com');
- assert.equal(calls[1][0],'https://app.salvagepilot.com/');
- calls.length=0;
- await onRequest({request:new Request('https://www.uslargestsalvagenetwork.com/api/v1/shops/shop/sessions',{method:'POST',body:'{}',headers:{'content-type':'application/json','user-agent':'Buyer browser','cf-connecting-ip':'8.8.8.8'}}),next:async()=>new Response('wrong')});
- assert.equal(calls[0][0],'https://salvagepilot-api.onrender.com/api/v1/shops/shop/sessions');
- assert.equal(calls[0][1].headers.get('user-agent'),'Buyer browser');
- assert.equal(calls[0][1].headers.get('cf-connecting-ip'),'8.8.8.8');
- }finally{globalThis.fetch=prior}
+  const response=await onRequest({request:new Request(path,{...options}),next:async()=>new Response('directory')});
+  return {response,calls};
+ }finally{globalThis.fetch=previous;}
+}
+const normal=(url)=>url.includes('resolve-address')?Response.json(vendor):new Response(app,{headers:{'content-type':'text/html'}});
+
+test('legacy vendor base redirects to canonical shop and home/shop remain public',async()=>{
+ const legacy=await run(base,normal);
+ assert.equal(legacy.response.status,308);assert.equal(legacy.response.headers.get('location'),vendor.shop_url);
+ for(const view of ['home','shop']){
+  const {response,calls}=await run(base+'/'+view,normal);
+  const html=await response.text();
+  assert.equal(response.status,200);assert.equal(response.headers.get('x-robots-tag'),'index, follow');
+  assert.ok(html.includes('rel="canonical" href="'+base+'/'+view+'"'));
+  assert.ok(html.includes('Big Sky · Sales 1'));assert.ok(!html.includes('<title>SalvagePilot</title>'));
+  assert.equal(new URL(calls[0][0]).searchParams.get('base_domain'),'www.uslargestsalvagenetwork.com');
+  assert.equal(calls[1][0],'https://app.salvagepilot.com/');
+ }
 });
-test('unknown two-part paths retain directory and reserved paths are not resolved',async()=>{
- const prior=globalThis.fetch;let count=0;
- globalThis.fetch=async()=>{count++;return new Response('missing',{status:404})};
- try{
- const r=await onRequest({request:new Request('https://www.uslargestsalvagenetwork.com/unknown/sales1'),next:async()=>new Response('directory')});
- assert.equal(await r.text(),'directory');assert.equal(count,1);
- count=0;
- await onRequest({request:new Request('https://www.uslargestsalvagenetwork.com/directory/florida'),next:async()=>new Response('directory')});
- assert.equal(count,0);
- }finally{globalThis.fetch=prior}
+
+test('product route includes initial content, structured data and one canonical title',async()=>{
+ const {response,calls}=await run(canonical,url=>url.includes('resolve-address')?Response.json(vendor):url.includes('/document')?Response.json(document):new Response(app));
+ const html=await response.text();
+ assert.equal(response.status,200);assert.equal(calls.length,3);
+ assert.ok(calls[1][0].startsWith('https://salvagepilot-api.onrender.com/api/v1/shops/team-shop/products/'));
+ assert.ok(html.includes('<div id="root"><article>'));
+ assert.ok(html.includes('application/ld+json'));assert.ok(html.includes('125.00 USD'));
+ assert.equal((html.match(/<title>/g)||[]).length,1);
+ assert.equal(response.headers.get('cache-control'),'no-store');
+});
+
+test('changed product slug redirects and does not serve duplicate application content',async()=>{
+ const old=base+'/shop/old-city-'+code.slice(-32);
+ const {response,calls}=await run(old,url=>url.includes('resolve-address')?Response.json(vendor):Response.json({...document,redirect_url:canonical}));
+ assert.equal(response.status,308);assert.equal(response.headers.get('location'),canonical);assert.equal(calls.length,2);
+});
+
+test('missing or pending product pages retain correct errors without a directory fallback',async()=>{
+ for(const status of [404,503]){
+  const {response,calls}=await run(canonical,url=>url.includes('resolve-address')?Response.json(vendor):new Response('unavailable',{status}));
+  assert.equal(response.status,status);assert.equal(calls.length,2);
+  assert.notEqual(await response.text(),'directory');
+ }
+});
+
+test('company/team address alias redirects into the current configured path',async()=>{
+ const renamed={...vendor,redirect:true,url:'https://www.uslargestsalvagenetwork.com/big-sky/sales-one'};
+ const {response}=await run(canonical,()=>Response.json(renamed));
+ assert.equal(response.status,308);
+ assert.equal(response.headers.get('location'),renamed.url+'/shop/'+code);
+});
+
+test('sitemaps use backend XML and canonical product response cannot redirect off-shop',async()=>{
+ const {response,calls}=await run(base+'/shop/sitemap.xml',url=>url.includes('resolve-address')?Response.json(vendor):new Response('<urlset/>',{headers:{'content-type':'application/xml'}}));
+ assert.equal(await response.text(),'<urlset/>');assert.ok(calls[1][0].endsWith('/api/v1/shops/team-shop/sitemap.xml'));
+ const root=await run('https://www.uslargestsalvagenetwork.com/vendor-shops-sitemap.xml',()=>new Response('<sitemapindex/>'));
+ assert.equal(await root.response.text(),'<sitemapindex/>');
+ assert.equal(new URL(root.calls[0][0]).searchParams.get('base_domain'),'www.uslargestsalvagenetwork.com');
+ const unsafe=await run(canonical,url=>url.includes('resolve-address')?Response.json(vendor):Response.json({...document,canonical_url:'https://other.example/product'}));
+ assert.equal(unsafe.response.status,503);
+});
+
+test('API forwarding retains browser context and strips credential response headers',async()=>{
+ const {response,calls}=await run('https://www.uslargestsalvagenetwork.com/api/v1/shops/team-shop/lead-form',()=>new Response('{}',{
+  headers:{'set-cookie':'should-not-forward','access-control-allow-origin':'*'}}),
+  {method:'POST',body:'{}',headers:{'content-type':'application/json','user-agent':'Buyer browser','cf-connecting-ip':'8.8.8.8',origin:'https://www.uslargestsalvagenetwork.com'}});
+ assert.equal(calls[0][0],'https://salvagepilot-api.onrender.com/api/v1/shops/team-shop/lead-form');
+ assert.equal(calls[0][1].headers.get('user-agent'),'Buyer browser');assert.equal(calls[0][1].headers.get('cf-connecting-ip'),'8.8.8.8');
+ assert.equal(calls[0][1].headers.get('origin'),'https://www.uslargestsalvagenetwork.com');
+ assert.equal(response.headers.get('set-cookie'),null);assert.equal(response.headers.get('access-control-allow-origin'),null);
+});
+
+test('unknown vendor paths preserve directory and private workspace stays noindex',async()=>{
+ const unknown=await run('https://www.uslargestsalvagenetwork.com/unknown/sales1/shop',()=>new Response('missing',{status:404}));
+ assert.equal(await unknown.response.text(),'directory');assert.equal(unknown.calls.length,1);
+ const directory=await run('https://www.uslargestsalvagenetwork.com/directory/florida',()=>{throw Error('must not resolve');});
+ assert.equal(await directory.response.text(),'directory');assert.equal(directory.calls.length,0);
+ const privatePage=await run('https://www.uslargestsalvagenetwork.com/platform-settings',()=>new Response(app));
+ assert.equal(privatePage.response.headers.get('x-robots-tag'),'noindex, nofollow');
+});
+
+test('sitemap HEAD reads upstream GET and returns no body',async()=>{
+ const {response,calls}=await run('https://www.uslargestsalvagenetwork.com/vendor-shops-sitemap.xml',(_url,settings)=>{
+  assert.equal(settings.method,'GET');return new Response('<sitemapindex/>',{headers:{'content-type':'application/xml'}});
+ },{method:'HEAD'});
+ assert.equal(response.status,200);assert.equal(await response.text(),'');assert.equal(calls.length,1);
 });
