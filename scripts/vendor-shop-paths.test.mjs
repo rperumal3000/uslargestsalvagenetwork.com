@@ -7,7 +7,7 @@ const compiled=await transform(source,{loader:'ts',format:'esm'});
 const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(compiled.code).toString('base64'));
 test('vendor path serves app with path retained in browser and routes API separately',async()=>{
  const prior=globalThis.fetch,calls=[];
- globalThis.fetch=async(input,options)=>{calls.push([String(input),options]);return String(input).includes('resolve-address')?Response.json({slug:'team-shop'}):new Response('<html>shop app</html>',{headers:{'content-type':'text/html'}})};
+ globalThis.fetch=async(input,options)=>{if(options?.redirect==='error')throw new TypeError('Workers does not implement redirect error mode');calls.push([String(input),options]);return String(input).includes('resolve-address')?Response.json({slug:'team-shop'}):new Response('<html>shop app</html>',{headers:{'content-type':'text/html'}})};
  try{
  const r=await onRequest({request:new Request('https://www.uslargestsalvagenetwork.com/bigskysalvage/sales1'),next:async()=>new Response('directory')});
  assert.equal(await r.text(),'<html>shop app</html>');

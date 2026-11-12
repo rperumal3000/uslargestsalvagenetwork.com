@@ -11,7 +11,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
     && parts.length===2 && parts.every(part=>/^[a-z0-9][a-z0-9-]{0,79}$/i.test(part)) && ['GET','HEAD'].includes(request.method)){
   const resolve=new URL('/api/v1/shops/resolve-address','https://salvagepilot-api.onrender.com');
   resolve.searchParams.set('company',parts[0]);resolve.searchParams.set('team',parts[1]);resolve.searchParams.set('base_domain',url.hostname);
-  try{const found=await fetch(resolve,{headers:{accept:'application/json'},redirect:'error'});vendorShop=found.ok;}catch{return new Response('Shop is temporarily unavailable.',{status:503});}
+  try{const found=await fetch(resolve,{headers:{accept:'application/json'},redirect:'manual'});vendorShop=found.ok;}catch{return new Response('Shop is temporarily unavailable.',{status:503});}
  }
 
  const asset=first==='assets'||['/favicon.ico','/favicon.svg'].includes(url.pathname);
