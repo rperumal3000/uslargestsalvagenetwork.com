@@ -35,3 +35,6 @@ Public directory entries are only published after verified permitted-source impo
 
 ## Company and sales-team signup (v0.2.0)
 The SalvagePilot page starts signup with email only. Verification, a temporary password, first password change, MFA and name entry use the common SalvagePilot identity flow. Company and team license setup follows secure login. Every team has a separate subscription with at least five licenses. See [Registration and deployment](docs/SALES_TEAM_REGISTRATION.md). Run `npm test` and `npm run build`.
+
+## Vendor shop URLs
+Every active sales team is a separate vendor. Enabled shops resolve at `https://www.uslargestsalvagenetwork.com/company/team`, derived from the team's login email (for example `sales1@bigskysalvage.com`). Superadmin Settings → Shop URLs can override the default base domain and each vendor's company/team path or domain. Custom domains require the same application/API routing. Duplicate addresses must be resolved explicitly; no arbitrary shop is selected. Legacy `/shops/slug` links remain supported.
