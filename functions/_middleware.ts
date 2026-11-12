@@ -9,7 +9,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  const parts=url.pathname.split('/').filter(Boolean);
  if(!api&&!appRoutes.has(first)&&!['api','assets','directory','yards','states','cities','privacy','salvagepilot'].includes(first)
     && parts.length===2 && parts.every(part=>/^[a-z0-9][a-z0-9-]{0,79}$/i.test(part)) && ['GET','HEAD'].includes(request.method)){
-  const resolve=new URL('/api/v1/shops/resolve-address','https://api.salvagepilot.com');
+  const resolve=new URL('/api/v1/shops/resolve-address','https://salvagepilot-api.onrender.com');
   resolve.searchParams.set('company',parts[0]);resolve.searchParams.set('team',parts[1]);resolve.searchParams.set('base_domain',url.hostname);
   try{const found=await fetch(resolve,{headers:{accept:'application/json'},redirect:'error'});vendorShop=found.ok;}catch{return new Response('Shop is temporarily unavailable.',{status:503});}
  }
@@ -17,7 +17,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  const asset=first==='assets'||['/favicon.ico','/favicon.svg'].includes(url.pathname);
  if(!api&&!asset&&!vendorShop&&first!=='shops'&&!appRoutes.has(first))return next();
  if(!api&&!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
- const upstream=new URL(api?url.pathname+url.search:asset?url.pathname:'/',api?'https://api.salvagepilot.com':'https://app.salvagepilot.com');
+ const upstream=new URL(api?url.pathname+url.search:asset?url.pathname:'/',api?'https://salvagepilot-api.onrender.com':'https://app.salvagepilot.com');
  const headers=new Headers();
  if(api){for(const name of ['authorization','content-type','accept','if-match','idempotency-key','user-agent','cf-connecting-ip']){const value=request.headers.get(name);if(value)headers.set(name,value);}}
  else headers.set('accept',asset?'*/*':'text/html');

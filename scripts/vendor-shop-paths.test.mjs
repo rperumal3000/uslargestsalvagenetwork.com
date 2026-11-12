@@ -15,7 +15,7 @@ test('vendor path serves app with path retained in browser and routes API separa
  assert.equal(calls[1][0],'https://app.salvagepilot.com/');
  calls.length=0;
  await onRequest({request:new Request('https://www.uslargestsalvagenetwork.com/api/v1/shops/shop/sessions',{method:'POST',body:'{}',headers:{'content-type':'application/json','user-agent':'Buyer browser','cf-connecting-ip':'8.8.8.8'}}),next:async()=>new Response('wrong')});
- assert.equal(calls[0][0],'https://api.salvagepilot.com/api/v1/shops/shop/sessions');
+ assert.equal(calls[0][0],'https://salvagepilot-api.onrender.com/api/v1/shops/shop/sessions');
  assert.equal(calls[0][1].headers.get('user-agent'),'Buyer browser');
  assert.equal(calls[0][1].headers.get('cf-connecting-ip'),'8.8.8.8');
  }finally{globalThis.fetch=prior}
