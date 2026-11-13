@@ -31,10 +31,26 @@ export async function onRequest({request,next}:Context):Promise<Response>{
   if(!response.ok)return response;
   const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('content-encoding');
   headers.set('content-type','text/plain; charset=utf-8');
-  return new Response((await response.text())+'\nSitemap: '+url.origin+'/vendor-shops-sitemap.xml\n',{status:response.status,headers});
+  return new Response((await response.text())+'\nSitemap: '+url.origin+'/vendor-shops-sitemap.xml\nSitemap: '+url.origin+'/shop/sitemap.xml\n',{status:response.status,headers});
  }
  let vendor:Vendor|null=null,document:Document|null=null;
- const reserved=['api','assets','directory','yards','states','cities','privacy','salvagepilot'];
+ const network=first==='shop'&&read&&(parts.length===1||parts.length===2&&(parts[1]==='sitemap.xml'||/^[a-z0-9][a-z0-9-]{0,499}$/.test(parts[1])));
+ if(first==='shop'&&!network)return new Response('Shop page not found.',{status:read?404:405});
+ if(network){
+  if(parts[1]==='sitemap.xml')return publicXml('/api/v1/shops/network/sitemap.xml',request.method);
+  if(parts.length===2){
+   try{
+    const response=await fetch(new URL('/api/v1/shops/network/products/'+encodeURIComponent(parts[1])+'/document',API),{headers:{accept:'application/json'},redirect:'manual'});
+    if(!response.ok)return new Response(response.status===404?'Product not found.':'Product page is being prepared.',{status:response.status===404?404:503,headers:{'retry-after':'5'}});
+    document=await response.json() as Document;
+    const canonical=document.canonical_url||'';
+    if(!canonical.startsWith('https://www.uslargestsalvagenetwork.com/shop/')||typeof document.head_html!=='string'||typeof document.body_html!=='string')return new Response('Product page unavailable.',{status:503});
+    if(document.redirect_url||new URL(canonical).pathname!==url.pathname)return Response.redirect(canonical+url.search,308);
+   }catch{return new Response('Product page is temporarily unavailable.',{status:503});}
+  }else document={head_html:'<title>USLN Parts Shop</title><link rel="canonical" href="https://www.uslargestsalvagenetwork.com/shop"><meta name="robots" content="index,follow">',body_html:'<main><h1>USLN Parts Shop</h1><p>Browse parts from across the network.</p></main>'};
+ }
+
+ const reserved=['api','assets','directory','yards','states','cities','privacy','salvagepilot','shop'];
  const pair=parts.length>=2&&parts.slice(0,2).every(part=>/^[a-z0-9][a-z0-9-]{0,79}$/i.test(part));
  const vendorPath=parts.length===2||(parts.length===3&&['home','shop'].includes(parts[2]))
   ||(parts.length===4&&parts[2]==='shop'&&(parts[3]==='sitemap.xml'||/^[a-z0-9][a-z0-9-]{0,499}$/.test(parts[3])));
@@ -72,7 +88,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
   }
  }
  const asset=first==='assets'||['/favicon.ico','/favicon.svg'].includes(url.pathname);
- if(!api&&!asset&&!vendor&&first!=='shops'&&!appRoutes.has(first))return next();
+ if(!api&&!asset&&!vendor&&!network&&first!=='shops'&&!appRoutes.has(first))return next();
  if(!api&&!read)return new Response('Method not allowed',{status:405});
  const upstream=new URL(api?url.pathname+url.search:asset?url.pathname:'/',api?API:APP);
  const headers=new Headers();
@@ -84,7 +100,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  if(response.status>=300&&response.status<400)return new Response('Unexpected upstream redirect',{status:502});
  const result=new Headers(response.headers);result.delete('set-cookie');result.delete('access-control-allow-origin');
  if(api||!asset)result.set('cache-control','no-store');
- if(!api&&!asset){result.set('x-robots-tag',vendor?'index, follow':'noindex, nofollow');result.delete('content-length');}
+ if(!api&&!asset){result.set('x-robots-tag',vendor||network?'index, follow':'noindex, nofollow');result.delete('content-length');}
  if(document&&response.ok&&request.method==='GET'){
   let html=await response.text();
   html=html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi,'')
@@ -98,3 +114,4 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  }
  return new Response(response.body,{status:response.status,headers:result});
 }
+
