@@ -40,7 +40,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
   if(parts[1]==='sitemap.xml')return publicXml('/api/v1/shops/network/sitemap.xml',request.method);
   if(parts.length===2){
    try{
-    const response=await fetch(new URL('/api/v1/shops/network/products/'+encodeURIComponent(parts[1])+'/document',API),{headers:{accept:'application/json'},redirect:'manual'});
+    const response=await fetch(new URL('/api/v1/shops/network/products/'+encodeURIComponent(parts[1])+'/document'+(url.searchParams.get('vendor')?'?'+new URLSearchParams({vendor:url.searchParams.get('vendor')!}):''),API),{headers:{accept:'application/json'},redirect:'manual'});
     if(!response.ok)return new Response(response.status===404?'Product not found.':'Product page is being prepared.',{status:response.status===404?404:503,headers:{'retry-after':'5'}});
     document=await response.json() as Document;
     const canonical=document.canonical_url||'';
