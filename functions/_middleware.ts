@@ -75,6 +75,11 @@ export async function onRequest({request,next}:Context):Promise<Response>{
      document=await response.json() as Document;
      if(typeof document.head_html!=='string'||typeof document.body_html!=='string')return new Response('Product page is unavailable.',{status:503});
      const canonical=document.canonical_url||'';
+     if(canonical.startsWith('https://www.uslargestsalvagenetwork.com/shop/')){
+      const target=new URL(canonical);target.searchParams.set('vendor',vendor.slug);
+      url.searchParams.forEach((value,key)=>{if(key!=='vendor')target.searchParams.append(key,value);});
+      return Response.redirect(target.toString(),308);
+     }
      if(!canonical.startsWith(vendor.shop_url+'/'))return new Response('Product address is unavailable.',{status:503});
      if(document.redirect_url||new URL(canonical).pathname!==url.pathname)return Response.redirect(canonical+url.search,308);
     }catch{return new Response('Product page is temporarily unavailable.',{status:503});}
