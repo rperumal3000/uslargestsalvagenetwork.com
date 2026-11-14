@@ -48,3 +48,6 @@ Every active sales team is a separate vendor. Enabled shops resolve at `https://
 `data/parts-content.json` consolidates the owner-approved Parts Central labels and component descriptions (34 makes, 474 source-listed model labels, 230 part names). `scripts/parts-pages.mjs` emits static category, system, part, make and model guides; aliases redirect to a single canonical guide. Product examples link to existing master-shop URLs and contain no static price promises.
 
 The small `src/seo-lead.tsx` entry mounts the shared quote form on generated pages, using `/parts-vehicle-catalog.json` and preserving page context, attribution, bot protection and durable receipt checks. These forms do not display illustrative inventory counts.
+
+## City discovery
+`data/top-cities.json` records the official Census Vintage 2025 top 100 incorporated places, with source URL, population estimate date and original geographic labels. The owner selected population as the ranking basis. `scripts/city-pages.mjs` publishes a national hub, selected state/DC indexes and exactly 100 city pages, each with the complete source vehicle/part directory and a contextual quote form. These pages do not claim local inventory or a warehouse.
