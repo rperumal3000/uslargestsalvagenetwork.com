@@ -25,6 +25,15 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  const url=new URL(request.url),parts=url.pathname.split('/').filter(Boolean),first=parts[0]||'';
  const api=url.pathname.startsWith('/api/v1/');
  const read=['GET','HEAD'].includes(request.method);
+ if(url.pathname==='/llms.txt'&&read){
+  const response=await next();
+  if(!response.ok)return response;
+  const headers=new Headers(response.headers);
+  headers.set('content-type','text/plain; charset=utf-8');
+  headers.set('cache-control','public, max-age=300');
+  headers.set('x-content-type-options','nosniff');
+  return new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers});
+ }
  if(url.pathname==='/sitemap.xml'&&read){
   const response=await next();if(!response.ok)return response;
   const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('content-encoding');

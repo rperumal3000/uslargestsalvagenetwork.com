@@ -6,6 +6,7 @@ import {generateCustomerPages} from './customer-pages.mjs';
 import {generatePartsPages} from './parts-pages.mjs';
 import {generateCityPages} from './city-pages.mjs';
 import {generateStaticSitemaps} from './static-sitemaps.mjs';
+import {generateAiDiscovery} from './ai-discovery.mjs';
 
 const site = 'https://www.uslargestsalvagenetwork.com';
 const input = JSON.parse(fs.readFileSync('src/data/yards.generated.json','utf8'));
@@ -85,5 +86,6 @@ for(const url of generatePartsPages(dist))entries.push(site+url);
 for(const url of generateCityPages(dist))entries.push(site+url);
 for(const url of generateEditorialPages(dist))entries.push(site+url);
 const sitemap=generateStaticSitemaps(dist);
+generateAiDiscovery(dist);
 console.log('Registered '+sitemap.public_static_pages+' public HTML pages; live product and team feeds join the master sitemap index.');
 console.log('Generated '+entries.length+' SEO pages from '+approved.length+' yards');
