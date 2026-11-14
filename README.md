@@ -12,6 +12,11 @@ React + TypeScript + Vite + Lucide React; Cloudflare Pages static hosting. Pilot
 `node scripts/import-yards.mjs <path-to-approved-yards.json>`; review `reports/directory-import-report.json`. Each input record requires `approvedForPublication: true`. Runbook: `docs/YARD_IMPORT_RUNBOOK.md`. The import generates `src/data/yards.generated.json` consumed directly by the yard search UI and static SEO generator. No source yards have yet been approved or loaded.
 
 ## SEO publishing
+Customer information pages are generated as complete static HTML after Vite by
+`scripts/customer-pages.mjs`, using the shared USLN Parts Atlas template and
+`public/usln-atlas.css`. They reuse `/privacy.html` and are included in the main
+sitemap. Source and policy reconciliation notes: `docs/CONTENT_CONSOLIDATION.md`.
+
 `node scripts/generate-seo.mjs` runs after the Vite build. It generates static country/state/city/yard URL paths and a sitemap for approved imported yards. Existing canonical URLs use www.uslargestsalvagenetwork.com. Avoid duplicate names by including a stable ID in yard URLs. No fictitious listings are generated.
 
 ## Release process
