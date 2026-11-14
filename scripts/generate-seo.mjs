@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {generateCustomerPages} from './customer-pages.mjs';
 
 const site = 'https://www.uslargestsalvagenetwork.com';
 const input = JSON.parse(fs.readFileSync('src/data/yards.generated.json','utf8'));
@@ -74,5 +75,6 @@ const categories = [
 for (const category of categories) publish(category.url,category.title,category.description,category.body);
 
 publish('/yards/','Salvage Yard Directory | USLN','Browse USLN salvage yards by state and city.',locations.size?'<ul>'+[...locations.keys()].sort().map(k=>'<li><a href="/yards/'+k+'/">'+esc(k.toUpperCase())+'</a></li>').join('')+'</ul>':'<p>Listings are being added. <a href="/#businesses">Browse other parts businesses</a> or <a href="/#quote">request a parts quote</a>.</p>');
+for(const url of generateCustomerPages(dist))entries.push(site+url);
 fs.writeFileSync(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('')+'</urlset>');
 console.log('Generated '+entries.length+' SEO pages from '+approved.length+' yards');

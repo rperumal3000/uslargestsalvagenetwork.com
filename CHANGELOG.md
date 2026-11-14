@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.2 — Consolidated customer information
+- Add static warranty/returns, terms, privacy, shipping and return-assistance pages.
+- Introduce an original responsive USLN Parts Atlas design and customer-care footer links.
+- Preserve the privacy canonical, existing order-specific terms and shop sitemap routing.
+- Add legacy URL redirects and static HTML/schema/link verification.
+
 ## v0.2.1 — Vendor shop addresses
 - Serve email-derived company/sales-team shop paths under the USLN domain.
 - Resolve enabled vendor addresses from Superadmin settings while preserving directory routes and legacy shop links.

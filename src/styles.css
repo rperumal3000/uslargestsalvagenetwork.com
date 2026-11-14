@@ -106,3 +106,5 @@
 #yards>.search input:focus-visible{outline:2px solid #267caa;outline-offset:3px}
 .business-section,.yard-section{scroll-margin-top:24px}
 @media(max-width:740px){.directory-index{grid-template-columns:1fr}.directory-index a{padding:14px}}
+
+.footer-bottom nav{display:flex;flex-wrap:wrap;gap:10px 18px}.footer-bottom nav a{white-space:nowrap}
