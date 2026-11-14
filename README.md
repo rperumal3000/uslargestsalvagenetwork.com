@@ -43,3 +43,8 @@ The SalvagePilot page starts signup with email only. Verification, a temporary p
 
 ## Vendor shop URLs
 Every active sales team is a separate vendor. Enabled shops resolve at `https://www.uslargestsalvagenetwork.com/company/team`, derived from the team's login email (for example `sales1@bigskysalvage.com`). Superadmin Settings → Shop URLs can override the default base domain and each vendor's company/team path or domain. Custom domains require the same application/API routing. Duplicate addresses must be resolved explicitly; no arbitrary shop is selected. Legacy `/shops/slug` links remain supported.
+
+## Parts Atlas pages
+`data/parts-content.json` consolidates the owner-approved Parts Central labels and component descriptions (34 makes, 474 source-listed model labels, 230 part names). `scripts/parts-pages.mjs` emits static category, system, part, make and model guides; aliases redirect to a single canonical guide. Product examples link to existing master-shop URLs and contain no static price promises.
+
+The small `src/seo-lead.tsx` entry mounts the shared quote form on generated pages, using `/parts-vehicle-catalog.json` and preserving page context, attribution, bot protection and durable receipt checks. These forms do not display illustrative inventory counts.
