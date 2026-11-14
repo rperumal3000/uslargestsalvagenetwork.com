@@ -106,3 +106,10 @@ test('sitemap HEAD reads upstream GET and returns no body',async()=>{
  },{method:'HEAD'});
  assert.equal(response.status,200);assert.equal(await response.text(),'');assert.equal(calls.length,1);
 });
+
+
+test('basket checkout uses the shop application without a product lookup and remains noindex',async()=>{
+ const {response,calls}=await run('https://www.uslargestsalvagenetwork.com/shop/checkout',url=>{assert.equal(url,'https://app.salvagepilot.com/');return new Response(app)});
+ assert.equal(response.status,200);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');
+ assert.match(await response.text(),/<title>Checkout \| USLN<\/title>/);assert.equal(calls.length,1);
+});

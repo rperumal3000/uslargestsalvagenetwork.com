@@ -53,7 +53,9 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  if(first==='shop'&&!network)return new Response('Shop page not found.',{status:read?404:405});
  if(network){
   if(parts[1]==='sitemap.xml')return publicXml('/api/v1/shops/network/sitemap.xml',request.method);
-  if(parts.length===2){
+  if(parts[1]==='checkout'){
+   document={head_html:'<title>Checkout | USLN</title><meta name="robots" content="noindex,nofollow">',body_html:'<main><h1>Checkout</h1><p>Review your basket and delivery details.</p></main>'};
+  }else if(parts.length===2){
    try{
     const response=await fetch(new URL('/api/v1/shops/network/products/'+encodeURIComponent(parts[1])+'/document'+(url.searchParams.get('vendor')?'?'+new URLSearchParams({vendor:url.searchParams.get('vendor')!}):''),API),{headers:{accept:'application/json'},redirect:'manual'});
     if(!response.ok)return new Response(response.status===404?'Product not found.':'Product page is being prepared.',{status:response.status===404?404:503,headers:{'retry-after':'5'}});
@@ -120,7 +122,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  if(response.status>=300&&response.status<400)return new Response('Unexpected upstream redirect',{status:502});
  const result=new Headers(response.headers);result.delete('set-cookie');result.delete('access-control-allow-origin');
  if(api||!asset)result.set('cache-control','no-store');
- if(!api&&!asset){result.set('x-robots-tag',vendor||network?'index, follow':'noindex, nofollow');result.delete('content-length');}
+ if(!api&&!asset){result.set('x-robots-tag',vendor||network&&parts[1]!=='checkout'?'index, follow':'noindex, nofollow');result.delete('content-length');}
  if(document&&response.ok&&request.method==='GET'){
   let html=await response.text();
   html=html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi,'')
