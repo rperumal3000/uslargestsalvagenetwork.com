@@ -1,9 +1,23 @@
 User-agent: *
 Allow: /
+Allow: /api/v1/shops/network$
+Allow: /api/v1/shops/network?
+Allow: /api/v1/shops/network/
+Allow: /api/v1/shops/*/home-info
+Allow: /api/v1/shops/*/vendor-details
+Allow: /api/v1/shops/*/lead-form/bootstrap
+Allow: /api/v1/part-content/images/
 Disallow: /api/
 Sitemap: https://www.uslargestsalvagenetwork.com/sitemap.xml
 
-# ChatGPT search discovery; API routes remain excluded.
+# Public rendering resources and approved part images; private APIs stay excluded.
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /api/v1/shops/network$
+Allow: /api/v1/shops/network?
+Allow: /api/v1/shops/network/
+Allow: /api/v1/shops/*/home-info
+Allow: /api/v1/shops/*/vendor-details
+Allow: /api/v1/shops/*/lead-form/bootstrap
+Allow: /api/v1/part-content/images/
 Disallow: /api/

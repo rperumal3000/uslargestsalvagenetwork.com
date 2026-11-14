@@ -42,6 +42,7 @@ export function generatePublicShells(dist){
    const expression=new RegExp('<meta\\b(?=[^>]*\\bproperty=["\']'+name+'["\'])[^>]*>','i');
    html=html.replace(expression,'<meta property="'+name+'" content="'+esc(value)+'">');
   }
+  html=html.replace(/<div\s+id=["']root["'][^>]*>[\s\S]*?<\/div>/i,()=>'<div id="root"><main class="wrap"><h1>'+esc(route.title)+'</h1><p>'+esc(route.description)+'</p><a href="/">Explore USLN</a></main></div>');
   html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify([{'@context':'https://schema.org','@type':'WebPage',name:route.title,url,description:route.description,...pageIdentity(url)},organization,website])+'</script></head>');
   const file=path.join(dist,route.path.slice(1)+'.html');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
  }

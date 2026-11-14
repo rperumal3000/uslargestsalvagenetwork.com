@@ -49,6 +49,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
   return new Response((await response.text())+'\nSitemap: '+url.origin+'/vendor-shops-sitemap.xml\nSitemap: '+url.origin+'/shop/sitemap.xml\n',{status:response.status,headers});
  }
  let vendor:Vendor|null=null,document:Document|null=null;
+ const filteredCatalog=first==='shop'&&parts.length===1&&['q','year','make','model','part','page'].some(key=>url.searchParams.has(key));
  const network=first==='shop'&&read&&(parts.length===1||parts.length===2&&(parts[1]==='sitemap.xml'||/^[a-z0-9][a-z0-9-]{0,499}$/.test(parts[1])));
  if(first==='shop'&&!network)return new Response('Shop page not found.',{status:read?404:405});
  if(network){
@@ -64,7 +65,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
     if(!canonical.startsWith('https://www.uslargestsalvagenetwork.com/shop/')||typeof document.head_html!=='string'||typeof document.body_html!=='string')return new Response('Product page unavailable.',{status:503});
     if(document.redirect_url||new URL(canonical).pathname!==url.pathname)return Response.redirect(canonical+url.search,308);
    }catch{return new Response('Product page is temporarily unavailable.',{status:503});}
-  }else document={head_html:'<title>USLN Parts Shop</title><link rel="canonical" href="https://www.uslargestsalvagenetwork.com/shop"><meta name="robots" content="index,follow">',body_html:'<main><h1>USLN Parts Shop</h1><p>Browse parts from across the network.</p></main>'};
+  }else document={head_html:'<title>USLN Parts Shop</title><link rel="canonical" href="https://www.uslargestsalvagenetwork.com/shop"><meta name="robots" content="'+(filteredCatalog?'noindex,follow':'index,follow')+'">',body_html:'<main><h1>USLN Parts Shop</h1><p>Browse parts from across the network.</p></main>'};
  }
 
  const reserved=['api','assets','directory','yards','states','cities','privacy','salvagepilot','shop','account','auto-parts','engine','transmission','parts','used-auto-parts','makes','about','used-auto-parts-buying-guide','warranty-and-returns','terms-and-conditions','shipping-and-delivery','returns'];
@@ -122,7 +123,8 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  if(response.status>=300&&response.status<400)return new Response('Unexpected upstream redirect',{status:502});
  const result=new Headers(response.headers);result.delete('set-cookie');result.delete('access-control-allow-origin');
  if(api||!asset)result.set('cache-control','no-store');
- if(!api&&!asset){result.set('x-robots-tag',vendor||network&&parts[1]!=='checkout'?'index, follow':'noindex, nofollow');result.delete('content-length');}
+ if(api&&(result.get('content-type')||'').includes('application/json'))result.set('x-robots-tag','noindex');
+ if(!api&&!asset){result.set('x-robots-tag',filteredCatalog?'noindex, follow':vendor||network&&parts[1]!=='checkout'?'index, follow':'noindex, nofollow');result.delete('content-length');}
  if(document&&response.ok&&request.method==='GET'){
   let html=await response.text();
   html=html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi,'')
@@ -136,4 +138,5 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  }
  return new Response(response.body,{status:response.status,headers:result});
 }
+
 
