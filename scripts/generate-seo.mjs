@@ -1,3 +1,5 @@
+import {page as atlasPage} from './storefront-template.mjs';
+import {generateEditorialPages} from './editorial-pages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {generateCustomerPages} from './customer-pages.mjs';
@@ -35,7 +37,7 @@ function publish(url, title, description, body) {
   const dir = path.join(dist, url.slice(1));
   fs.mkdirSync(dir,{recursive:true});
   const canonical = site + url;
-  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(canonical)+'"></head><body><header><a href="/">US Largest Salvage Network</a> | <a href="/yards/">Browse yards</a></header><main><h1>'+esc(title)+'</h1>'+body+quote+'</main><footer>USLN national salvage yard directory</footer></body></html>';
+  const html = atlasPage({path:url,title:title.replace(/ \| USLN$/,''),description,body:body+quote,breadcrumb:[{name:'Yard directory',url:'/yards/'},...(url==='/yards/'?[]:[{name:title.replace(/ \| USLN$/,''),url}])]});
   fs.writeFileSync(path.join(dir,'index.html'),html);
   entries.push(canonical);
 }
@@ -81,6 +83,7 @@ publish('/yards/','Salvage Yard Directory | USLN','Browse USLN salvage yards by 
 for(const url of generateCustomerPages(dist))entries.push(site+url);
 for(const url of generatePartsPages(dist))entries.push(site+url);
 for(const url of generateCityPages(dist))entries.push(site+url);
+for(const url of generateEditorialPages(dist))entries.push(site+url);
 const sitemap=generateStaticSitemaps(dist);
 console.log('Registered '+sitemap.public_static_pages+' public HTML pages; live product and team feeds join the master sitemap index.');
 console.log('Generated '+entries.length+' SEO pages from '+approved.length+' yards');
