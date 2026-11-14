@@ -1,0 +1,2938 @@
+{
+  "observed_at": "2026-11-14",
+  "source_pages_read": 273,
+  "makes": [
+    {
+      "slug": "acura",
+      "name": "Acura",
+      "models": [
+        "CL",
+        "ILX",
+        "Integra",
+        "Legend",
+        "MDX",
+        "NSX",
+        "RDX",
+        "RL",
+        "RLX",
+        "RSX",
+        "SLX",
+        "TL",
+        "TLX",
+        "TSX",
+        "Vigor",
+        "ZDX"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/acura"
+    },
+    {
+      "slug": "audi",
+      "name": "Audi",
+      "models": [
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "Q3",
+        "Q5",
+        "Q7",
+        "Q8",
+        "RS Series",
+        "TT"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/audi"
+    },
+    {
+      "slug": "bmw",
+      "name": "BMW",
+      "models": [
+        "1 Series",
+        "2 Series",
+        "3 Series",
+        "4 Series",
+        "5 Series",
+        "6 Series",
+        "7 Series",
+        "8 Series",
+        "M Series",
+        "X1",
+        "X2",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "Z3",
+        "Z4",
+        "Z8",
+        "i3",
+        "i8"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/bmw"
+    },
+    {
+      "slug": "buick",
+      "name": "Buick",
+      "models": [
+        "Century",
+        "Enclave",
+        "Encore",
+        "Encore GX",
+        "LaCrosse",
+        "LeSabre",
+        "Lucerne",
+        "Park Avenue",
+        "Regal",
+        "Riviera",
+        "Roadmaster",
+        "Skylark",
+        "Verano",
+        "Wildcat"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/buick"
+    },
+    {
+      "slug": "cadillac",
+      "name": "Cadillac",
+      "models": [
+        "ATS",
+        "Allante",
+        "Brougham",
+        "CTS",
+        "Catera",
+        "DeVille",
+        "Eldorado",
+        "Escalade",
+        "Fleetwood",
+        "SRX",
+        "STS",
+        "Seville",
+        "XT4",
+        "XT5",
+        "XT6",
+        "XTS"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/cadillac"
+    },
+    {
+      "slug": "chevy",
+      "name": "Chevrolet",
+      "models": [
+        "Astro",
+        "Aveo",
+        "Blazer",
+        "Bolt",
+        "Camaro",
+        "Cavalier",
+        "Colorado",
+        "Corvette",
+        "Cruze",
+        "Equinox",
+        "Express",
+        "HHR",
+        "Impala",
+        "Malibu",
+        "SSR",
+        "Silverado",
+        "Sonic",
+        "Spark",
+        "Suburban",
+        "Tahoe",
+        "Trailblazer",
+        "Traverse",
+        "Volt"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/chevy"
+    },
+    {
+      "slug": "chrysler",
+      "name": "Chrysler",
+      "models": [
+        "200",
+        "300",
+        "300M",
+        "Aspen",
+        "Cirrus",
+        "Concorde",
+        "Crossfire",
+        "Imperial",
+        "LHS",
+        "LeBaron",
+        "PT Cruiser",
+        "Pacifica",
+        "Sebring",
+        "Town and Country",
+        "Voyager"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/chrysler"
+    },
+    {
+      "slug": "dodge",
+      "name": "Dodge",
+      "models": [
+        "Avenger",
+        "Caliber",
+        "Challenger",
+        "Charger",
+        "Dart",
+        "Durango",
+        "Grand Caravan",
+        "Intrepid",
+        "Journey",
+        "Magnum",
+        "Neon",
+        "Nitro",
+        "Omni",
+        "Ram",
+        "Viper"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/dodge"
+    },
+    {
+      "slug": "ford",
+      "name": "Ford",
+      "models": [
+        "Edge",
+        "Escape",
+        "Expedition",
+        "Explorer",
+        "F-150",
+        "Focus",
+        "Fusion",
+        "Mustang",
+        "Ranger",
+        "Taurus",
+        "Transit"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/ford"
+    },
+    {
+      "slug": "gmc",
+      "name": "GMC",
+      "models": [
+        "Acadia",
+        "Canyon",
+        "Envoy",
+        "Jimmy",
+        "Safari",
+        "Savana",
+        "Sierra",
+        "Terrain",
+        "Typhoon",
+        "Yukon"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/gmc"
+    },
+    {
+      "slug": "honda",
+      "name": "Honda",
+      "models": [
+        "Accord",
+        "CR-V",
+        "Civic",
+        "Fit",
+        "HR-V",
+        "Insight",
+        "Odyssey",
+        "Passport",
+        "Pilot",
+        "Prelude",
+        "Ridgeline",
+        "S2000"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/honda"
+    },
+    {
+      "slug": "hyundai",
+      "name": "Hyundai",
+      "models": [
+        "Accent",
+        "Azera",
+        "Elantra",
+        "Entourage",
+        "Genesis",
+        "Ioniq",
+        "Kona",
+        "Palisade",
+        "Santa Fe",
+        "Sonata",
+        "Tiburon",
+        "Tucson",
+        "Veloster",
+        "Venue",
+        "Veracruz"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/hyundai"
+    },
+    {
+      "slug": "infiniti",
+      "name": "Infiniti",
+      "models": [
+        "EX35",
+        "FX35",
+        "FX45",
+        "FX50",
+        "G20",
+        "G25",
+        "G35",
+        "G37",
+        "I30",
+        "I35",
+        "J30",
+        "M35",
+        "M37",
+        "M45",
+        "Q30",
+        "Q40",
+        "Q45",
+        "Q50",
+        "Q60",
+        "Q70",
+        "QX30",
+        "QX50",
+        "QX56",
+        "QX60",
+        "QX70",
+        "QX80"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/infiniti"
+    },
+    {
+      "slug": "isuzu",
+      "name": "Isuzu",
+      "models": [
+        "Amigo",
+        "Ascender",
+        "Axiom",
+        "F-Series",
+        "Hombre",
+        "NPR",
+        "NQR",
+        "Oasis",
+        "Rodeo",
+        "Trooper",
+        "i-Series"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/isuzu"
+    },
+    {
+      "slug": "jaguar",
+      "name": "Jaguar",
+      "models": [
+        "E-Pace",
+        "E-Type",
+        "F-Pace",
+        "F-Type",
+        "I-Pace",
+        "Mark II",
+        "S-Type",
+        "XE",
+        "XF",
+        "XJ",
+        "XK"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/jaguar"
+    },
+    {
+      "slug": "jeep",
+      "name": "Jeep",
+      "models": [
+        "Cherokee",
+        "Commander",
+        "Compass",
+        "Gladiator",
+        "Grand Cherokee",
+        "Liberty",
+        "Patriot",
+        "Renegade",
+        "Wagoneer",
+        "Wrangler"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/jeep"
+    },
+    {
+      "slug": "kia",
+      "name": "Kia",
+      "models": [
+        "Cadenza",
+        "Forte",
+        "K5",
+        "Niro",
+        "Optima",
+        "Rio",
+        "Rondo",
+        "Seltos",
+        "Sorento",
+        "Soul",
+        "Spectra",
+        "Sportage",
+        "Stinger",
+        "Telluride"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/kia"
+    },
+    {
+      "slug": "land-rover",
+      "name": "Land Rover",
+      "models": [
+        "Defender",
+        "Discovery",
+        "Discovery Sport",
+        "Freelander",
+        "LR2",
+        "LR3",
+        "LR4",
+        "Range Rover",
+        "Range Rover Evoque",
+        "Range Rover Sport"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/land-rover"
+    },
+    {
+      "slug": "lexus",
+      "name": "Lexus",
+      "models": [
+        "CT",
+        "ES",
+        "GS",
+        "GX",
+        "HS",
+        "IS",
+        "LC",
+        "LS",
+        "LX",
+        "NX",
+        "RC",
+        "RX",
+        "SC",
+        "UX"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/lexus"
+    },
+    {
+      "slug": "lincoln",
+      "name": "Lincoln",
+      "models": [
+        "Aviator",
+        "Blackwood",
+        "Continental",
+        "Corsair",
+        "LS",
+        "MKC",
+        "MKS",
+        "MKT",
+        "MKX",
+        "MKZ",
+        "Mark LT",
+        "Nautilus",
+        "Navigator",
+        "Town Car",
+        "Zephyr"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/lincoln"
+    },
+    {
+      "slug": "mazda",
+      "name": "Mazda",
+      "models": [
+        "B2200",
+        "B2500",
+        "B2600i",
+        "CX-3",
+        "CX-5",
+        "CX-7",
+        "CX-9",
+        "MX-5 Miata",
+        "Mazda2",
+        "Mazda3",
+        "Mazda5",
+        "Mazda6",
+        "Protegé",
+        "RX-8"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/mazda"
+    },
+    {
+      "slug": "mercedes",
+      "name": "Mercedes-Benz",
+      "models": [
+        "A-Class",
+        "B-Class",
+        "C-Class",
+        "CL-Class",
+        "CLA",
+        "CLK",
+        "CLS",
+        "E-Class",
+        "G-Class",
+        "GL",
+        "GLA",
+        "GLC",
+        "GLE",
+        "GLK",
+        "GLS",
+        "M-Class",
+        "R-Class",
+        "S-Class",
+        "SL",
+        "SLC",
+        "SLK",
+        "Sprinter"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/mercedes"
+    },
+    {
+      "slug": "mercury",
+      "name": "Mercury",
+      "models": [
+        "Comet",
+        "Cougar",
+        "Grand Marquis",
+        "Milan",
+        "Monterey",
+        "Mountaineer"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/mercury"
+    },
+    {
+      "slug": "mitsubishi",
+      "name": "Mitsubishi",
+      "models": [
+        "Eclipse",
+        "Eclipse Cross",
+        "Fuso",
+        "Lancer",
+        "Lancer Evolution",
+        "Mirage",
+        "Model A",
+        "Montero",
+        "Outlander",
+        "Pajero"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/mitsubishi",
+      "model_source_note": "Models explicitly named in source page narrative."
+    },
+    {
+      "slug": "nissan",
+      "name": "Nissan",
+      "models": [
+        "350Z",
+        "370Z",
+        "Altima",
+        "Armada",
+        "Frontier",
+        "Juke",
+        "Kicks",
+        "Leaf",
+        "Maxima",
+        "Murano",
+        "NV200",
+        "Pathfinder",
+        "Quest",
+        "Rogue",
+        "Sentra",
+        "Titan",
+        "Versa",
+        "Xterra"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/nissan"
+    },
+    {
+      "slug": "pontiac",
+      "name": "Pontiac",
+      "models": [
+        "Aztek",
+        "Bonneville",
+        "Firebird",
+        "G3",
+        "G5",
+        "G6",
+        "G8",
+        "Grand Am",
+        "Grand Prix",
+        "Montana",
+        "Solstice",
+        "Sunfire",
+        "Torrent",
+        "Vibe"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/pontiac"
+    },
+    {
+      "slug": "porsche",
+      "name": "Porsche",
+      "models": [
+        "911",
+        "Boxster",
+        "Cayenne",
+        "Cayman",
+        "Macan",
+        "Panamera",
+        "Taycan"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/porsche"
+    },
+    {
+      "slug": "saab",
+      "name": "Saab",
+      "models": [
+        "9-3",
+        "9-5",
+        "900",
+        "9000X",
+        "93",
+        "95",
+        "97X",
+        "Sonett"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/saab"
+    },
+    {
+      "slug": "saturn",
+      "name": "Saturn",
+      "models": [
+        "Aura",
+        "Ion",
+        "L-Series",
+        "Outlook",
+        "Relay",
+        "S-Series",
+        "SC1",
+        "SC2",
+        "SL1",
+        "SL2",
+        "Sky",
+        "Vue"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/saturn"
+    },
+    {
+      "slug": "subaru",
+      "name": "Subaru",
+      "models": [
+        "Ascent",
+        "BRZ",
+        "Baja",
+        "Crosstrek",
+        "Forester",
+        "Impreza",
+        "Legacy",
+        "Outback",
+        "Tribeca",
+        "WRX"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/subaru"
+    },
+    {
+      "slug": "suzuki",
+      "name": "Suzuki",
+      "models": [
+        "Aerio",
+        "Esteem",
+        "Forenza",
+        "Grand Vitara",
+        "Kizashi",
+        "Reno",
+        "Samurai",
+        "Sidekick",
+        "Swift",
+        "Verona",
+        "Vitara",
+        "XL-7"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/suzuki"
+    },
+    {
+      "slug": "toyota",
+      "name": "Toyota",
+      "models": [
+        "Avalon",
+        "Camry",
+        "Celica",
+        "Corolla",
+        "Echo",
+        "FJ Cruiser",
+        "Highlander",
+        "Land Cruiser",
+        "MR2",
+        "Matrix",
+        "Prius",
+        "RAV4",
+        "Sequoia",
+        "Sienna",
+        "Solara",
+        "Supra",
+        "Tacoma",
+        "Tundra",
+        "Venza",
+        "Yaris"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/toyota"
+    },
+    {
+      "slug": "volkswagen",
+      "name": "Volkswagen",
+      "models": [
+        "Atlas",
+        "Beetle",
+        "CC",
+        "EOS",
+        "GTI",
+        "Golf",
+        "Jetta",
+        "Passat",
+        "Phaeton",
+        "Rabbit",
+        "Routan",
+        "Scirocco",
+        "Tiguan",
+        "Touareg"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/volkswagen"
+    },
+    {
+      "slug": "volvo",
+      "name": "Volvo",
+      "models": [
+        "C30",
+        "C70",
+        "S40",
+        "S60",
+        "S70",
+        "S80",
+        "S90",
+        "V40",
+        "V50",
+        "V60",
+        "V70",
+        "V90",
+        "XC40",
+        "XC60",
+        "XC70",
+        "XC90"
+      ],
+      "source_url": "https://partscentral.us/used-auto-parts/volvo"
+    }
+  ],
+  "part_names": [
+    "ABS Control Module",
+    "ABS System (Anti-Lock)",
+    "AC Compressor",
+    "AC Compressor Clutch",
+    "AC Condenser",
+    "AC Evaporator",
+    "Air Bag Control Module",
+    "Air Cleaner Box",
+    "Air Flow Meter",
+    "Air Injection Pump",
+    "Alternator",
+    "Axle Assembly - Front",
+    "Axle Assembly - Rear",
+    "Axle Housing",
+    "Axle Shaft",
+    "Back Glass",
+    "Backup Lamp",
+    "Beam Axle",
+    "Bell Housing",
+    "Blower Motor",
+    "Body Control Module",
+    "Brain Box (Engine)",
+    "Brain Box (Not Engine)",
+    "Brake Master Cylinder",
+    "Bumper Assembly - Front",
+    "Bumper Assembly - Rear",
+    "Bumper Reinforcement - Front",
+    "Bumper Reinforcement - Rear",
+    "Camera/Projector",
+    "Camshaft",
+    "Car Window Lifter",
+    "Car Window Regulator",
+    "Carburetor",
+    "Carrier Assembly",
+    "Carrier Case",
+    "Clutch Disc",
+    "Clutch Master Cylinder",
+    "Clutch Slave Cylinder",
+    "Coil Spring",
+    "Column Switch",
+    "Communication Module",
+    "Computer (Engine)",
+    "Computer (Not Engine)",
+    "Condenser Fan",
+    "Control Arm - Lower (Front)",
+    "Control Arm - Lower (Rear)",
+    "Control Arm - Upper (Front)",
+    "Control Arm - Upper (Rear)",
+    "Convertible Top Lift",
+    "Convertible Top Motor",
+    "Cooling Fan",
+    "Crankshaft",
+    "Cruise Switch",
+    "Cylinder Block",
+    "Cylinder Head",
+    "DC Converter (Inverter)",
+    "Dash Panel",
+    "Decklid",
+    "Differential",
+    "Differential Assembly",
+    "Differential Case",
+    "Differential Flange",
+    "Distributor Coil",
+    "Distributor Coil - Engine",
+    "Door Assembly - Front",
+    "Door Assembly - Rear",
+    "Door Electrical Switch",
+    "Door Glass - Front (Side)",
+    "Door Glass - Rear (Side)",
+    "Door Lock Control Module",
+    "Door Vent Glass - Front (Side)",
+    "Door Vent Glass - Rear (Side)",
+    "Door Window Motor",
+    "Door Window Regulator - Front",
+    "Door Window Regulator - Rear",
+    "Drive Shaft - Front",
+    "Drive Shaft - Rear",
+    "ECM/ECU (Engine)",
+    "ECM/ECU (Not Engine)",
+    "ECU (Not Engine)",
+    "Electric Door Motor",
+    "Electrical Switch (Door)",
+    "Electronic Control Module (Engine)",
+    "Electronic Control Module (Not Engine)",
+    "Engine Assembly",
+    "Engine Coil",
+    "Engine Computer",
+    "Engine Control Module",
+    "Engine Oil Cooler",
+    "Exhaust Manifold",
+    "Fan Blade",
+    "Fan Clutch",
+    "Fender",
+    "Flywheel",
+    "Fog Light Stalk",
+    "Front Axle",
+    "Front Axle I-Beam (2WD)",
+    "Front Body Panel",
+    "Front Bumper",
+    "Front Bumper Reinforcement",
+    "Front Clip",
+    "Front Door Assembly",
+    "Front Door Glass (Side)",
+    "Front Door Hinge",
+    "Front Door Vent Glass (Side)",
+    "Front End Assembly",
+    "Front Fender",
+    "Front Side Lamp",
+    "Front Spoiler",
+    "Front Window Lifter",
+    "Front Wiper Motor",
+    "Fuel Injection Parts",
+    "Fuel Pump",
+    "Fuel Pump Control Module",
+    "GPS / Info Screen",
+    "Generator",
+    "Grille",
+    "Harmonic Balancer",
+    "Head Light Assembly",
+    "Head Light Door",
+    "Head Light Motor",
+    "Head Light Switch",
+    "Header Panel",
+    "Heater / AC Misc Parts",
+    "Heater Assembly",
+    "Heater Core",
+    "High Mounted Stop Light",
+    "Hood",
+    "Hood Hinge",
+    "Hub Brakes",
+    "Ignition Switch",
+    "Intake Manifold",
+    "Intercooler",
+    "Interior Light Control Module",
+    "K-Frame",
+    "Knee",
+    "Leaf Spring - Front",
+    "Leaf Spring - Rear",
+    "Loaded Beam Axle",
+    "Lower Control Arm - Front",
+    "Lower Control Arm - Rear",
+    "Navigation Control Module",
+    "Oil Pan",
+    "Overdrive Unit",
+    "Power Brake Boosters",
+    "Power Steering Pump",
+    "Power Supply Control Module",
+    "Power Window Motor",
+    "Pressure Plate",
+    "Quarter Glass",
+    "Quarter Panel",
+    "Quarter Window Regulator - Rear",
+    "Radiator",
+    "Radiator Cooling Fan",
+    "Radiator Core Support",
+    "Radiator Fan",
+    "Radio / Audio Cowl",
+    "Rear Axle",
+    "Rear Body Panel",
+    "Rear Bumper",
+    "Rear Bumper Reinforcement",
+    "Rear Wiper Motor",
+    "Ring Gear and Pinion",
+    "Rocker Arm",
+    "Roof Control Module",
+    "Roof Glass",
+    "SAM Control Module",
+    "Seat Control Module",
+    "Seat Track - Front",
+    "Security System Control Module",
+    "Shock Absorber",
+    "Side Lamp (Front)",
+    "Side Lamp (Rear)",
+    "Side View Mirror",
+    "Speedometer Cluster",
+    "Spindle Knuckle - Front",
+    "Spoiler - Front",
+    "Spoiler - Rear",
+    "Stabilizer Bar",
+    "Starter Motor",
+    "Starter Solenoid",
+    "Steering Column",
+    "Steering Gear - Rack & Pinion",
+    "Strut",
+    "Stub Axle - Rear",
+    "Sun Roof / Moon Roof",
+    "Supercharger",
+    "Suspension Compressor / Pump",
+    "Suspension Control Module",
+    "Suspension Crossmember",
+    "Tail Finish Panel",
+    "Tail Gate Hinge",
+    "Tail Gate Molding",
+    "Tail Gate Window Regulator",
+    "Tail Light",
+    "Tail Panel",
+    "Tailgate",
+    "Temperature Control Module",
+    "Throttle Body",
+    "Timing Cover",
+    "Torque Converter",
+    "Torsion Bar",
+    "Transfer Case",
+    "Transfer Case Assembly",
+    "Transmission",
+    "Transmission Control Module",
+    "Trunk Lid",
+    "Turbocharger",
+    "Turn Signal Lever",
+    "Upper Control Arm - Front",
+    "Upper Control Arm - Rear",
+    "Vacuum Pump",
+    "Valance - Front",
+    "Voltage Regulator",
+    "Water Pump",
+    "Wheel",
+    "Window Lifter",
+    "Window Motor",
+    "Window Regulator",
+    "Window Regulator (Quarter)",
+    "Window Regulator (Tail Gate)",
+    "Window Regulator - Front",
+    "Window Regulator - Rear",
+    "Windshield Washer Motor",
+    "Windshield Washer Reservoir",
+    "Windshield Wiper Switch",
+    "Wiper Motor (Windshield)",
+    "Wiper Motor - Front",
+    "Wiper Motor - Rear",
+    "Wiper Transmission"
+  ],
+  "parts": [
+    {
+      "slug": "air-flow-meter",
+      "group": "air-and-fuel",
+      "name": "Air Flow Meter",
+      "url": "/parts/air-and-fuel/air-flow-meter/",
+      "description": "The airflow meter , also known as a mass airflow sensor , is the unsung hero of your vehicle's engine.",
+      "source_url": "https://partscentral.us/parts/air-and-fuel/air-flow-meter"
+    },
+    {
+      "slug": "carburetor",
+      "group": "air-and-fuel",
+      "name": "Carburetor",
+      "url": "/parts/air-and-fuel/carburetor/",
+      "description": "A carburetor is the mechanical heart of older gasoline engines, responsible for mixing the right amount of air and fuel before sending it into the engine for combustion.",
+      "source_url": "https://partscentral.us/parts/air-and-fuel/carburetor"
+    },
+    {
+      "slug": "fuel-injection-parts",
+      "group": "air-and-fuel",
+      "name": "Fuel Injection Parts",
+      "url": "/parts/air-and-fuel/fuel-injection-parts/",
+      "description": "A fuel injector is a precision component that delivers the exact amount of fuel into the engine at precisely the right moment.",
+      "source_url": "https://partscentral.us/parts/air-and-fuel/fuel-injection-parts"
+    },
+    {
+      "slug": "fuel-pump",
+      "group": "air-and-fuel",
+      "name": "Fuel Pump",
+      "url": "/parts/air-and-fuel/fuel-pump/",
+      "description": "The fuel pump is responsible for delivering fuel from the tank to the engine at the correct pressure, allowing the engine to maintain smooth combustion under all driving conditions.",
+      "source_url": "https://partscentral.us/parts/air-and-fuel/fuel-pump"
+    },
+    {
+      "slug": "fuel-tank",
+      "group": "air-and-fuel",
+      "name": "Fuel Tank",
+      "url": "/parts/air-and-fuel/fuel-tank/",
+      "description": "The fuel tank is designed to safely store fuel while maintaining proper venting and pressure control within the vehicle’s fuel system.",
+      "source_url": "https://partscentral.us/parts/air-and-fuel/fuel-tank"
+    },
+    {
+      "slug": "fuel-tank-sending-unit",
+      "group": "air-and-fuel",
+      "name": "Fuel Tank Sending Unit",
+      "url": "/parts/air-and-fuel/fuel-tank-sending-unit/",
+      "description": "The fuel tank sender unit is responsible for monitoring how much fuel is actually inside your tank.",
+      "source_url": "https://partscentral.us/parts/air-and-fuel/fuel-tank-sending-unit"
+    },
+    {
+      "slug": "throttle-body",
+      "group": "air-and-fuel",
+      "name": "Throttle Body",
+      "url": "/parts/air-and-fuel/throttle-body/",
+      "description": "The throttle body controls how much air enters the engine based on throttle input.",
+      "source_url": "https://partscentral.us/parts/air-and-fuel/throttle-body"
+    },
+    {
+      "slug": "axle-housing",
+      "group": "axle",
+      "name": "Axle Housing",
+      "url": "/parts/axle/axle-housing/",
+      "description": "The axle housing is the rigid casting that encloses the differential and axle shafts.",
+      "source_url": "https://partscentral.us/parts/axle/axel-housing"
+    },
+    {
+      "slug": "axle-shaft",
+      "group": "axle",
+      "name": "Axle Shaft",
+      "url": "/parts/axle/axle-shaft/",
+      "description": "The axle shaft is a critical drivetrain component that transfers power from the differential to the wheels.",
+      "source_url": "https://partscentral.us/parts/axle/axel-shaft"
+    },
+    {
+      "slug": "carrier",
+      "group": "axle",
+      "name": "Differential Carrier",
+      "url": "/parts/axle/carrier/",
+      "description": "The differential carrier is a core component of the differential that holds the spider gears and side gears in place.",
+      "source_url": "https://partscentral.us/parts/axle/carrier"
+    },
+    {
+      "slug": "differential",
+      "group": "axle",
+      "name": "Differential",
+      "url": "/parts/axle/differential/",
+      "description": "A differential allows the wheels on an axle to rotate at different speeds while turning, which is essential because inner and outer wheels follow different paths through a corner.",
+      "source_url": "https://partscentral.us/parts/axle/differential"
+    },
+    {
+      "slug": "front-axle",
+      "group": "axle",
+      "name": "Front Axle",
+      "url": "/parts/axle/front-axle/",
+      "description": "The front axle is a critical structural and mechanical component that supports the vehicle’s weight while allowing the front wheels to steer.",
+      "source_url": "https://partscentral.us/parts/axle/front-axel"
+    },
+    {
+      "slug": "front-drive-shaft",
+      "group": "axle",
+      "name": "Front Drive Shaft",
+      "url": "/parts/axle/front-drive-shaft/",
+      "description": "The front drive shaft transfers power from the transmission or differential to the front wheels while allowing smooth steering and suspension movement.",
+      "source_url": "https://partscentral.us/parts/axle/front-drive-shaft"
+    },
+    {
+      "slug": "rear-axle",
+      "group": "axle",
+      "name": "Rear Axle",
+      "url": "/parts/axle/rear-axle/",
+      "description": "The rear axle transfers power from the differential to the rear wheels while supporting a significant portion of the vehicle’s weight.",
+      "source_url": "https://partscentral.us/parts/axle/rear-axel"
+    },
+    {
+      "slug": "rear-drive-shaft",
+      "group": "axle",
+      "name": "Rear Drive Shaft",
+      "url": "/parts/axle/rear-drive-shaft/",
+      "description": "The rear drive shaft transmits power from the transmission to the rear differential, allowing the rear wheels to propel the vehicle forward.",
+      "source_url": "https://partscentral.us/parts/axle/rear-drive-shaft"
+    },
+    {
+      "slug": "ring-gear-pinion",
+      "group": "axle",
+      "name": "Ring Gear Pinion",
+      "url": "/parts/axle/ring-gear-pinion/",
+      "description": "The ring gear and pinion form the core of the differential system, transferring rotational power from the driveshaft to the axle shafts and ultimately to the wheels.",
+      "source_url": "https://partscentral.us/parts/axle/ring-gear-pinion"
+    },
+    {
+      "slug": "anti-lock-brake-part",
+      "group": "brakes",
+      "name": "Anti Lock Brake Part",
+      "url": "/parts/brakes/anti-lock-brake-part/",
+      "description": "An anti-lock brake system (ABS) prevents wheel lock-up during hard braking, allowing the driver to maintain steering control while slowing the vehicle safely.",
+      "source_url": "https://partscentral.us/parts/brakes/anti-lock-brake-part"
+    },
+    {
+      "slug": "brake-master-cylinder",
+      "group": "brakes",
+      "name": "Brake Master Cylinder",
+      "url": "/parts/brakes/brake-master-cylinder/",
+      "description": "The brake master cylinder converts mechanical force from the brake pedal into hydraulic pressure that activates the brakes at each wheel.",
+      "source_url": "https://partscentral.us/parts/brakes/brake-master-cylinder"
+    },
+    {
+      "slug": "hub",
+      "group": "brakes",
+      "name": "Hub",
+      "url": "/parts/brakes/hub/",
+      "description": "A wheel hub assembly is the mounting point that connects the wheel to the vehicle’s suspension and braking system.",
+      "source_url": "https://partscentral.us/parts/brakes/hub"
+    },
+    {
+      "slug": "locking-hubs",
+      "group": "brakes",
+      "name": "Locking Hubs",
+      "url": "/parts/brakes/locking-hubs/",
+      "description": "A locking hub allows manual or automatic connection of the front wheels to the drivetrain in four-wheel-drive vehicles.",
+      "source_url": "https://partscentral.us/parts/brakes/locking-hubs"
+    },
+    {
+      "slug": "power-brake-booster",
+      "group": "brakes",
+      "name": "Power Brake Booster",
+      "url": "/parts/brakes/power-brake-booster/",
+      "description": "A power brake booster multiplies the force applied to the brake pedal using vacuum or hydraulic pressure, greatly reducing the physical effort required to stop the vehicle.",
+      "source_url": "https://partscentral.us/parts/brakes/power-brake-booster"
+    },
+    {
+      "slug": "rear-brakes",
+      "group": "brakes",
+      "name": "Rear Brakes",
+      "url": "/parts/brakes/rear-brakes/",
+      "description": "Rear brakes work together with front brakes to deliver balanced stopping power and maintain vehicle stability during deceleration.",
+      "source_url": "https://partscentral.us/parts/brakes/rear-brakes"
+    },
+    {
+      "slug": "convertible-top-lift",
+      "group": "center-body",
+      "name": "Convertible Top Lift",
+      "url": "/parts/center-body/convertible-top-lift/",
+      "description": "The convertible top lift uses hydraulic or electric systems to physically raise and lower a vehicle’s retractable roof.",
+      "source_url": "https://partscentral.us/parts/center-body/convertible-top-lift"
+    },
+    {
+      "slug": "convertible-top-motor",
+      "group": "center-body",
+      "name": "Convertible Top Motor",
+      "url": "/parts/center-body/convertible-top-motor/",
+      "description": "The convertible top motor powers the hydraulic or electric system that opens and closes a vehicle’s retractable roof.",
+      "source_url": "https://partscentral.us/parts/center-body/convertible-top-motor"
+    },
+    {
+      "slug": "roof",
+      "group": "center-body",
+      "name": "Roof",
+      "url": "/parts/center-body/roof/",
+      "description": "An automobile roof acts as the primary protective barrier between passengers and external elements, shielding occupants from weather, noise, and road debris.",
+      "source_url": "https://partscentral.us/parts/center-body/roof"
+    },
+    {
+      "slug": "roof-motor",
+      "group": "center-body",
+      "name": "Roof Motor",
+      "url": "/parts/center-body/roof-motor/",
+      "description": "The sunroof motor automates the opening, tilting, and closing of the sunroof panel using gears, cables, and guide tracks.",
+      "source_url": "https://partscentral.us/parts/center-body/roof-motor"
+    },
+    {
+      "slug": "running-board",
+      "group": "center-body",
+      "name": "Running Board",
+      "url": "/parts/center-body/running-board/",
+      "description": "Running boards for cars are side-mounted steps that provide a stable platform for easier entry and exit from high-riding vehicles.",
+      "source_url": "https://partscentral.us/parts/center-body/running-board"
+    },
+    {
+      "slug": "seat-belt-rear",
+      "group": "center-body",
+      "name": "Seat Belt Rear",
+      "url": "/parts/center-body/seat-belt-rear/",
+      "description": "A rear seat belt restrains rear passengers during collisions, sudden stops, and rollovers, preventing ejection and significantly reducing injury severity.",
+      "source_url": "https://partscentral.us/parts/center-body/seat-belt-rear"
+    },
+    {
+      "slug": "sunroof-panel-assembly",
+      "group": "center-body",
+      "name": "Sunroof Panel Assembly",
+      "url": "/parts/center-body/sunroof-panel-assembly/",
+      "description": "A sunroof assembly is a complete system made up of a glass panel, motor, guide tracks, drain tubes, weather seals, and electronic controls.",
+      "source_url": "https://partscentral.us/parts/center-body/sunroof-panel-assembly"
+    },
+    {
+      "slug": "ac-compressor",
+      "group": "cooling-and-heating",
+      "name": "AC Compressor",
+      "url": "/parts/cooling-and-heating/ac-compressor/",
+      "description": "The AC compressor is the heart of the vehicle’s air conditioning system, responsible for compressing and circulating refrigerant through the AC circuit.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/ac-compressor"
+    },
+    {
+      "slug": "ac-compressor-clutch",
+      "group": "cooling-and-heating",
+      "name": "AC Compressor Clutch",
+      "url": "/parts/cooling-and-heating/ac-compressor-clutch/",
+      "description": "The AC compressor clutch acts as the control gateway of the vehicle’s air conditioning system, using an electromagnet to engage or disengage the compressor as cooling is needed.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/ac-compressor-clutch"
+    },
+    {
+      "slug": "ac-condenser",
+      "group": "cooling-and-heating",
+      "name": "AC Condenser",
+      "url": "/parts/cooling-and-heating/ac-condenser/",
+      "description": "The AC condenser is a key component of the vehicle’s air conditioning system responsible for releasing heat from high-pressure refrigerant.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/ac-condenser"
+    },
+    {
+      "slug": "ac-evaporator",
+      "group": "cooling-and-heating",
+      "name": "AC Evaporator",
+      "url": "/parts/cooling-and-heating/ac-evaporator/",
+      "description": "The AC evaporator is responsible for cooling and dehumidifying the air that enters the vehicle’s cabin.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/ac-evaporator"
+    },
+    {
+      "slug": "ac-evaporator-housing",
+      "group": "cooling-and-heating",
+      "name": "AC Evaporator Housing",
+      "url": "/parts/cooling-and-heating/ac-evaporator-housing/",
+      "description": "The AC evaporator housing is the sealed enclosure that holds and protects the evaporator coil while directing cooled, dehumidified air into the cabin.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/ac-evaporator-housing"
+    },
+    {
+      "slug": "blower-motor",
+      "group": "cooling-and-heating",
+      "name": "Blower Motor",
+      "url": "/parts/cooling-and-heating/blower-motor/",
+      "description": "The blower motor circulates air through the vehicle’s HVAC system, pushing airflow across the heater core for warmth, over the evaporator for cooling, and through vents for ventilation and defrosting.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/blower-motor"
+    },
+    {
+      "slug": "heater",
+      "group": "cooling-and-heating",
+      "name": "Heater",
+      "url": "/parts/cooling-and-heating/heater/",
+      "description": "A car heater uses heat generated by the engine to warm the cabin through the heater core.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/heater"
+    },
+    {
+      "slug": "heater-core",
+      "group": "cooling-and-heating",
+      "name": "Heater Core",
+      "url": "/parts/cooling-and-heating/heater-core/",
+      "description": "The heater core functions like a small radiator inside the vehicle’s HVAC system, using hot engine coolant to generate warm air for the cabin.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/heater-core"
+    },
+    {
+      "slug": "heater-housing",
+      "group": "cooling-and-heating",
+      "name": "Heater Housing",
+      "url": "/parts/cooling-and-heating/heater-housing/",
+      "description": "The heater housing is the protective enclosure that contains the heater core and blower motor within the HVAC system.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/heater-housing"
+    },
+    {
+      "slug": "radiator",
+      "group": "cooling-and-heating",
+      "name": "Radiator",
+      "url": "/parts/cooling-and-heating/radiator/",
+      "description": "A car radiator is the core component of the engine cooling system responsible for dissipating heat from engine coolant.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/radiator"
+    },
+    {
+      "slug": "radiator-fan-motor",
+      "group": "cooling-and-heating",
+      "name": "Radiator Fan Motor",
+      "url": "/parts/cooling-and-heating/radiator-fan-motor/",
+      "description": "The radiator fan motor powers the cooling fan that pulls air through the radiator to remove heat from engine coolant.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/radiator-fan-motor"
+    },
+    {
+      "slug": "radiator-shroud",
+      "group": "cooling-and-heating",
+      "name": "Radiator Shroud",
+      "url": "/parts/cooling-and-heating/radiator-shroud/",
+      "description": "A radiator shroud is a molded enclosure mounted around the radiator fan that directs airflow straight through the radiator core.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/radiator-shroud"
+    },
+    {
+      "slug": "temperature-control",
+      "group": "cooling-and-heating",
+      "name": "Temperature Control",
+      "url": "/parts/cooling-and-heating/temperature-control/",
+      "description": "Car temperature control manages heating, cooling, airflow, and fan speed to maintain a comfortable cabin environment.",
+      "source_url": "https://partscentral.us/parts/cooling-and-heating/temperature-control"
+    },
+    {
+      "slug": "door-handle-exterior",
+      "group": "doors",
+      "name": "Door Handle Exterior",
+      "url": "/parts/doors/door-handle-exterior/",
+      "description": "Exterior door handles are the primary touchpoint used to open vehicle doors from the outside.",
+      "source_url": "https://partscentral.us/parts/doors/door-handle-exterior"
+    },
+    {
+      "slug": "door-handle-interior",
+      "group": "doors",
+      "name": "Door Handle Interior",
+      "url": "/parts/doors/door-handle-interior/",
+      "description": "An interior door handle allows passengers to open the vehicle door safely from inside the cabin.",
+      "source_url": "https://partscentral.us/parts/doors/door-handle-interior"
+    },
+    {
+      "slug": "door-trim-panel",
+      "group": "doors",
+      "name": "Door Trim Panel",
+      "url": "/parts/doors/door-trim-panel/",
+      "description": "A rear door trim panel covers and protects the internal components of the rear door while enhancing the vehicle’s interior appearance.",
+      "source_url": "https://partscentral.us/parts/doors/door-trim-panel"
+    },
+    {
+      "slug": "door-vent-window-regulator-front",
+      "group": "doors",
+      "name": "Door Vent Window Regulator Front",
+      "url": "/parts/doors/door-vent-window-regulator-front/",
+      "description": "A front door window regulator controls the movement of the triangular vent window found on some vehicles, allowing it to open and close smoothly.",
+      "source_url": "https://partscentral.us/parts/doors/door-vent-window-regulator-front"
+    },
+    {
+      "slug": "electric-door-motor",
+      "group": "doors",
+      "name": "Electric Door Motor",
+      "url": "/parts/doors/electric-door-motor/",
+      "description": "A power door lock actuator is the electric motor that controls automatic door locking and unlocking functions.",
+      "source_url": "https://partscentral.us/parts/doors/electric-door-motor"
+    },
+    {
+      "slug": "front-door",
+      "group": "doors",
+      "name": "Front Door",
+      "url": "/parts/doors/front-door/",
+      "description": "A front door assembly is the primary entry and exit point for the driver and front passenger.",
+      "source_url": "https://partscentral.us/parts/doors/front-door"
+    },
+    {
+      "slug": "front-door-switch",
+      "group": "doors",
+      "name": "Front Door Switch",
+      "url": "/parts/doors/front-door-switch/",
+      "description": "A car door switch is the control interface mounted on the front door that manages multiple electronic functions.",
+      "source_url": "https://partscentral.us/parts/doors/front-door-switch"
+    },
+    {
+      "slug": "front-door-trim-panel",
+      "group": "doors",
+      "name": "Front Door Trim Panel",
+      "url": "/parts/doors/front-door-trim-panel/",
+      "description": "A front door trim panel covers and protects the internal mechanisms inside the front door while defining the interior look and feel.",
+      "source_url": "https://partscentral.us/parts/doors/front-door-trim-panel"
+    },
+    {
+      "slug": "front-window-regulator",
+      "group": "doors",
+      "name": "Front Window Regulator",
+      "url": "/parts/doors/front-window-regulator/",
+      "description": "A car window regulator is the mechanism that controls the upward and downward movement of the front door glass.",
+      "source_url": "https://partscentral.us/parts/doors/front-window-regulator"
+    },
+    {
+      "slug": "power-window-motor",
+      "group": "doors",
+      "name": "Power Window Motor",
+      "url": "/parts/doors/power-window-motor/",
+      "description": "A power window motor is the electric component that automates window movement, allowing windows to raise and lower at the push of a button.",
+      "source_url": "https://partscentral.us/parts/doors/power-window-motor"
+    },
+    {
+      "slug": "rear-back-door",
+      "group": "doors",
+      "name": "Rear Back Door",
+      "url": "/parts/doors/rear-back-door/",
+      "description": "A rear back door provides access to rear seating or cargo areas and plays a key role in usability, safety, and vehicle design.",
+      "source_url": "https://partscentral.us/parts/doors/rear-back-door"
+    },
+    {
+      "slug": "rear-side-door",
+      "group": "doors",
+      "name": "Rear Side Door",
+      "url": "/parts/doors/rear-side-door/",
+      "description": "A rear side door provides safe and convenient access to the back seats, making it essential for passenger comfort and everyday usability.",
+      "source_url": "https://partscentral.us/parts/doors/rear-side-door"
+    },
+    {
+      "slug": "rear-window-regulator",
+      "group": "doors",
+      "name": "Rear Window Regulator",
+      "url": "/parts/doors/rear-window-regulator/",
+      "description": "A rear window regulator controls the upward and downward movement of the rear door windows, allowing passengers to adjust ventilation with ease.",
+      "source_url": "https://partscentral.us/parts/doors/rear-window-regulator"
+    },
+    {
+      "slug": "side-view-mirror",
+      "group": "doors",
+      "name": "Side View Mirror",
+      "url": "/parts/doors/side-view-mirror/",
+      "description": "Side View Mirror is part of the doors system. Match the exact vehicle configuration and part identification before ordering.",
+      "source_url": "https://partscentral.us/parts/doors/side-view-mirror"
+    },
+    {
+      "slug": "alternator",
+      "group": "electrical",
+      "name": "Alternator",
+      "url": "/parts/electrical/alternator/",
+      "description": "The alternator is the heart of your vehicle’s electrical system, generating power while the engine is running.",
+      "source_url": "https://partscentral.us/parts/electrical/alternator"
+    },
+    {
+      "slug": "antenna",
+      "group": "electrical",
+      "name": "Antenna",
+      "url": "/parts/electrical/antenna/",
+      "description": "The car antenna is a vital component that enables clear reception for radio, GPS, navigation, and communication systems.",
+      "source_url": "https://partscentral.us/parts/electrical/antenna"
+    },
+    {
+      "slug": "audio-equipment-radio",
+      "group": "electrical",
+      "name": "Audio Equipment Radio",
+      "url": "/parts/electrical/audio-equipment-radio/",
+      "description": "The Audio Equipment Radio is the central hub of your vehicle’s entertainment and information system.",
+      "source_url": "https://partscentral.us/parts/electrical/audio-euipment-radio"
+    },
+    {
+      "slug": "automatic-headlamp-dimmer",
+      "group": "electrical",
+      "name": "Automatic Headlamp Dimmer",
+      "url": "/parts/electrical/automatic-headlamp-dimmer/",
+      "description": "An Automatic Headlamp Dimmer is an intelligent lighting control system that automatically switches between high and low beams based on traffic and ambient light conditions.",
+      "source_url": "https://partscentral.us/parts/electrical/automatic-headlamp-dimmer"
+    },
+    {
+      "slug": "backup-light",
+      "group": "electrical",
+      "name": "Backup Light",
+      "url": "/parts/electrical/backup-light/",
+      "description": "A backup light illuminates the area behind your vehicle when reverse gear is engaged.",
+      "source_url": "https://partscentral.us/parts/electrical/backup-light"
+    },
+    {
+      "slug": "camera-projector",
+      "group": "electrical",
+      "name": "Camera Projector",
+      "url": "/parts/electrical/camera-projector/",
+      "description": "A car camera system enhances driving awareness by providing real-time visual feedback of blind spots, rear areas, and surroundings.",
+      "source_url": "https://partscentral.us/parts/electrical/camera-projector"
+    },
+    {
+      "slug": "chassis-ecm",
+      "group": "electrical",
+      "name": "Chassis ECM",
+      "url": "/parts/electrical/chassis-ecm/",
+      "description": "The Chassis ECM (Electronic Control Module) acts as the vehicle’s stability and control brain.",
+      "source_url": "https://partscentral.us/parts/electrical/chassis-ecm"
+    },
+    {
+      "slug": "column-switch",
+      "group": "electrical",
+      "name": "Column Switch",
+      "url": "/parts/electrical/column-switch/",
+      "description": "A column switch is mounted on the steering column and allows the driver to control key vehicle functions without removing hands from the wheel.",
+      "source_url": "https://partscentral.us/parts/electrical/column-switch"
+    },
+    {
+      "slug": "conv-invert-charger",
+      "group": "electrical",
+      "name": "Converter / Inverter / Charger",
+      "url": "/parts/electrical/conv-invert-charger/",
+      "description": "A car power inverter converts your vehicle’s DC battery power into usable AC electricity.",
+      "source_url": "https://partscentral.us/parts/electrical/conv-invert-charger"
+    },
+    {
+      "slug": "corner-park-light",
+      "group": "electrical",
+      "name": "Corner Park Light",
+      "url": "/parts/electrical/corner-park-light/",
+      "description": "Corner lights improve visibility when turning by illuminating the side area of the vehicle during steering input or indicator use.",
+      "source_url": "https://partscentral.us/parts/electrical/corner-park-light"
+    },
+    {
+      "slug": "cruise-speed-regulator",
+      "group": "electrical",
+      "name": "Cruise Speed Regulator",
+      "url": "/parts/electrical/cruise-speed-regulator/",
+      "description": "A Cruise Speed Regulator , commonly known as a cruise control system , maintains a constant vehicle speed without continuous accelerator input.",
+      "source_url": "https://partscentral.us/parts/electrical/cruise-speed-regulator"
+    },
+    {
+      "slug": "dash-interior-seat-switch",
+      "group": "electrical",
+      "name": "Dash Interior Seat Switch",
+      "url": "/parts/electrical/dash-interior-seat-switch/",
+      "description": "A seat switch controls power seat movement and essential cabin functions through integrated dash and interior controls.",
+      "source_url": "https://partscentral.us/parts/electrical/dash-interior-seat-switch"
+    },
+    {
+      "slug": "engine-ecm",
+      "group": "electrical",
+      "name": "Engine ECM",
+      "url": "/parts/electrical/engine-ecm/",
+      "description": "The Engine ECM (Engine Control Module) is the central computer that manages engine operation.",
+      "source_url": "https://partscentral.us/parts/electrical/engine-ecm"
+    },
+    {
+      "slug": "engine-wire-harness",
+      "group": "electrical",
+      "name": "Engine Wire Harness",
+      "url": "/parts/electrical/engine-wire-harness/",
+      "description": "The engine wire harness is the central electrical network that connects engine sensors, actuators, and control components to the ECU.",
+      "source_url": "https://partscentral.us/parts/electrical/engine-wire-harness"
+    },
+    {
+      "slug": "fog-lamp-rear",
+      "group": "electrical",
+      "name": "Fog Lamp Rear",
+      "url": "/parts/electrical/fog-lamp-rear/",
+      "description": "A fog lamp rear is a safety-focused lighting component designed to improve vehicle visibility from behind in poor weather conditions.",
+      "source_url": "https://partscentral.us/parts/electrical/fog-lamp-rear"
+    },
+    {
+      "slug": "fuse-box-cabin",
+      "group": "electrical",
+      "name": "Fuse Box Cabin",
+      "url": "/parts/electrical/fuse-box-cabin/",
+      "description": "The cabin fuse box is the central electrical control unit that distributes and protects power to interior vehicle systems such as lights, infotainment, power windows, seat controls, climate functions, and dashboard electronics.",
+      "source_url": "https://partscentral.us/parts/electrical/fuse-box-cabin"
+    },
+    {
+      "slug": "fuse-box-engine",
+      "group": "electrical",
+      "name": "Fuse Box Engine",
+      "url": "/parts/electrical/fuse-box-engine/",
+      "description": "The Fuse Box Engine is the primary electrical distribution hub located in the engine compartment, responsible for protecting critical systems such as the ECU, ABS, cooling fans, and other engine accessories.",
+      "source_url": "https://partscentral.us/parts/electrical/fuse-box-engine"
+    },
+    {
+      "slug": "headlight",
+      "group": "electrical",
+      "name": "Headlight",
+      "url": "/parts/electrical/headlight/",
+      "description": "A Headlight is the primary lighting component mounted at the front of your vehicle, designed to illuminate the road ahead and improve visibility during night driving or low-light conditions.",
+      "source_url": "https://partscentral.us/parts/electrical/headlight"
+    },
+    {
+      "slug": "headlight-motor",
+      "group": "electrical",
+      "name": "Headlight Motor",
+      "url": "/parts/electrical/headlight-motor/",
+      "description": "A Headlight Motor , also known as a headlight leveling motor, adjusts the vertical angle of your headlights to ensure proper road illumination.",
+      "source_url": "https://partscentral.us/parts/electrical/headlight-motor"
+    },
+    {
+      "slug": "high-mounted-stop-light",
+      "group": "electrical",
+      "name": "High Mounted Stop Light",
+      "url": "/parts/electrical/high-mounted-stop-light/",
+      "description": "A third brake light , also known as a high mount brake light , is an additional brake lamp positioned higher than the standard rear tail lights.",
+      "source_url": "https://partscentral.us/parts/electrical/high-mounted-stop-light"
+    },
+    {
+      "slug": "ignition-switch",
+      "group": "electrical",
+      "name": "Ignition Switch",
+      "url": "/parts/electrical/ignition-switch/",
+      "description": "The ignition switch is the control component that starts your engine and supplies power to essential electrical systems.",
+      "source_url": "https://partscentral.us/parts/electrical/ignitons-switch"
+    },
+    {
+      "slug": "info-gps-tv-screen",
+      "group": "electrical",
+      "name": "Information / GPS / TV Screen",
+      "url": "/parts/electrical/info-gps-tv-screen/",
+      "description": "A car infotainment system is the central multimedia and navigation interface of a vehicle, combining entertainment, communication, and navigation features.",
+      "source_url": "https://partscentral.us/parts/electrical/info-gps-tv-screen"
+    },
+    {
+      "slug": "instrument-cluster",
+      "group": "electrical",
+      "name": "Instrument Cluster",
+      "url": "/parts/electrical/instrument-cluster/",
+      "description": "The car instrument cluster is the central dashboard display that shows critical driving and vehicle status information.",
+      "source_url": "https://partscentral.us/parts/electrical/instrument-cluster"
+    },
+    {
+      "slug": "lid-motor-pull-down",
+      "group": "electrical",
+      "name": "Lid Motor Pull Down",
+      "url": "/parts/electrical/lid-motor-pull-down/",
+      "description": "The trunk pull down motor , also known as a trunk lid pull down motor or automatic trunk closer , automates the final closing and latching of the trunk or tailgate.",
+      "source_url": "https://partscentral.us/parts/electrical/lid-motor-pull-down"
+    },
+    {
+      "slug": "rear-door-switch",
+      "group": "electrical",
+      "name": "Rear Door Switch",
+      "url": "/parts/electrical/rear-door-switch/",
+      "description": "The rear door switch is an electronic sensor that monitors whether a rear door is open or closed.",
+      "source_url": "https://partscentral.us/parts/electrical/rear-door-switch"
+    },
+    {
+      "slug": "rear-side-marker",
+      "group": "electrical",
+      "name": "Rear Side Marker",
+      "url": "/parts/electrical/rear-side-marker/",
+      "description": "The rear side marker light is a safety lighting component mounted on the side of the vehicle near the rear quarter panel.",
+      "source_url": "https://partscentral.us/parts/electrical/rear-side-marker"
+    },
+    {
+      "slug": "rear-wiper-motor",
+      "group": "electrical",
+      "name": "Rear Wiper Motor",
+      "url": "/parts/electrical/rear-wiper-motor/",
+      "description": "The rear wiper motor is the electric motor that powers the rear windshield wiper, allowing it to sweep rain, snow, and debris from the rear glass.",
+      "source_url": "https://partscentral.us/parts/electrical/rear-wiper-motor"
+    },
+    {
+      "slug": "speedometer-cluster",
+      "group": "electrical",
+      "name": "Speedometer Cluster",
+      "url": "/parts/electrical/speedometer-cluster/",
+      "description": "The speedometer cluster , also known as a digital speedometer cluster or instrument cluster , displays essential vehicle information such as speed, fuel level, RPM, temperature, and warning indicators.",
+      "source_url": "https://partscentral.us/parts/electrical/speedometer-cluster"
+    },
+    {
+      "slug": "tail-light",
+      "group": "electrical",
+      "name": "Tail Light",
+      "url": "/parts/electrical/tail-light/",
+      "description": "A tail light is the rear-mounted lighting component that signals your vehicle’s presence and actions to drivers behind you.",
+      "source_url": "https://partscentral.us/parts/electrical/tail-light"
+    },
+    {
+      "slug": "vacuum-pump",
+      "group": "electrical",
+      "name": "Vacuum Pump",
+      "url": "/parts/electrical/vacuum-pump/",
+      "description": "A vacuum pump , also known as a brake vacuum pump or automotive vacuum pump , supplies vacuum pressure to power-assisted braking systems and other vacuum-dependent vehicle functions.",
+      "source_url": "https://partscentral.us/parts/electrical/vacuum-pump"
+    },
+    {
+      "slug": "windshield-wiper",
+      "group": "electrical",
+      "name": "Windshield Wiper",
+      "url": "/parts/electrical/windshield-wiper/",
+      "description": "A windshield wiper motor , also known as a wiper motor or wiper motor assembly , powers the windshield wipers to maintain clear visibility during rain, snow, or debris conditions.",
+      "source_url": "https://partscentral.us/parts/electrical/windshield-wiper"
+    },
+    {
+      "slug": "air-injection-pump",
+      "group": "engine-accessories",
+      "name": "Air Injection Pump",
+      "url": "/parts/engine-accessories/air-injection-pump/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/air-injection-pump"
+    },
+    {
+      "slug": "catalytic-converter",
+      "group": "engine-accessories",
+      "name": "Catalytic Converter",
+      "url": "/parts/engine-accessories/catalytic-converter/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/catalytic-converter"
+    },
+    {
+      "slug": "coil-ignitor",
+      "group": "engine-accessories",
+      "name": "Coil Ignitor",
+      "url": "/parts/engine-accessories/coil-ignitor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/coil-ignitor"
+    },
+    {
+      "slug": "distributor",
+      "group": "engine-accessories",
+      "name": "Distributor",
+      "url": "/parts/engine-accessories/distributor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/distributor"
+    },
+    {
+      "slug": "engine-oil-cooler",
+      "group": "engine-accessories",
+      "name": "Engine Oil Cooler",
+      "url": "/parts/engine-accessories/engine-oil-cooler/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/engine-oil-cooler"
+    },
+    {
+      "slug": "exhaust-manifold",
+      "group": "engine-accessories",
+      "name": "Exhaust Manifold",
+      "url": "/parts/engine-accessories/exhaust-manifold/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/exhaust-manifold"
+    },
+    {
+      "slug": "fan-blade",
+      "group": "engine-accessories",
+      "name": "Fan Blade",
+      "url": "/parts/engine-accessories/fan-blade/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/fan-blade"
+    },
+    {
+      "slug": "fan-clutch",
+      "group": "engine-accessories",
+      "name": "Fan Clutch",
+      "url": "/parts/engine-accessories/fan-clutch/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/fan-clutch"
+    },
+    {
+      "slug": "intercooler",
+      "group": "engine-accessories",
+      "name": "Intercooler",
+      "url": "/parts/engine-accessories/intercooler/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/intercooler"
+    },
+    {
+      "slug": "power-steering-pump",
+      "group": "engine-accessories",
+      "name": "Power Steering Pump",
+      "url": "/parts/engine-accessories/power-steering-pump/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/power-steering-pump"
+    },
+    {
+      "slug": "starter-motor",
+      "group": "engine-accessories",
+      "name": "Starter Motor",
+      "url": "/parts/engine-accessories/starter-motor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/starter-motor"
+    },
+    {
+      "slug": "turbo-supercharger",
+      "group": "engine-accessories",
+      "name": "Turbo Supercharger",
+      "url": "/parts/engine-accessories/turbo-supercharger/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/engine-accessories/turbo-supercharger"
+    },
+    {
+      "slug": "fender",
+      "group": "front-body",
+      "name": "Fender",
+      "url": "/parts/front-body/fender/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/fender"
+    },
+    {
+      "slug": "front-bumper",
+      "group": "front-body",
+      "name": "Front Bumper",
+      "url": "/parts/front-body/front-bumper/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/front-bumper"
+    },
+    {
+      "slug": "front-spoiler",
+      "group": "front-body",
+      "name": "Front Spoiler",
+      "url": "/parts/front-body/front-spoiler/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/front-spoiler"
+    },
+    {
+      "slug": "grille",
+      "group": "front-body",
+      "name": "Grille",
+      "url": "/parts/front-body/grille/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/grille"
+    },
+    {
+      "slug": "header-panel",
+      "group": "front-body",
+      "name": "Header Panel",
+      "url": "/parts/front-body/header-panel/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/header-panel"
+    },
+    {
+      "slug": "headlamp-washer-motor",
+      "group": "front-body",
+      "name": "Headlamp Washer Motor",
+      "url": "/parts/front-body/headlamp-washer-motor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/headlamp-washer-motor"
+    },
+    {
+      "slug": "headlamp-wiper-motor",
+      "group": "front-body",
+      "name": "Headlamp Wiper Motor",
+      "url": "/parts/front-body/headlamp-wiper-motor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/headlamp-wiper-motor"
+    },
+    {
+      "slug": "headlight-door-cover",
+      "group": "front-body",
+      "name": "Headlight Door Cover",
+      "url": "/parts/front-body/headlight-door-cover/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/headlight-door-cover"
+    },
+    {
+      "slug": "hood",
+      "group": "front-body",
+      "name": "Hood",
+      "url": "/parts/front-body/hood/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/hood"
+    },
+    {
+      "slug": "radiator-core-support",
+      "group": "front-body",
+      "name": "Radiator Core Support",
+      "url": "/parts/front-body/radiator-core-support/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/radiator-core-support"
+    },
+    {
+      "slug": "windshield-washer-motor",
+      "group": "front-body",
+      "name": "Windshield Washer Motor",
+      "url": "/parts/front-body/windshield-washer-motor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/windshield-washer-motor"
+    },
+    {
+      "slug": "windshield-wiper-motor",
+      "group": "front-body",
+      "name": "Windshield Wiper Motor",
+      "url": "/parts/front-body/windshield-wiper-motor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/windshield-wiper-motor"
+    },
+    {
+      "slug": "wiper-arm",
+      "group": "front-body",
+      "name": "Wiper Arm",
+      "url": "/parts/front-body/wiper-arm/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/wiper-arm"
+    },
+    {
+      "slug": "wiper-transmission",
+      "group": "front-body",
+      "name": "Wiper Transmission",
+      "url": "/parts/front-body/wiper-transmission/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/front-body/wiper-transmission"
+    },
+    {
+      "slug": "back-glass",
+      "group": "glass-and-mirrors",
+      "name": "Back Glass",
+      "url": "/parts/glass-and-mirrors/back-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/back-glass"
+    },
+    {
+      "slug": "front-door-glass",
+      "group": "glass-and-mirrors",
+      "name": "Front Door Glass",
+      "url": "/parts/glass-and-mirrors/front-door-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/front-door-glass"
+    },
+    {
+      "slug": "front-door-vent-glass",
+      "group": "glass-and-mirrors",
+      "name": "Front Door Vent Glass",
+      "url": "/parts/glass-and-mirrors/front-door-vent-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/front-door-vent-glass"
+    },
+    {
+      "slug": "quarter-glass",
+      "group": "glass-and-mirrors",
+      "name": "Quarter Glass",
+      "url": "/parts/glass-and-mirrors/quarter-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/quarter-glass"
+    },
+    {
+      "slug": "rear-door-glass",
+      "group": "glass-and-mirrors",
+      "name": "Rear Door Glass",
+      "url": "/parts/glass-and-mirrors/rear-door-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/rear-door-glass"
+    },
+    {
+      "slug": "rear-door-vent-glass",
+      "group": "glass-and-mirrors",
+      "name": "Rear Door Vent Glass",
+      "url": "/parts/glass-and-mirrors/rear-door-vent-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/rear-door-vent-glass"
+    },
+    {
+      "slug": "rear-view-mirror",
+      "group": "glass-and-mirrors",
+      "name": "Rear View Mirror",
+      "url": "/parts/glass-and-mirrors/rear-view-mirror/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/rear-view-mirror"
+    },
+    {
+      "slug": "roof-glass",
+      "group": "glass-and-mirrors",
+      "name": "Roof Glass",
+      "url": "/parts/glass-and-mirrors/roof-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/roof-glass"
+    },
+    {
+      "slug": "special-glass",
+      "group": "glass-and-mirrors",
+      "name": "Special Glass",
+      "url": "/parts/glass-and-mirrors/special-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/special-glass"
+    },
+    {
+      "slug": "windshield-glass",
+      "group": "glass-and-mirrors",
+      "name": "Windshield Glass",
+      "url": "/parts/glass-and-mirrors/windshield-glass/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/glass-and-mirrors/windshield-glass"
+    },
+    {
+      "slug": "armrest",
+      "group": "interior",
+      "name": "Armrest",
+      "url": "/parts/interior/armrest/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/armrest"
+    },
+    {
+      "slug": "console-front",
+      "group": "interior",
+      "name": "Console Front",
+      "url": "/parts/interior/console-front/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/console-front"
+    },
+    {
+      "slug": "console-rear",
+      "group": "interior",
+      "name": "Console Rear",
+      "url": "/parts/interior/console-rear/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/console-rear"
+    },
+    {
+      "slug": "dash-panel",
+      "group": "interior",
+      "name": "Dash Panel",
+      "url": "/parts/interior/dash-panel/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/dash-panel"
+    },
+    {
+      "slug": "front-seat",
+      "group": "interior",
+      "name": "Front Seat",
+      "url": "/parts/interior/front-seat/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/front-seat"
+    },
+    {
+      "slug": "front-seat-track",
+      "group": "interior",
+      "name": "Front Seat Track",
+      "url": "/parts/interior/front-seat-track/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/front-seat-track"
+    },
+    {
+      "slug": "glove-box",
+      "group": "interior",
+      "name": "Glove Box",
+      "url": "/parts/interior/glove-box/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/glove-box"
+    },
+    {
+      "slug": "roll-bar",
+      "group": "interior",
+      "name": "Roll Bar",
+      "url": "/parts/interior/roll-bar/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/roll-bar"
+    },
+    {
+      "slug": "seat-belt-front",
+      "group": "interior",
+      "name": "Seat Belt Front",
+      "url": "/parts/interior/seat-belt-front/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/seat-belt-front"
+    },
+    {
+      "slug": "seat-motor",
+      "group": "interior",
+      "name": "Seat Motor",
+      "url": "/parts/interior/seat-motor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/seat-motor"
+    },
+    {
+      "slug": "seat-rear",
+      "group": "interior",
+      "name": "Seat Rear",
+      "url": "/parts/interior/seat-rear/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/seat-rear"
+    },
+    {
+      "slug": "sun-visor",
+      "group": "interior",
+      "name": "Sun Visor",
+      "url": "/parts/interior/sun-visor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/sun-visor"
+    },
+    {
+      "slug": "tachometer",
+      "group": "interior",
+      "name": "Tachometer",
+      "url": "/parts/interior/tachometer/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/tachometer"
+    },
+    {
+      "slug": "third-seat-station-wagonvan",
+      "group": "interior",
+      "name": "Third Seat Station Wagonvan",
+      "url": "/parts/interior/third-seat-station-wagonvan/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/interior/third-seat-station-wagonvan"
+    },
+    {
+      "slug": "back-glass-regulator",
+      "group": "rear-body",
+      "name": "Back Glass Regulator",
+      "url": "/parts/rear-body/back-glass-regulator/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/back-glass-regulator"
+    },
+    {
+      "slug": "pickup-box",
+      "group": "rear-body",
+      "name": "Pickup Box",
+      "url": "/parts/rear-body/pickup-box/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/pickup-box"
+    },
+    {
+      "slug": "quarter-panel",
+      "group": "rear-body",
+      "name": "Quarter Panel",
+      "url": "/parts/rear-body/quarter-panel/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/quarter-panel"
+    },
+    {
+      "slug": "quarter-repair-panel",
+      "group": "rear-body",
+      "name": "Quarter Repair Panel",
+      "url": "/parts/rear-body/quarter-repair-panel/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/quarter-repair-panel"
+    },
+    {
+      "slug": "quarter-window-regulator",
+      "group": "rear-body",
+      "name": "Quarter Window Regulator",
+      "url": "/parts/rear-body/quarter-window-regulator/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/quarter-window-regulator"
+    },
+    {
+      "slug": "rear-bumper",
+      "group": "rear-body",
+      "name": "Rear Bumper",
+      "url": "/parts/rear-body/rear-bumper/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/rear-bumper"
+    },
+    {
+      "slug": "rear-clip",
+      "group": "rear-body",
+      "name": "Rear Clip",
+      "url": "/parts/rear-body/rear-clip/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/rear-clip"
+    },
+    {
+      "slug": "tail-finish-panel",
+      "group": "rear-body",
+      "name": "Tail Finish Panel",
+      "url": "/parts/rear-body/tail-finish-panel/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/tail-finish-panel"
+    },
+    {
+      "slug": "tail-panel",
+      "group": "rear-body",
+      "name": "Tail Panel",
+      "url": "/parts/rear-body/tail-panel/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/tail-panel"
+    },
+    {
+      "slug": "trunk-hatch-tailgate",
+      "group": "rear-body",
+      "name": "Trunk Hatch Tailgate",
+      "url": "/parts/rear-body/trunk-hatch-tailgate/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/trunk-hatch-tailgate"
+    },
+    {
+      "slug": "valance-rear",
+      "group": "rear-body",
+      "name": "Valance Rear",
+      "url": "/parts/rear-body/valance-rear/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/rear-body/valance-rear"
+    },
+    {
+      "slug": "air-bag",
+      "group": "safety",
+      "name": "Air Bag",
+      "url": "/parts/safety/air-bag/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/safety/air-bag"
+    },
+    {
+      "slug": "seat-belt-motor",
+      "group": "safety",
+      "name": "Seat Belt Motor",
+      "url": "/parts/safety/seat-belt-motor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/safety/seat-belt-motor"
+    },
+    {
+      "slug": "seat-belt-track-electric",
+      "group": "safety",
+      "name": "Seat Belt Track Electric",
+      "url": "/parts/safety/seat-belt-track-electric/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/safety/seat-belt-track-electric"
+    },
+    {
+      "slug": "air-coil-spring",
+      "group": "suspension-steering",
+      "name": "Air Coil Spring",
+      "url": "/parts/suspension-steering/air-coil-spring/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/air-coil-spring"
+    },
+    {
+      "slug": "crossmember-k-frame",
+      "group": "suspension-steering",
+      "name": "Crossmember K Frame",
+      "url": "/parts/suspension-steering/crossmember-k-frame/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/crossmember-k-frame"
+    },
+    {
+      "slug": "front-axle-beam-2wd",
+      "group": "suspension-steering",
+      "name": "Front Axle Beam 2Wd",
+      "url": "/parts/suspension-steering/front-axle-beam-2wd/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/front-axle-beam-2wd"
+    },
+    {
+      "slug": "front-knee",
+      "group": "suspension-steering",
+      "name": "Front Knee",
+      "url": "/parts/suspension-steering/front-knee/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/front-knee"
+    },
+    {
+      "slug": "front-leaf-spring",
+      "group": "suspension-steering",
+      "name": "Front Leaf Spring",
+      "url": "/parts/suspension-steering/front-leaf-spring/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/front-leaf-spring"
+    },
+    {
+      "slug": "front-spindle-knuckle",
+      "group": "suspension-steering",
+      "name": "Front Spindle Knuckle",
+      "url": "/parts/suspension-steering/front-spindle-knuckle/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/front-spindle-knuckle"
+    },
+    {
+      "slug": "loaded-beam-axle",
+      "group": "suspension-steering",
+      "name": "Loaded Beam Axle",
+      "url": "/parts/suspension-steering/loaded-beam-axle/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/loaded-beam-axle"
+    },
+    {
+      "slug": "lower-control-front",
+      "group": "suspension-steering",
+      "name": "Lower Control Front",
+      "url": "/parts/suspension-steering/lower-control-front/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/lower-control-front"
+    },
+    {
+      "slug": "lower-control-rear",
+      "group": "suspension-steering",
+      "name": "Lower Control Rear",
+      "url": "/parts/suspension-steering/lower-control-rear/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/lower-control-rear"
+    },
+    {
+      "slug": "power-steering",
+      "group": "suspension-steering",
+      "name": "Power Steering",
+      "url": "/parts/suspension-steering/power-steering/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/power-steering"
+    },
+    {
+      "slug": "rear-knuckle-stub",
+      "group": "suspension-steering",
+      "name": "Rear Knuckle Stub",
+      "url": "/parts/suspension-steering/rear-knuckle-stub/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/rear-knuckle-stub"
+    },
+    {
+      "slug": "rear-leaf-spring",
+      "group": "suspension-steering",
+      "name": "Rear Leaf Spring",
+      "url": "/parts/suspension-steering/rear-leaf-spring/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/rear-leaf-spring"
+    },
+    {
+      "slug": "rear-suspension",
+      "group": "suspension-steering",
+      "name": "Rear Suspension",
+      "url": "/parts/suspension-steering/rear-suspension/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/rear-suspension"
+    },
+    {
+      "slug": "shock-absorber",
+      "group": "suspension-steering",
+      "name": "Shock Absorber",
+      "url": "/parts/suspension-steering/shock-absorber/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/shock-absorber"
+    },
+    {
+      "slug": "stabilizer-bar",
+      "group": "suspension-steering",
+      "name": "Stabilizer Bar",
+      "url": "/parts/suspension-steering/stabilizer-bar/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/stabilizer-bar"
+    },
+    {
+      "slug": "steering-column",
+      "group": "suspension-steering",
+      "name": "Steering Column",
+      "url": "/parts/suspension-steering/steering-column/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/steering-column"
+    },
+    {
+      "slug": "steering-gear-rack",
+      "group": "suspension-steering",
+      "name": "Steering Gear Rack",
+      "url": "/parts/suspension-steering/steering-gear-rack/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/steering-gear-rack"
+    },
+    {
+      "slug": "strut",
+      "group": "suspension-steering",
+      "name": "Strut",
+      "url": "/parts/suspension-steering/strut/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/strut"
+    },
+    {
+      "slug": "suspension-pump",
+      "group": "suspension-steering",
+      "name": "Suspension Pump",
+      "url": "/parts/suspension-steering/suspension-pump/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/suspension-pump"
+    },
+    {
+      "slug": "torsion-bar",
+      "group": "suspension-steering",
+      "name": "Torsion Bar",
+      "url": "/parts/suspension-steering/torsion-bar/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/torsion-bar"
+    },
+    {
+      "slug": "upper-control-arm-front",
+      "group": "suspension-steering",
+      "name": "Upper Control Arm Front",
+      "url": "/parts/suspension-steering/upper-control-arm-front/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/upper-control-arm-front"
+    },
+    {
+      "slug": "upper-control-arm-rear",
+      "group": "suspension-steering",
+      "name": "Upper Control Arm Rear",
+      "url": "/parts/suspension-steering/upper-control-arm-rear/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/suspension-steering/upper-control-arm-rear"
+    },
+    {
+      "slug": "bell-housing",
+      "group": "transmission",
+      "name": "Bell Housing",
+      "url": "/parts/transmission/bell-housing/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/transmission/bell-housing"
+    },
+    {
+      "slug": "clutch-master-cylinder",
+      "group": "transmission",
+      "name": "Clutch Master Cylinder",
+      "url": "/parts/transmission/clutch-master-cylinder/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/transmission/clutch-master-cylinder"
+    },
+    {
+      "slug": "clutch-slave-cylinder",
+      "group": "transmission",
+      "name": "Clutch Slave Cylinder",
+      "url": "/parts/transmission/clutch-slave-cylinder/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/transmission/clutch-slave-cylinder"
+    },
+    {
+      "slug": "crossmember-transmission",
+      "group": "transmission",
+      "name": "Crossmember Transmission",
+      "url": "/parts/transmission/crossmember-transmission/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/transmission/crossmember-transmission"
+    },
+    {
+      "slug": "flywheel-flex-plate",
+      "group": "transmission",
+      "name": "Flywheel Flex Plate",
+      "url": "/parts/transmission/flywheel-flex-plate/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/transmission/flyvwheel-flex-plate"
+    },
+    {
+      "slug": "torque-converter",
+      "group": "transmission",
+      "name": "Torque Converter",
+      "url": "/parts/transmission/torque-converter/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/transmission/torque-converter"
+    },
+    {
+      "slug": "transfer-case",
+      "group": "transmission",
+      "name": "Transfer Case",
+      "url": "/parts/transmission/transfer-case/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/transmission/transfer-case"
+    },
+    {
+      "slug": "transfer-case-motor",
+      "group": "transmission",
+      "name": "Transfer Case Motor",
+      "url": "/parts/transmission/transfer-case-motor/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/transmission/transfer-case-motor"
+    },
+    {
+      "slug": "jack",
+      "group": "wheels",
+      "name": "Jack",
+      "url": "/parts/wheels/jack/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/wheels/jack"
+    },
+    {
+      "slug": "spare-wheel",
+      "group": "wheels",
+      "name": "Spare Wheel",
+      "url": "/parts/wheels/spare-wheel/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/wheels/spare-wheel"
+    },
+    {
+      "slug": "spare-wheel-carrier",
+      "group": "wheels",
+      "name": "Spare Wheel Carrier",
+      "url": "/parts/wheels/spare-wheel-carrier/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/wheels/spare-wheel-carrier"
+    },
+    {
+      "slug": "tires",
+      "group": "wheels",
+      "name": "Tires",
+      "url": "/parts/wheels/tires/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/wheels/tires"
+    },
+    {
+      "slug": "wheel",
+      "group": "wheels",
+      "name": "Wheel",
+      "url": "/parts/wheels/wheel/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/wheels/wheel"
+    },
+    {
+      "slug": "wheel-cover-hub-cap",
+      "group": "wheels",
+      "name": "Wheel Cover Hub Cap",
+      "url": "/parts/wheels/wheel-cover-hub-cap/",
+      "description": "The airflow meter , also known as a Mass Airflow Sensor , is a critical component of your vehicle’s engine.",
+      "source_url": "https://partscentral.us/parts/wheels/wheel-cover-hub-cap"
+    }
+  ],
+  "groups": {
+    "air-and-fuel": [
+      "air-flow-meter",
+      "carburetor",
+      "fuel-injection-parts",
+      "fuel-pump",
+      "fuel-tank",
+      "fuel-tank-sending-unit",
+      "throttle-body"
+    ],
+    "axle": [
+      "axle-housing",
+      "axle-shaft",
+      "carrier",
+      "differential",
+      "front-axle",
+      "front-drive-shaft",
+      "rear-axle",
+      "rear-drive-shaft",
+      "ring-gear-pinion"
+    ],
+    "brakes": [
+      "anti-lock-brake-part",
+      "brake-master-cylinder",
+      "hub",
+      "locking-hubs",
+      "power-brake-booster",
+      "rear-brakes"
+    ],
+    "center-body": [
+      "convertible-top-lift",
+      "convertible-top-motor",
+      "roof",
+      "roof-motor",
+      "running-board",
+      "seat-belt-rear",
+      "sunroof-panel-assembly"
+    ],
+    "cooling-and-heating": [
+      "ac-compressor",
+      "ac-compressor-clutch",
+      "ac-condenser",
+      "ac-evaporator",
+      "ac-evaporator-housing",
+      "blower-motor",
+      "heater",
+      "heater-core",
+      "heater-housing",
+      "radiator",
+      "radiator-fan-motor",
+      "radiator-shroud",
+      "temperature-control"
+    ],
+    "doors": [
+      "door-handle-exterior",
+      "door-handle-interior",
+      "door-trim-panel",
+      "door-vent-window-regulator-front",
+      "electric-door-motor",
+      "front-door",
+      "front-door-switch",
+      "front-door-trim-panel",
+      "front-window-regulator",
+      "power-window-motor",
+      "rear-back-door",
+      "rear-side-door",
+      "rear-window-regulator",
+      "side-view-mirror"
+    ],
+    "electrical": [
+      "alternator",
+      "antenna",
+      "audio-equipment-radio",
+      "automatic-headlamp-dimmer",
+      "backup-light",
+      "blower-motor",
+      "camera-projector",
+      "chassis-ecm",
+      "column-switch",
+      "conv-invert-charger",
+      "corner-park-light",
+      "cruise-speed-regulator",
+      "dash-interior-seat-switch",
+      "electric-door-motor",
+      "engine-ecm",
+      "engine-wire-harness",
+      "fog-lamp-rear",
+      "front-door-switch",
+      "fuse-box-cabin",
+      "fuse-box-engine",
+      "headlight",
+      "headlight-motor",
+      "high-mounted-stop-light",
+      "ignition-switch",
+      "info-gps-tv-screen",
+      "instrument-cluster",
+      "lid-motor-pull-down",
+      "power-window-motor",
+      "radiator-fan-motor",
+      "rear-door-switch",
+      "rear-side-marker",
+      "rear-wiper-motor",
+      "speedometer-cluster",
+      "tail-light",
+      "temperature-control",
+      "vacuum-pump",
+      "windshield-wiper"
+    ],
+    "engine-accessories": [
+      "ac-compressor",
+      "air-flow-meter",
+      "air-injection-pump",
+      "alternator",
+      "carburetor",
+      "catalytic-converter",
+      "coil-ignitor",
+      "distributor",
+      "engine-oil-cooler",
+      "exhaust-manifold",
+      "fan-blade",
+      "fan-clutch",
+      "fuel-injection-parts",
+      "fuel-pump",
+      "intercooler",
+      "power-steering-pump",
+      "starter-motor",
+      "throttle-body",
+      "turbo-supercharger",
+      "vacuum-pump"
+    ],
+    "entertainment": [
+      "antenna",
+      "audio-equipment-radio",
+      "camera-projector",
+      "info-gps-tv-screen"
+    ],
+    "front-body": [
+      "corner-park-light",
+      "fender",
+      "front-bumper",
+      "front-spoiler",
+      "grille",
+      "header-panel",
+      "headlamp-washer-motor",
+      "headlamp-wiper-motor",
+      "headlight",
+      "headlight-door-cover",
+      "hood",
+      "radiator-core-support",
+      "windshield-washer-motor",
+      "windshield-wiper-motor",
+      "wiper-arm",
+      "wiper-transmission"
+    ],
+    "glass-and-mirrors": [
+      "back-glass",
+      "front-door-glass",
+      "front-door-vent-glass",
+      "quarter-glass",
+      "rear-door-glass",
+      "rear-door-vent-glass",
+      "rear-view-mirror",
+      "roof-glass",
+      "side-view-mirror",
+      "special-glass",
+      "windshield-glass"
+    ],
+    "interior": [
+      "armrest",
+      "console-front",
+      "console-rear",
+      "dash-panel",
+      "front-door-trim-panel",
+      "front-seat",
+      "front-seat-track",
+      "glove-box",
+      "rear-view-mirror",
+      "roll-bar",
+      "seat-belt-front",
+      "seat-belt-rear",
+      "seat-motor",
+      "seat-rear",
+      "speedometer-cluster",
+      "sun-visor",
+      "tachometer",
+      "third-seat-station-wagonvan"
+    ],
+    "lights": [
+      "backup-light",
+      "corner-park-light",
+      "fog-lamp-rear",
+      "headlight",
+      "headlight-motor",
+      "high-mounted-stop-light",
+      "rear-side-marker",
+      "tail-light"
+    ],
+    "rear-body": [
+      "back-glass-regulator",
+      "backup-light",
+      "fog-lamp-rear",
+      "high-mounted-stop-light",
+      "pickup-box",
+      "quarter-panel",
+      "quarter-repair-panel",
+      "quarter-window-regulator",
+      "rear-bumper",
+      "rear-clip",
+      "rear-side-marker",
+      "sunroof-panel-assembly",
+      "tail-finish-panel",
+      "tail-light",
+      "tail-panel",
+      "trunk-hatch-tailgate",
+      "valance-rear"
+    ],
+    "safety": [
+      "air-bag",
+      "seat-belt-front",
+      "seat-belt-motor",
+      "seat-belt-rear",
+      "seat-belt-track-electric"
+    ],
+    "suspension-steering": [
+      "air-coil-spring",
+      "crossmember-k-frame",
+      "front-axle-beam-2wd",
+      "front-knee",
+      "front-leaf-spring",
+      "front-spindle-knuckle",
+      "hub",
+      "loaded-beam-axle",
+      "lower-control-front",
+      "lower-control-rear",
+      "power-steering",
+      "power-steering-pump",
+      "rear-knuckle-stub",
+      "rear-leaf-spring",
+      "rear-suspension",
+      "shock-absorber",
+      "stabilizer-bar",
+      "steering-column",
+      "steering-gear-rack",
+      "strut",
+      "suspension-pump",
+      "torsion-bar",
+      "upper-control-arm-front",
+      "upper-control-arm-rear"
+    ],
+    "transmission": [
+      "bell-housing",
+      "clutch-master-cylinder",
+      "clutch-slave-cylinder",
+      "crossmember-transmission",
+      "differential",
+      "flywheel-flex-plate",
+      "front-drive-shaft",
+      "rear-drive-shaft",
+      "torque-converter",
+      "transfer-case",
+      "transfer-case-motor"
+    ],
+    "wheels": [
+      "jack",
+      "spare-wheel",
+      "spare-wheel-carrier",
+      "tires",
+      "wheel",
+      "wheel-cover-hub-cap"
+    ]
+  },
+  "aliases": [
+    {
+      "from": "/parts/axle/axel-housing/",
+      "to": "/parts/axle/axle-housing/"
+    },
+    {
+      "from": "/parts/axle/axel-shaft/",
+      "to": "/parts/axle/axle-shaft/"
+    },
+    {
+      "from": "/parts/axle/front-axel/",
+      "to": "/parts/axle/front-axle/"
+    },
+    {
+      "from": "/parts/axle/rear-axel/",
+      "to": "/parts/axle/rear-axle/"
+    },
+    {
+      "from": "/parts/electrical/audio-euipment-radio/",
+      "to": "/parts/electrical/audio-equipment-radio/"
+    },
+    {
+      "from": "/parts/electrical/blower-motor/",
+      "to": "/parts/cooling-and-heating/blower-motor/"
+    },
+    {
+      "from": "/parts/electrical/electric-door-motor/",
+      "to": "/parts/doors/electric-door-motor/"
+    },
+    {
+      "from": "/parts/electrical/front-door-switch/",
+      "to": "/parts/doors/front-door-switch/"
+    },
+    {
+      "from": "/parts/electrical/ignitons-switch/",
+      "to": "/parts/electrical/ignition-switch/"
+    },
+    {
+      "from": "/parts/electrical/power-window-motor/",
+      "to": "/parts/doors/power-window-motor/"
+    },
+    {
+      "from": "/parts/electrical/radiator-fan-motor/",
+      "to": "/parts/cooling-and-heating/radiator-fan-motor/"
+    },
+    {
+      "from": "/parts/electrical/temperature-control/",
+      "to": "/parts/cooling-and-heating/temperature-control/"
+    },
+    {
+      "from": "/parts/engine-accessories/ac-compressor/",
+      "to": "/parts/cooling-and-heating/ac-compressor/"
+    },
+    {
+      "from": "/parts/engine-accessories/air-flow-meter/",
+      "to": "/parts/air-and-fuel/air-flow-meter/"
+    },
+    {
+      "from": "/parts/engine-accessories/alternator/",
+      "to": "/parts/electrical/alternator/"
+    },
+    {
+      "from": "/parts/engine-accessories/carburetor/",
+      "to": "/parts/air-and-fuel/carburetor/"
+    },
+    {
+      "from": "/parts/engine-accessories/fuel-injection-parts/",
+      "to": "/parts/air-and-fuel/fuel-injection-parts/"
+    },
+    {
+      "from": "/parts/engine-accessories/fuel-pump/",
+      "to": "/parts/air-and-fuel/fuel-pump/"
+    },
+    {
+      "from": "/parts/engine-accessories/throttle-body/",
+      "to": "/parts/air-and-fuel/throttle-body/"
+    },
+    {
+      "from": "/parts/engine-accessories/vacuum-pump/",
+      "to": "/parts/electrical/vacuum-pump/"
+    },
+    {
+      "from": "/parts/entertainment/antenna/",
+      "to": "/parts/electrical/antenna/"
+    },
+    {
+      "from": "/parts/entertainment/audio-equipment-radio/",
+      "to": "/parts/electrical/audio-equipment-radio/"
+    },
+    {
+      "from": "/parts/entertainment/camera-projector/",
+      "to": "/parts/electrical/camera-projector/"
+    },
+    {
+      "from": "/parts/entertainment/info-gps-tv-screen/",
+      "to": "/parts/electrical/info-gps-tv-screen/"
+    },
+    {
+      "from": "/parts/front-body/corner-park-light/",
+      "to": "/parts/electrical/corner-park-light/"
+    },
+    {
+      "from": "/parts/front-body/headlight/",
+      "to": "/parts/electrical/headlight/"
+    },
+    {
+      "from": "/parts/glass-and-mirrors/side-view-mirror/",
+      "to": "/parts/doors/side-view-mirror/"
+    },
+    {
+      "from": "/parts/interior/front-door-trim-panel/",
+      "to": "/parts/doors/front-door-trim-panel/"
+    },
+    {
+      "from": "/parts/interior/rear-view-mirror/",
+      "to": "/parts/glass-and-mirrors/rear-view-mirror/"
+    },
+    {
+      "from": "/parts/interior/seat-belt-rear/",
+      "to": "/parts/center-body/seat-belt-rear/"
+    },
+    {
+      "from": "/parts/interior/speedometer-cluster/",
+      "to": "/parts/electrical/speedometer-cluster/"
+    },
+    {
+      "from": "/parts/lights/backup-light/",
+      "to": "/parts/electrical/backup-light/"
+    },
+    {
+      "from": "/parts/lights/corner-park-light/",
+      "to": "/parts/electrical/corner-park-light/"
+    },
+    {
+      "from": "/parts/lights/fog-lamp-rear/",
+      "to": "/parts/electrical/fog-lamp-rear/"
+    },
+    {
+      "from": "/parts/lights/headlight/",
+      "to": "/parts/electrical/headlight/"
+    },
+    {
+      "from": "/parts/lights/headlight-motor/",
+      "to": "/parts/electrical/headlight-motor/"
+    },
+    {
+      "from": "/parts/lights/high-mounted-stop-light/",
+      "to": "/parts/electrical/high-mounted-stop-light/"
+    },
+    {
+      "from": "/parts/lights/rear-side-marker/",
+      "to": "/parts/electrical/rear-side-marker/"
+    },
+    {
+      "from": "/parts/lights/tail-light/",
+      "to": "/parts/electrical/tail-light/"
+    },
+    {
+      "from": "/parts/rear-body/backup-light/",
+      "to": "/parts/electrical/backup-light/"
+    },
+    {
+      "from": "/parts/rear-body/fog-lamp-rear/",
+      "to": "/parts/electrical/fog-lamp-rear/"
+    },
+    {
+      "from": "/parts/rear-body/high-mounted-stop-light/",
+      "to": "/parts/electrical/high-mounted-stop-light/"
+    },
+    {
+      "from": "/parts/rear-body/rear-side-marker/",
+      "to": "/parts/electrical/rear-side-marker/"
+    },
+    {
+      "from": "/parts/rear-body/sunroof-panel-assm/",
+      "to": "/parts/center-body/sunroof-panel-assembly/"
+    },
+    {
+      "from": "/parts/rear-body/tail-light/",
+      "to": "/parts/electrical/tail-light/"
+    },
+    {
+      "from": "/parts/safety/seat-belt-front/",
+      "to": "/parts/interior/seat-belt-front/"
+    },
+    {
+      "from": "/parts/safety/seat-belt-rear/",
+      "to": "/parts/center-body/seat-belt-rear/"
+    },
+    {
+      "from": "/parts/suspension-steering/hub/",
+      "to": "/parts/brakes/hub/"
+    },
+    {
+      "from": "/parts/suspension-steering/power-steering-pump/",
+      "to": "/parts/engine-accessories/power-steering-pump/"
+    },
+    {
+      "from": "/parts/transmission/differential/",
+      "to": "/parts/axle/differential/"
+    },
+    {
+      "from": "/parts/transmission/flyvwheel-flex-plate/",
+      "to": "/parts/transmission/flywheel-flex-plate/"
+    },
+    {
+      "from": "/parts/transmission/front-drive-shaft/",
+      "to": "/parts/axle/front-drive-shaft/"
+    },
+    {
+      "from": "/parts/transmission/rear-drive-shaft/",
+      "to": "/parts/axle/rear-drive-shaft/"
+    },
+    {
+      "from": "/parts/transmission/transmission-assembly/",
+      "to": "/transmission/"
+    }
+  ]
+}

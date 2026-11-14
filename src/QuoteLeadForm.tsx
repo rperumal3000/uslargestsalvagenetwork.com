@@ -22,10 +22,10 @@ export function QuoteTurnstile({onToken}:{onToken:(token:string)=>void}){
 
 type VehicleRow={make:string;model?:string;models?:string[]};
 type LeadCatalog={vehicles?:VehicleRow[];make_models?:VehicleRow[];expires_at?:string};
-export type QuoteLeadFormProps={brandName?:string;catalogUrl?:string;submitUrl?:string;parts?:string[];lookupAvailability?:AvailabilityLookup};
+export type QuoteLeadFormProps={brandName?:string;catalogUrl?:string;submitUrl?:string;parts?:string[];lookupAvailability?:AvailabilityLookup;initialValues?:Record<string,string>;allowEstimatedAvailability?:boolean};
 
 /** USLN is the canonical customer form. Yard sites supply configuration, not forks. */
-export function QuoteLeadForm({brandName='USLN',catalogUrl='/api/vehicle-catalog',submitUrl='/api/quote',parts=defaultParts,lookupAvailability}:QuoteLeadFormProps={}){
+export function QuoteLeadForm({brandName='USLN',catalogUrl='/api/vehicle-catalog',submitUrl='/api/quote',parts=defaultParts,lookupAvailability,initialValues={},allowEstimatedAvailability=true}:QuoteLeadFormProps={}){
   const [step,setStep]=useState(1);
   const [vehicleMap,setVehicleMap]=useState<Record<string,string[]>>({});
   const [catalogError,setCatalogError]=useState('');
@@ -41,7 +41,7 @@ export function QuoteLeadForm({brandName='USLN',catalogUrl='/api/vehicle-catalog
   const [availability,setAvailability]=useState<InventoryAvailability|null>(null);
   const [checking,setChecking]=useState(false);
   const [estimate,setEstimate]=useState<AvailabilityEstimate|null>(null);
-  const [values,setValues]=useState<Record<string,string>>(()=>{const p=new URLSearchParams(window.location.search);return {partType:p.get('part')||'',make:p.get('make')||'',model:p.get('model')||'',year:p.get('year')||''};});
+  const [values,setValues]=useState<Record<string,string>>(()=>{const p=new URLSearchParams(window.location.search);return {...initialValues,partType:p.get('part')||initialValues.partType||'',make:p.get('make')||initialValues.make||'',model:p.get('model')||initialValues.model||'',year:p.get('year')||initialValues.year||''};});
   const [attribution]=useState(()=>captureAttribution(window.location.search));
   const currentYear=new Date().getFullYear()+1;
   useEffect(()=>{
@@ -71,16 +71,16 @@ export function QuoteLeadForm({brandName='USLN',catalogUrl='/api/vehicle-catalog
   useEffect(()=>{
     if(step!==2)return;
     summary.current?.focus();
-    const controller=new AbortController();setAvailability(null);setEstimate(randomAvailabilityEstimate());
+    const controller=new AbortController();setAvailability(null);setEstimate(allowEstimatedAvailability?randomAvailabilityEstimate():null);
     if(!lookupAvailability){setChecking(false);return;}
     setChecking(true);
     void lookupAvailability({partType:values.partType,make:values.make,model:values.model,year:values.year},controller.signal)
       .then(result=>{if(!controller.signal.aborted)setAvailability(validAvailability(result)?result:null);})
       .catch(()=>{}).finally(()=>{if(!controller.signal.aborted)setChecking(false);});
     return()=>controller.abort();
-  },[step,values.partType,values.make,values.model,values.year,lookupAvailability]);
+  },[step,values.partType,values.make,values.model,values.year,lookupAvailability,allowEstimatedAvailability]);
   const set=(key:string,value:string)=>{setStatus('');setValues(old=>({...old,[key]:key==='vin'?value.toUpperCase():value,...(key==='make'?{model:''}:{})}));};
-  const field=(label:string,key:string,type='text',required=true,options?:string[])=> <label key={key}>{label}{options?<select name={key} required={required} disabled={loading||key==='model'&&!values.make} value={values[key]||''} onChange={e=>set(key,e.target.value)}><option value="">{loading?'Loading selections…':'Select '+(key==='partType'?'part':label.toLowerCase())}</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select>:<input name={key} required={required} type={type} value={values[key]||''} onChange={e=>set(key,e.target.value)} autoComplete={({firstName:'given-name',lastName:'family-name',phone:'tel',email:'email',zip:'postal-code'} as Record<string,string>)[key]} inputMode={key==='zip'?'numeric':undefined} pattern={key==='zip'?'[0-9]{5}':undefined} maxLength={key==='vin'?17:key==='zip'?5:120}/>}</label>;
+  const field=(label:string,key:string,type='text',required=true,options?:string[])=> <label key={key}>{label}{options?<select aria-label={label} name={key} required={required} disabled={loading||key==='model'&&!values.make} value={values[key]||''} onChange={e=>set(key,e.target.value)}><option value="">{loading?'Loading selections…':'Select '+(key==='partType'?'part':label.toLowerCase())}</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select>:<input name={key} required={required} type={type} value={values[key]||''} onChange={e=>set(key,e.target.value)} autoComplete={({firstName:'given-name',lastName:'family-name',phone:'tel',email:'email',zip:'postal-code'} as Record<string,string>)[key]} inputMode={key==='zip'?'numeric':undefined} pattern={key==='zip'?'[0-9]{5}':undefined} maxLength={key==='vin'?17:key==='zip'?5:120}/>}</label>;
   const continueForm=()=>{
     if(parts.includes(values.partType)&&vehicleMap[values.make]?.includes(values.model)&&Number(values.year)>=1900&&Number(values.year)<=currentYear){setStatus('');setStep(2);}
     else setStatus('Select a valid part, make, model, and year to continue.');

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.3 — Parts Atlas
+- Add 718 static category, system, part, make and model pages with canonical URLs and footer discovery.
+- Consolidate 273 owned source pages into 187 distinct part guides and preserve aliases as redirects.
+- Add context-prefilled lead forms to every make/model page and link existing master product pages.
+- Include generated pages in the XML sitemap; retain yard and product sitemap behavior.
+
+
 ## v0.2.2 — Consolidated customer information
 - Add static warranty/returns, terms, privacy, shipping and return-assistance pages.
 - Introduce an original responsive USLN Parts Atlas design and customer-care footer links.
