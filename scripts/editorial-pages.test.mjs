@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
+import{generateEditorialPages}from'./editorial-pages.mjs';import{discoverPublicPages}from'./static-sitemaps.mjs';import{organization,website}from'./site-identity.mjs';
+test('editorial pages identify the real publisher and enter automatic sitemap discovery',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'usln-editorial-'));
+ try{const urls=generateEditorialPages(root);for(const url of urls){const html=fs.readFileSync(path.join(root,url,'index.html'),'utf8');const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);assert.equal(graph[0].publisher['@id'],organization['@id']);assert.equal(graph[0].isPartOf['@id'],website['@id']);assert.equal(graph[1]['@type'],'BreadcrumbList');assert.ok(graph.some(n=>n['@type']==='Organization'));assert.ok(discoverPublicPages(root).includes('https://www.uslargestsalvagenetwork.com'+url));assert.doesNotMatch(html,/"@type":"LocalBusiness"|aggregateRating/);assert.match(html,/href="\/about\/"/);assert.match(html,/href="\/used-auto-parts-buying-guide\/"/);}}finally{fs.rmSync(root,{recursive:true,force:true})}
+});

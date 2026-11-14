@@ -1,0 +1,4 @@
+export const origin='https://www.uslargestsalvagenetwork.com';
+export const organization={'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:'US Largest Salvage Network',alternateName:'USLN',url:origin+'/',email:'sales@uslargestsalvagenetwork.com',telephone:'+1-407-610-6459',contactPoint:{'@type':'ContactPoint',contactType:'sales',telephone:'+1-407-610-6459',email:'sales@uslargestsalvagenetwork.com',availableLanguage:'English'}};
+export const website={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',name:'US Largest Salvage Network',alternateName:'USLN',url:origin+'/',publisher:{'@id':organization['@id']},inLanguage:'en-US'};
+export const pageIdentity=url=>({'@id':url+'#webpage',isPartOf:{'@id':website['@id']},publisher:{'@id':organization['@id']},inLanguage:'en-US'});

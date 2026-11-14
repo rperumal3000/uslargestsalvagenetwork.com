@@ -2,3 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Sitemap: https://www.uslargestsalvagenetwork.com/sitemap.xml
+
+# ChatGPT search discovery; API routes remain excluded.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/

@@ -1,3 +1,4 @@
+import {organization,website,pageIdentity} from './site-identity.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {site,esc} from './storefront-template.mjs';
@@ -41,7 +42,7 @@ export function generatePublicShells(dist){
    const expression=new RegExp('<meta\\b(?=[^>]*\\bproperty=["\']'+name+'["\'])[^>]*>','i');
    html=html.replace(expression,'<meta property="'+name+'" content="'+esc(value)+'">');
   }
-  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:route.title,url,description:route.description})+'</script></head>');
+  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify([{'@context':'https://schema.org','@type':'WebPage',name:route.title,url,description:route.description,...pageIdentity(url)},organization,website])+'</script></head>');
   const file=path.join(dist,route.path.slice(1)+'.html');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
  }
 }

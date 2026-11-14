@@ -65,7 +65,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
   }else document={head_html:'<title>USLN Parts Shop</title><link rel="canonical" href="https://www.uslargestsalvagenetwork.com/shop"><meta name="robots" content="index,follow">',body_html:'<main><h1>USLN Parts Shop</h1><p>Browse parts from across the network.</p></main>'};
  }
 
- const reserved=['api','assets','directory','yards','states','cities','privacy','salvagepilot','shop','account','auto-parts','engine','transmission','parts','used-auto-parts','makes','warranty-and-returns','terms-and-conditions','shipping-and-delivery','returns'];
+ const reserved=['api','assets','directory','yards','states','cities','privacy','salvagepilot','shop','account','auto-parts','engine','transmission','parts','used-auto-parts','makes','about','used-auto-parts-buying-guide','warranty-and-returns','terms-and-conditions','shipping-and-delivery','returns'];
  const pair=parts.length>=2&&parts.slice(0,2).every(part=>/^[a-z0-9][a-z0-9-]{0,79}$/i.test(part));
  const vendorPath=parts.length===2||(parts.length===3&&['home','shop'].includes(parts[2]))
   ||(parts.length===4&&parts[2]==='shop'&&(parts[3]==='sitemap.xml'||/^[a-z0-9][a-z0-9-]{0,499}$/.test(parts[3])));
