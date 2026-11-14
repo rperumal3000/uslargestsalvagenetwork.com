@@ -113,3 +113,16 @@ test('basket checkout uses the shop application without a product lookup and rem
  assert.equal(response.status,200);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');
  assert.match(await response.text(),/<title>Checkout \| USLN<\/title>/);assert.equal(calls.length,1);
 });
+
+
+test('filtered catalog variants are noindex with a stable master canonical',async()=>{
+ const {response}=await run('https://www.uslargestsalvagenetwork.com/shop?make=Honda&model=Civic',()=>new Response(app));
+ assert.equal(response.headers.get('x-robots-tag'),'noindex, follow');
+ const html=await response.text();assert.match(html,/<meta name="robots" content="noindex,follow">/);assert.match(html,/rel="canonical" href="https:\/\/www.uslargestsalvagenetwork.com\/shop"/);
+});
+test('JSON API resources stay out of search results without blocking approved image resources',async()=>{
+ const json=await run('https://www.uslargestsalvagenetwork.com/api/v1/shops/network/products/example',()=>new Response('{}',{headers:{'content-type':'application/json'}}));
+ assert.equal(json.response.headers.get('x-robots-tag'),'noindex');
+ const image=await run('https://www.uslargestsalvagenetwork.com/api/v1/part-content/images/example/key',()=>new Response('bytes',{headers:{'content-type':'image/webp'}}));
+ assert.equal(image.response.headers.get('x-robots-tag'),null);
+});
