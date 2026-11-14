@@ -1,6 +1,8 @@
+import privateRoutes from '../shared/private-routes.json';
+import {mergeSitemapIndexes} from '../shared/sitemaps';
 /** Route public vendor pages to pre-rendered shop content and keep workspace private. */
 interface Context { request: Request; next(): Promise<Response>; }
-const appRoutes = new Set(['workspace','login','subscription','subscription-payment','subscription-verify','complete-profile','signup','account-pending','customer','customer-portal','supplier-portal','vendor-portal','customer-invite','pay','business-licenses','business-organization','business-users','organization','screen-settings','my-settings','dashboard','leads','auto-quote-engine','quotes','orders','invoices','payments','purchase-orders','inventory-receiving','yard-portal','shipping-delivery','returns-warranty','reporting','communications','payment-risk','customer-intelligence','supplier-intelligence','pricing-intelligence','campaign-intelligence','publisher','google-ads-forms','seo-engine','marketplace-engine','workflow-automation','ai-sales-coach','ai-purchase-coach','ai-support-coach','ai-marketing-coach','ai-manager','ai-assistant','prices','products','platform-settings','platform-admin','users','roles','security','permissions','audit-logs','workspace-mailboxes','usln-directory','usln-supplier-mappings','provider-configuration','production-readiness','operational-controls','ai-policy-admin','ai-exception-admin','settlement-reconciliation-admin','subscription-payment-admin']);
+const appRoutes = new Set(privateRoutes);
 const API='https://salvagepilot-api.onrender.com';
 const APP='https://app.salvagepilot.com';
 const htmlEntities:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'};
@@ -23,6 +25,19 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  const url=new URL(request.url),parts=url.pathname.split('/').filter(Boolean),first=parts[0]||'';
  const api=url.pathname.startsWith('/api/v1/');
  const read=['GET','HEAD'].includes(request.method);
+ if(url.pathname==='/sitemap.xml'&&read){
+  const response=await next();if(!response.ok)return response;
+  const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('content-encoding');
+  headers.set('content-type','application/xml; charset=utf-8');headers.set('cache-control','public, max-age=300');
+  if(request.method==='HEAD')return new Response(null,{status:response.status,headers});
+  const base=await response.text();let teams='';
+  try{
+   const target=new URL('/api/v1/shops/sitemaps/index.xml',API);target.searchParams.set('base_domain','www.uslargestsalvagenetwork.com');
+   const upstream=await fetch(target,{headers:{accept:'application/xml'},redirect:'manual',signal:AbortSignal.timeout(5000)});
+   if(upstream.ok)teams=await upstream.text();
+  }catch{/* Static and master-product discovery remain available during a team-feed outage. */}
+  return new Response(mergeSitemapIndexes(base,teams),{status:response.status,headers});
+ }
  if(url.pathname==='/vendor-shops-sitemap.xml'&&read){
   return publicXml('/api/v1/shops/sitemaps/index.xml?'+new URLSearchParams({base_domain:url.hostname}),request.method);
  }

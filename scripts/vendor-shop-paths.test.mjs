@@ -1,10 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {transform} from 'esbuild';
-const source=await readFile(new URL('../functions/_middleware.ts',import.meta.url),'utf8');
-const compiled=await transform(source,{loader:'ts',format:'esm'});
-const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(compiled.code).toString('base64'));
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+const compiled=await build({entryPoints:[fileURLToPath(new URL('../functions/_middleware.ts',import.meta.url))],bundle:true,write:false,platform:'node',format:'esm'});
+const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(compiled.outputFiles[0].text).toString('base64'));
 const base='https://www.uslargestsalvagenetwork.com/bigskysalvage/sales1';
 const vendor={slug:'team-shop',url:base,shop_url:base+'/shop',home_url:base+'/home',name:'Big Sky · Sales 1'};
 const app='<html><head><title>SalvagePilot</title></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';

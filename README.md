@@ -51,3 +51,6 @@ The small `src/seo-lead.tsx` entry mounts the shared quote form on generated pag
 
 ## City discovery
 `data/top-cities.json` records the official Census Vintage 2025 top 100 incorporated places, with source URL, population estimate date and original geographic labels. The owner selected population as the ranking basis. `scripts/city-pages.mjs` publishes a national hub, selected state/DC indexes and exactly 100 city pages, each with the complete source vehicle/part directory and a contextual quote form. These pages do not claim local inventory or a warehouse.
+
+## Automatic sitemap registration
+Each production build discovers eligible HTML files in `dist`, deduplicates canonical www URLs, excludes private/noindex pages, splits static URL sets and writes `/sitemap.xml` as the master index. No hand-maintained sitemap URL list is required for new public HTML pages. Register public SPA-only routes in `data/public-routes.json`; existing private app routes live in `shared/private-routes.json`. The master index adds live team sitemap files at request time and links the live master-product feed without nesting sitemap indexes. `/sitemap-report.json` reports static coverage.

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.5 — Automatic sitemap registration
+- Discover all eligible public HTML/canonical URLs on every build, with duplicate/private/noindex exclusion and automatic file splitting.
+- Publish a master sitemap index covering static pages, current master products and flattened current team-shop sitemap files.
+- Register the existing SalvagePilot marketing page with route-specific metadata, and add coverage and middleware tests.
+
+
 ## v0.2.4 — City and state discovery
 - Add exactly 100 city pages selected by official Census population, grouped under 35 state/DC indexes.
 - Show all source makes, models and parts on every city page with a searchable crawlable directory.

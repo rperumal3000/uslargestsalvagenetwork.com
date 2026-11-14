@@ -3,6 +3,7 @@ import path from 'node:path';
 import {generateCustomerPages} from './customer-pages.mjs';
 import {generatePartsPages} from './parts-pages.mjs';
 import {generateCityPages} from './city-pages.mjs';
+import {generateStaticSitemaps} from './static-sitemaps.mjs';
 
 const site = 'https://www.uslargestsalvagenetwork.com';
 const input = JSON.parse(fs.readFileSync('src/data/yards.generated.json','utf8'));
@@ -80,5 +81,6 @@ publish('/yards/','Salvage Yard Directory | USLN','Browse USLN salvage yards by 
 for(const url of generateCustomerPages(dist))entries.push(site+url);
 for(const url of generatePartsPages(dist))entries.push(site+url);
 for(const url of generateCityPages(dist))entries.push(site+url);
-fs.writeFileSync(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('')+'</urlset>');
+const sitemap=generateStaticSitemaps(dist);
+console.log('Registered '+sitemap.public_static_pages+' public HTML pages; live product and team feeds join the master sitemap index.');
 console.log('Generated '+entries.length+' SEO pages from '+approved.length+' yards');
