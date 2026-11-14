@@ -47,7 +47,7 @@ export function generateCustomerPages(dist='dist') {
  const urls=[];
  for(const p of policies){
   const body='<p class="atlas-updated">Last updated: November 14, 2026</p>'+p.sections.map(([id,title,text])=>`<section id="${id}"><h2>${esc(title)}</h2><p>${esc(text)}</p></section>`).join('');
-  const aside=`<nav aria-label="On this page"><h2>On this page</h2>${p.sections.map(([id,title])=>`<a href="#${id}">${esc(title)}</a>`).join('')}</nav><div class="contact-note"><h2>Keep your order handy</h2><p>Your order number helps us find the part, the selling business and the applicable purchase terms.</p><a href="mailto:sales@uslargestsalvagenetwork.com">Email USLN support ↗</a></div>`;
+  const aside=`<nav aria-label="On this page"><h2>On this page</h2>${p.sections.map(([id,title])=>`<a href="#${id}">${esc(title)}</a>`).join('')}</nav><div class="contact-note"><h2>Keep your order handy</h2><p>Your order number helps us find the part, the selling business and the applicable purchase terms.</p><a href="mailto:sales@uslargestsalvagenetwork.com">Email USLN support →</a></div>`;
   const output=p.path.endsWith('.html')?path.join(dist,p.path.slice(1)):path.join(dist,p.path,'index.html');
   fs.mkdirSync(path.dirname(output),{recursive:true});
   fs.writeFileSync(output,page({...p,heading:esc(p.title).replace(' &amp; ',' &amp;<br>'),body,aside,eyebrow:'CUSTOMER INFORMATION',breadcrumb:[{name:p.title,url:p.path}]}));

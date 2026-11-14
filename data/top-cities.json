@@ -1,0 +1,808 @@
+{
+  "basis": "U.S. Census Bureau incorporated-place population estimates",
+  "estimate_date": "2025-07-01",
+  "vintage": 2025,
+  "source_url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+  "cities": [
+    {
+      "rank": 1,
+      "name": "New York",
+      "census_name": "New York city",
+      "state": "New York",
+      "population": 8584629,
+      "slug": "new-york"
+    },
+    {
+      "rank": 2,
+      "name": "Los Angeles",
+      "census_name": "Los Angeles city",
+      "state": "California",
+      "population": 3869089,
+      "slug": "los-angeles"
+    },
+    {
+      "rank": 3,
+      "name": "Chicago",
+      "census_name": "Chicago city",
+      "state": "Illinois",
+      "population": 2731585,
+      "slug": "chicago"
+    },
+    {
+      "rank": 4,
+      "name": "Houston",
+      "census_name": "Houston city",
+      "state": "Texas",
+      "population": 2397315,
+      "slug": "houston"
+    },
+    {
+      "rank": 5,
+      "name": "Phoenix",
+      "census_name": "Phoenix city",
+      "state": "Arizona",
+      "population": 1665481,
+      "slug": "phoenix"
+    },
+    {
+      "rank": 6,
+      "name": "Philadelphia",
+      "census_name": "Philadelphia city",
+      "state": "Pennsylvania",
+      "population": 1574281,
+      "slug": "philadelphia"
+    },
+    {
+      "rank": 7,
+      "name": "San Antonio",
+      "census_name": "San Antonio city",
+      "state": "Texas",
+      "population": 1548422,
+      "slug": "san-antonio"
+    },
+    {
+      "rank": 8,
+      "name": "San Diego",
+      "census_name": "San Diego city",
+      "state": "California",
+      "population": 1406106,
+      "slug": "san-diego"
+    },
+    {
+      "rank": 9,
+      "name": "Dallas",
+      "census_name": "Dallas city",
+      "state": "Texas",
+      "population": 1329491,
+      "slug": "dallas"
+    },
+    {
+      "rank": 10,
+      "name": "Fort Worth",
+      "census_name": "Fort Worth city",
+      "state": "Texas",
+      "population": 1028117,
+      "slug": "fort-worth"
+    },
+    {
+      "rank": 11,
+      "name": "Jacksonville",
+      "census_name": "Jacksonville city",
+      "state": "Florida",
+      "population": 1017689,
+      "slug": "jacksonville"
+    },
+    {
+      "rank": 12,
+      "name": "Austin",
+      "census_name": "Austin city",
+      "state": "Texas",
+      "population": 1002632,
+      "slug": "austin"
+    },
+    {
+      "rank": 13,
+      "name": "San Jose",
+      "census_name": "San Jose city",
+      "state": "California",
+      "population": 989814,
+      "slug": "san-jose"
+    },
+    {
+      "rank": 14,
+      "name": "Charlotte",
+      "census_name": "Charlotte city",
+      "state": "North Carolina",
+      "population": 964784,
+      "slug": "charlotte"
+    },
+    {
+      "rank": 15,
+      "name": "Columbus",
+      "census_name": "Columbus city",
+      "state": "Ohio",
+      "population": 938396,
+      "slug": "columbus"
+    },
+    {
+      "rank": 16,
+      "name": "Indianapolis",
+      "census_name": "Indianapolis city (balance)",
+      "state": "Indiana",
+      "population": 901116,
+      "slug": "indianapolis"
+    },
+    {
+      "rank": 17,
+      "name": "San Francisco",
+      "census_name": "San Francisco city",
+      "state": "California",
+      "population": 826079,
+      "slug": "san-francisco"
+    },
+    {
+      "rank": 18,
+      "name": "Seattle",
+      "census_name": "Seattle city",
+      "state": "Washington",
+      "population": 784777,
+      "slug": "seattle"
+    },
+    {
+      "rank": 19,
+      "name": "Denver",
+      "census_name": "Denver city",
+      "state": "Colorado",
+      "population": 740613,
+      "slug": "denver"
+    },
+    {
+      "rank": 20,
+      "name": "Nashville-Davidson",
+      "census_name": "Nashville-Davidson metropolitan government (balance)",
+      "state": "Tennessee",
+      "population": 721074,
+      "slug": "nashville-davidson"
+    },
+    {
+      "rank": 21,
+      "name": "Oklahoma City",
+      "census_name": "Oklahoma City city",
+      "state": "Oklahoma",
+      "population": 719849,
+      "slug": "oklahoma-city"
+    },
+    {
+      "rank": 22,
+      "name": "Washington",
+      "census_name": "Washington city",
+      "state": "District of Columbia",
+      "population": 693645,
+      "slug": "washington"
+    },
+    {
+      "rank": 23,
+      "name": "El Paso",
+      "census_name": "El Paso city",
+      "state": "Texas",
+      "population": 683012,
+      "slug": "el-paso"
+    },
+    {
+      "rank": 24,
+      "name": "Las Vegas",
+      "census_name": "Las Vegas city",
+      "state": "Nevada",
+      "population": 679817,
+      "slug": "las-vegas"
+    },
+    {
+      "rank": 25,
+      "name": "Boston",
+      "census_name": "Boston city",
+      "state": "Massachusetts",
+      "population": 672973,
+      "slug": "boston"
+    },
+    {
+      "rank": 26,
+      "name": "Detroit",
+      "census_name": "Detroit city",
+      "state": "Michigan",
+      "population": 649095,
+      "slug": "detroit"
+    },
+    {
+      "rank": 27,
+      "name": "Louisville/Jefferson County",
+      "census_name": "Louisville/Jefferson County metro government (balance)",
+      "state": "Kentucky",
+      "population": 641962,
+      "slug": "louisville-jefferson-county"
+    },
+    {
+      "rank": 28,
+      "name": "Portland",
+      "census_name": "Portland city",
+      "state": "Oregon",
+      "population": 635109,
+      "slug": "portland"
+    },
+    {
+      "rank": 29,
+      "name": "Memphis",
+      "census_name": "Memphis city",
+      "state": "Tennessee",
+      "population": 609647,
+      "slug": "memphis"
+    },
+    {
+      "rank": 30,
+      "name": "Baltimore",
+      "census_name": "Baltimore city",
+      "state": "Maryland",
+      "population": 569997,
+      "slug": "baltimore"
+    },
+    {
+      "rank": 31,
+      "name": "Milwaukee",
+      "census_name": "Milwaukee city",
+      "state": "Wisconsin",
+      "population": 562407,
+      "slug": "milwaukee"
+    },
+    {
+      "rank": 32,
+      "name": "Albuquerque",
+      "census_name": "Albuquerque city",
+      "state": "New Mexico",
+      "population": 556588,
+      "slug": "albuquerque"
+    },
+    {
+      "rank": 33,
+      "name": "Fresno",
+      "census_name": "Fresno city",
+      "state": "California",
+      "population": 555549,
+      "slug": "fresno"
+    },
+    {
+      "rank": 34,
+      "name": "Tucson",
+      "census_name": "Tucson city",
+      "state": "Arizona",
+      "population": 548371,
+      "slug": "tucson"
+    },
+    {
+      "rank": 35,
+      "name": "Sacramento",
+      "census_name": "Sacramento city",
+      "state": "California",
+      "population": 536449,
+      "slug": "sacramento"
+    },
+    {
+      "rank": 36,
+      "name": "Atlanta",
+      "census_name": "Atlanta city",
+      "state": "Georgia",
+      "population": 529110,
+      "slug": "atlanta"
+    },
+    {
+      "rank": 37,
+      "name": "Kansas City",
+      "census_name": "Kansas City city",
+      "state": "Missouri",
+      "population": 521220,
+      "slug": "kansas-city"
+    },
+    {
+      "rank": 38,
+      "name": "Mesa",
+      "census_name": "Mesa city",
+      "state": "Arizona",
+      "population": 513656,
+      "slug": "mesa"
+    },
+    {
+      "rank": 39,
+      "name": "Raleigh",
+      "census_name": "Raleigh city",
+      "state": "North Carolina",
+      "population": 506306,
+      "slug": "raleigh"
+    },
+    {
+      "rank": 40,
+      "name": "Colorado Springs",
+      "census_name": "Colorado Springs city",
+      "state": "Colorado",
+      "population": 494743,
+      "slug": "colorado-springs"
+    },
+    {
+      "rank": 41,
+      "name": "Miami",
+      "census_name": "Miami city",
+      "state": "Florida",
+      "population": 489812,
+      "slug": "miami"
+    },
+    {
+      "rank": 42,
+      "name": "Omaha",
+      "census_name": "Omaha city",
+      "state": "Nebraska",
+      "population": 488797,
+      "slug": "omaha"
+    },
+    {
+      "rank": 43,
+      "name": "Virginia Beach",
+      "census_name": "Virginia Beach city",
+      "state": "Virginia",
+      "population": 453737,
+      "slug": "virginia-beach"
+    },
+    {
+      "rank": 44,
+      "name": "Long Beach",
+      "census_name": "Long Beach city",
+      "state": "California",
+      "population": 450469,
+      "slug": "long-beach"
+    },
+    {
+      "rank": 45,
+      "name": "Oakland",
+      "census_name": "Oakland city",
+      "state": "California",
+      "population": 440838,
+      "slug": "oakland"
+    },
+    {
+      "rank": 46,
+      "name": "Minneapolis",
+      "census_name": "Minneapolis city",
+      "state": "Minnesota",
+      "population": 430324,
+      "slug": "minneapolis"
+    },
+    {
+      "rank": 47,
+      "name": "Bakersfield",
+      "census_name": "Bakersfield city",
+      "state": "California",
+      "population": 422165,
+      "slug": "bakersfield"
+    },
+    {
+      "rank": 48,
+      "name": "Tulsa",
+      "census_name": "Tulsa city",
+      "state": "Oklahoma",
+      "population": 416209,
+      "slug": "tulsa"
+    },
+    {
+      "rank": 49,
+      "name": "Tampa",
+      "census_name": "Tampa city",
+      "state": "Florida",
+      "population": 413554,
+      "slug": "tampa"
+    },
+    {
+      "rank": 50,
+      "name": "Aurora",
+      "census_name": "Aurora city",
+      "state": "Colorado",
+      "population": 410053,
+      "slug": "aurora"
+    },
+    {
+      "rank": 51,
+      "name": "Arlington",
+      "census_name": "Arlington city",
+      "state": "Texas",
+      "population": 402134,
+      "slug": "arlington"
+    },
+    {
+      "rank": 52,
+      "name": "Wichita",
+      "census_name": "Wichita city",
+      "state": "Kansas",
+      "population": 400987,
+      "slug": "wichita"
+    },
+    {
+      "rank": 53,
+      "name": "Cleveland",
+      "census_name": "Cleveland city",
+      "state": "Ohio",
+      "population": 363608,
+      "slug": "cleveland"
+    },
+    {
+      "rank": 54,
+      "name": "New Orleans",
+      "census_name": "New Orleans city",
+      "state": "Louisiana",
+      "population": 362154,
+      "slug": "new-orleans"
+    },
+    {
+      "rank": 55,
+      "name": "Henderson",
+      "census_name": "Henderson city",
+      "state": "Nevada",
+      "population": 353289,
+      "slug": "henderson"
+    },
+    {
+      "rank": 56,
+      "name": "Urban Honolulu CDP",
+      "census_name": "Urban Honolulu CDP",
+      "state": "Hawaii",
+      "population": 341868,
+      "slug": "urban-honolulu-cdp"
+    },
+    {
+      "rank": 57,
+      "name": "Anaheim",
+      "census_name": "Anaheim city",
+      "state": "California",
+      "population": 341008,
+      "slug": "anaheim"
+    },
+    {
+      "rank": 58,
+      "name": "Orlando",
+      "census_name": "Orlando city",
+      "state": "Florida",
+      "population": 333888,
+      "slug": "orlando"
+    },
+    {
+      "rank": 59,
+      "name": "Lexington-Fayette",
+      "census_name": "Lexington-Fayette urban county",
+      "state": "Kentucky",
+      "population": 329751,
+      "slug": "lexington-fayette"
+    },
+    {
+      "rank": 60,
+      "name": "Stockton",
+      "census_name": "Stockton city",
+      "state": "California",
+      "population": 324597,
+      "slug": "stockton"
+    },
+    {
+      "rank": 61,
+      "name": "Newark",
+      "census_name": "Newark city",
+      "state": "New Jersey",
+      "population": 323808,
+      "slug": "newark"
+    },
+    {
+      "rank": 62,
+      "name": "Riverside",
+      "census_name": "Riverside city",
+      "state": "California",
+      "population": 323057,
+      "slug": "riverside"
+    },
+    {
+      "rank": 63,
+      "name": "Irvine",
+      "census_name": "Irvine city",
+      "state": "California",
+      "population": 318764,
+      "slug": "irvine"
+    },
+    {
+      "rank": 64,
+      "name": "Corpus Christi",
+      "census_name": "Corpus Christi city",
+      "state": "Texas",
+      "population": 317247,
+      "slug": "corpus-christi"
+    },
+    {
+      "rank": 65,
+      "name": "Santa Ana",
+      "census_name": "Santa Ana city",
+      "state": "California",
+      "population": 315586,
+      "slug": "santa-ana"
+    },
+    {
+      "rank": 66,
+      "name": "Cincinnati",
+      "census_name": "Cincinnati city",
+      "state": "Ohio",
+      "population": 314367,
+      "slug": "cincinnati"
+    },
+    {
+      "rank": 67,
+      "name": "Greensboro",
+      "census_name": "Greensboro city",
+      "state": "North Carolina",
+      "population": 308667,
+      "slug": "greensboro"
+    },
+    {
+      "rank": 68,
+      "name": "Pittsburgh",
+      "census_name": "Pittsburgh city",
+      "state": "Pennsylvania",
+      "population": 307632,
+      "slug": "pittsburgh"
+    },
+    {
+      "rank": 69,
+      "name": "St. Paul",
+      "census_name": "St. Paul city",
+      "state": "Minnesota",
+      "population": 306684,
+      "slug": "st-paul"
+    },
+    {
+      "rank": 70,
+      "name": "Durham",
+      "census_name": "Durham city",
+      "state": "North Carolina",
+      "population": 305561,
+      "slug": "durham"
+    },
+    {
+      "rank": 71,
+      "name": "Jersey City",
+      "census_name": "Jersey City city",
+      "state": "New Jersey",
+      "population": 302013,
+      "slug": "jersey-city"
+    },
+    {
+      "rank": 72,
+      "name": "Lincoln",
+      "census_name": "Lincoln city",
+      "state": "Nebraska",
+      "population": 301522,
+      "slug": "lincoln"
+    },
+    {
+      "rank": 73,
+      "name": "North Las Vegas",
+      "census_name": "North Las Vegas city",
+      "state": "Nevada",
+      "population": 296653,
+      "slug": "north-las-vegas"
+    },
+    {
+      "rank": 74,
+      "name": "Plano",
+      "census_name": "Plano city",
+      "state": "Texas",
+      "population": 293028,
+      "slug": "plano"
+    },
+    {
+      "rank": 75,
+      "name": "Gilbert",
+      "census_name": "Gilbert town",
+      "state": "Arizona",
+      "population": 287285,
+      "slug": "gilbert"
+    },
+    {
+      "rank": 76,
+      "name": "Anchorage",
+      "census_name": "Anchorage municipality",
+      "state": "Alaska",
+      "population": 287155,
+      "slug": "anchorage"
+    },
+    {
+      "rank": 77,
+      "name": "Madison",
+      "census_name": "Madison city",
+      "state": "Wisconsin",
+      "population": 286233,
+      "slug": "madison"
+    },
+    {
+      "rank": 78,
+      "name": "Reno",
+      "census_name": "Reno city",
+      "state": "Nevada",
+      "population": 283621,
+      "slug": "reno"
+    },
+    {
+      "rank": 79,
+      "name": "Chandler",
+      "census_name": "Chandler city",
+      "state": "Arizona",
+      "population": 278748,
+      "slug": "chandler"
+    },
+    {
+      "rank": 80,
+      "name": "St. Louis",
+      "census_name": "St. Louis city",
+      "state": "Missouri",
+      "population": 278144,
+      "slug": "st-louis"
+    },
+    {
+      "rank": 81,
+      "name": "Chula Vista",
+      "census_name": "Chula Vista city",
+      "state": "California",
+      "population": 275533,
+      "slug": "chula-vista"
+    },
+    {
+      "rank": 82,
+      "name": "Fort Wayne",
+      "census_name": "Fort Wayne city",
+      "state": "Indiana",
+      "population": 275203,
+      "slug": "fort-wayne"
+    },
+    {
+      "rank": 83,
+      "name": "Buffalo",
+      "census_name": "Buffalo city",
+      "state": "New York",
+      "population": 274613,
+      "slug": "buffalo"
+    },
+    {
+      "rank": 84,
+      "name": "Lubbock",
+      "census_name": "Lubbock city",
+      "state": "Texas",
+      "population": 273071,
+      "slug": "lubbock"
+    },
+    {
+      "rank": 85,
+      "name": "Laredo",
+      "census_name": "Laredo city",
+      "state": "Texas",
+      "population": 269515,
+      "slug": "laredo"
+    },
+    {
+      "rank": 86,
+      "name": "Port St. Lucie",
+      "census_name": "Port St. Lucie city",
+      "state": "Florida",
+      "population": 268062,
+      "slug": "port-st-lucie"
+    },
+    {
+      "rank": 87,
+      "name": "St. Petersburg",
+      "census_name": "St. Petersburg city",
+      "state": "Florida",
+      "population": 264033,
+      "slug": "st-petersburg"
+    },
+    {
+      "rank": 88,
+      "name": "Toledo",
+      "census_name": "Toledo city",
+      "state": "Ohio",
+      "population": 263423,
+      "slug": "toledo"
+    },
+    {
+      "rank": 89,
+      "name": "Glendale",
+      "census_name": "Glendale city",
+      "state": "Arizona",
+      "population": 260572,
+      "slug": "glendale"
+    },
+    {
+      "rank": 90,
+      "name": "Winston-Salem",
+      "census_name": "Winston-Salem city",
+      "state": "North Carolina",
+      "population": 257271,
+      "slug": "winston-salem"
+    },
+    {
+      "rank": 91,
+      "name": "Irving",
+      "census_name": "Irving city",
+      "state": "Texas",
+      "population": 257076,
+      "slug": "irving"
+    },
+    {
+      "rank": 92,
+      "name": "Chesapeake",
+      "census_name": "Chesapeake city",
+      "state": "Virginia",
+      "population": 255332,
+      "slug": "chesapeake"
+    },
+    {
+      "rank": 93,
+      "name": "Garland",
+      "census_name": "Garland city",
+      "state": "Texas",
+      "population": 249625,
+      "slug": "garland"
+    },
+    {
+      "rank": 94,
+      "name": "Scottsdale",
+      "census_name": "Scottsdale city",
+      "state": "Arizona",
+      "population": 243006,
+      "slug": "scottsdale"
+    },
+    {
+      "rank": 95,
+      "name": "Boise City",
+      "census_name": "Boise City city",
+      "state": "Idaho",
+      "population": 238429,
+      "slug": "boise-city"
+    },
+    {
+      "rank": 96,
+      "name": "Richmond",
+      "census_name": "Richmond city",
+      "state": "Virginia",
+      "population": 237257,
+      "slug": "richmond"
+    },
+    {
+      "rank": 97,
+      "name": "Frisco",
+      "census_name": "Frisco city",
+      "state": "Texas",
+      "population": 236955,
+      "slug": "frisco"
+    },
+    {
+      "rank": 98,
+      "name": "Cape Coral",
+      "census_name": "Cape Coral city",
+      "state": "Florida",
+      "population": 236264,
+      "slug": "cape-coral"
+    },
+    {
+      "rank": 99,
+      "name": "McKinney",
+      "census_name": "McKinney city",
+      "state": "Texas",
+      "population": 236001,
+      "slug": "mckinney"
+    },
+    {
+      "rank": 100,
+      "name": "Huntsville",
+      "census_name": "Huntsville city",
+      "state": "Alabama",
+      "population": 233627,
+      "slug": "huntsville"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.4 — City and state discovery
+- Add exactly 100 city pages selected by official Census population, grouped under 35 state/DC indexes.
+- Show all source makes, models and parts on every city page with a searchable crawlable directory.
+- Add city quote forms, footer discovery and sitemap coverage; link existing geographic yard directories only when available.
+
+
 ## v0.2.3 — Parts Atlas
 - Add 718 static category, system, part, make and model pages with canonical URLs and footer discovery.
 - Consolidate 273 owned source pages into 187 distinct part guides and preserve aliases as redirects.
