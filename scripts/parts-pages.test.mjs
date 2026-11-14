@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {content,generatePartsPages,makeUrl,modelUrl} from './parts-pages.mjs';
+import {content,generatePartsPages,makeUrl,modelUrl,partNavigation} from './parts-pages.mjs';
 
 test('source catalog generates distinct static guides and a form for every make/model',()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'usln-parts-'));
@@ -21,6 +21,12 @@ test('source catalog generates distinct static guides and a form for every make/
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
    }
   }
+  assert.equal(partNavigation.length,230);
+  for(const part of partNavigation){
+   assert.ok(urls.includes(part.url),part.name+' has a generated canonical guide');
+   assert.ok(fs.existsSync(path.join(root,part.url,'index.html')),part.url);
+  }
+  assert.equal(partNavigation.find(p=>p.name==='Engine Computer').url,'/parts/electrical/engine-ecm/');
   const carrier=fs.readFileSync(path.join(root,'parts/axle/carrier/index.html'),'utf8');
   assert.match(carrier,/Differential Carrier/);
   assert.match(carrier,/spider gears/);
