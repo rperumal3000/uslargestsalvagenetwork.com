@@ -18,6 +18,7 @@ test('empty yard database generates useful directory landing page',()=>{
     assert.match(listing,/Listings are being added/);
     assert.match(listing,/Browse other parts businesses/);
     assert.match(listing,/request a parts quote/);
-    assert.match(fs.readFileSync(path.join(root,'dist','sitemap.xml'),'utf8'),/\/yards\//);
+    assert.match(fs.readFileSync(path.join(root,'dist','sitemap.xml'),'utf8'),/<sitemapindex/);
+    assert.match(fs.readFileSync(path.join(root,'dist','static-pages-sitemap-1.xml'),'utf8'),/\/yards\//);
   }finally{fs.rmSync(root,{recursive:true,force:true})}
 });
