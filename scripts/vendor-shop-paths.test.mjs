@@ -25,6 +25,37 @@ async function run(path,reply,options={}){
 }
 const normal=(url)=>url.includes('resolve-address')?Response.json(vendor):new Response(app,{headers:{'content-type':'text/html'}});
 
+const unified={slug:'team-shop',url:'https://www.uslargestsalvagenetwork.com/florida/orlando/abc-auto-salvage/',name:'ABC Auto Salvage',teams:[{slug:'team-shop',name:'Sales 1'},{slug:'team-two',name:'Sales 2'}]};
+test('geographic vendor page has one canonical and team links, with trailing slash normalization',async()=>{
+ const reply=url=>url.includes('resolve-vendor')?Response.json(unified):new Response(app);
+ const normalized=await run(unified.url.slice(0,-1)+'?team=team-two',reply);
+ assert.equal(normalized.response.status,308);assert.equal(normalized.response.headers.get('location'),unified.url+'?team=team-two');
+ const {response,calls}=await run(unified.url+'?team=team-two',reply);
+ assert.equal(response.status,200);const html=await response.text();
+ assert.match(html,/ABC Auto Salvage/);assert.match(html,/Sales 2/);
+ assert.ok(html.includes('rel="canonical" href="'+unified.url+'"'));
+ assert.equal(new URL(calls[0][0]).searchParams.get('city'),'orlando');
+ const foreign=await run(unified.url+'?team=foreign-team',reply);assert.equal(foreign.response.status,404);
+});
+test('legacy team home and shop redirect to unified page preserving team, filters and quote anchors',async()=>{
+ for(const view of ['home','shop']){
+  const {response}=await run(base+'/'+view+'?q=engine',()=>Response.json({...vendor,vendor_url:unified.url}));
+  const target=new URL(response.headers.get('location'));
+  assert.equal(response.status,308);assert.equal(target.pathname,'/florida/orlando/abc-auto-salvage/');
+  assert.equal(target.searchParams.get('team'),'team-shop');assert.equal(target.searchParams.get('q'),'engine');
+  assert.equal(target.hash,'');
+ }
+});
+test('geographic sitemap uses vendor feed; errors and unsafe canonical fail closed',async()=>{
+ const mapped=await run(unified.url+'sitemap.xml',url=>url.includes('resolve-vendor')?Response.json(unified):new Response('<urlset/>'));
+ assert.equal(await mapped.response.text(),'<urlset/>');assert.ok(mapped.calls[1][0].endsWith('/team-shop/vendor-sitemap.xml'));
+ for(const status of [404,500]){
+  const {response}=await run(unified.url,()=>new Response('error',{status}));assert.equal(response.status,status===404?404:503);
+ }
+ const unsafe=await run(unified.url,()=>Response.json({...unified,url:'https://evil.example/florida/orlando/abc-auto-salvage/'}));
+ assert.equal(unsafe.response.status,503);
+});
+
 test('legacy vendor base redirects to canonical shop and home/shop remain public',async()=>{
  const legacy=await run(base,normal);
  assert.equal(legacy.response.status,308);assert.equal(legacy.response.headers.get('location'),vendor.shop_url);

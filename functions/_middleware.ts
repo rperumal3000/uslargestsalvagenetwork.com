@@ -7,7 +7,7 @@ const API='https://salvagepilot-api.onrender.com';
 const APP='https://app.salvagepilot.com';
 const htmlEntities:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'};
 const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,char=>htmlEntities[char]);
-type Vendor={slug:string;url:string;shop_url:string;home_url:string;name:string;redirect?:boolean};
+type Vendor={slug:string;url:string;shop_url:string;home_url:string;name:string;redirect?:boolean;vendor_url?:string;teams?:{slug:string;name:string}[]};
 type Document={canonical_url?:string;redirect_url?:string|null;head_html:string;body_html:string};
 
 async function publicXml(path:string,method:string):Promise<Response>{
@@ -78,10 +78,32 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  }
 
  const reserved=['api','assets','directory','yards','states','cities','privacy','salvagepilot','shop','account','auto-parts','engine','transmission','parts','used-auto-parts','makes','about','used-auto-parts-buying-guide','warranty-and-returns','terms-and-conditions','shipping-and-delivery','returns'];
+ const states=new Set('alabama alaska arizona arkansas california colorado connecticut delaware district-of-columbia florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new-hampshire new-jersey new-mexico new-york north-carolina north-dakota ohio oklahoma oregon pennsylvania rhode-island south-carolina south-dakota tennessee texas utah vermont virginia washington west-virginia wisconsin wyoming puerto-rico guam virgin-islands'.split(' '));
+ const geographic=states.has(first)&&parts.length>=3;
+ if(geographic){
+  if(!read)return new Response('Method not allowed',{status:405});
+  if(parts.length>4||parts.length===4&&parts[3]!=='sitemap.xml'||!parts.slice(0,3).every(p=>/^[a-z0-9][a-z0-9-]{0,79}$/.test(p)))return new Response('Vendor page not found.',{status:404});
+  const resolve=new URL('/api/v1/shops/resolve-vendor',API);
+  for(const [key,value] of Object.entries({state:parts[0],city:parts[1],vendor:parts[2],base_domain:url.hostname}))resolve.searchParams.set(key,value);
+  try{
+   const response=await fetch(resolve,{headers:{accept:'application/json'},redirect:'manual'});
+   if(!response.ok)return new Response(response.status===404?'Vendor not found.':'Vendor page is temporarily unavailable.',{status:response.status===404?404:503});
+   vendor=await response.json() as Vendor;
+   const canonical=new URL(vendor.url);
+   if(canonical.origin!==url.origin||canonical.pathname!=='/'+parts.slice(0,3).join('/')+'/')return new Response('Vendor address unavailable.',{status:503});
+   if(!vendor.slug||!vendor.teams?.length)return new Response('Vendor teams unavailable.',{status:503});
+   if(parts[3]==='sitemap.xml')return publicXml('/api/v1/shops/'+encodeURIComponent(vendor.slug)+'/vendor-sitemap.xml',request.method);
+   const team=url.searchParams.get('team');
+   if(team&&!vendor.teams.some(item=>item.slug===team))return new Response('Vendor team not found.',{status:404});
+   if(url.pathname!==canonical.pathname)return Response.redirect(canonical.toString()+url.search,308);
+   document={head_html:'<title>'+escapeHtml(vendor.name)+' · Parts and quotes | USLN</title><link rel="canonical" href="'+escapeHtml(vendor.url)+'"><meta name="robots" content="index,follow">',
+    body_html:'<main><h1>'+escapeHtml(vendor.name)+'</h1><p>Explore used auto parts, browse team catalogs, and request a vehicle parts quote.</p><nav aria-label="Vendor teams">'+vendor.teams.map(item=>'<a href="'+escapeHtml(vendor!.url+'?team='+encodeURIComponent(item.slug))+'#parts">'+escapeHtml(item.name)+'</a>').join('')+'</nav></main>'};
+  }catch{return new Response('Vendor page is temporarily unavailable.',{status:503});}
+ }
  const pair=parts.length>=2&&parts.slice(0,2).every(part=>/^[a-z0-9][a-z0-9-]{0,79}$/i.test(part));
  const vendorPath=parts.length===2||(parts.length===3&&['home','shop'].includes(parts[2]))
   ||(parts.length===4&&parts[2]==='shop'&&(parts[3]==='sitemap.xml'||/^[a-z0-9][a-z0-9-]{0,499}$/.test(parts[3])));
- if(read&&!api&&!appRoutes.has(first)&&!reserved.includes(first)&&pair&&vendorPath){
+ if(!geographic&&read&&!api&&!appRoutes.has(first)&&!reserved.includes(first)&&pair&&vendorPath){
   const resolve=new URL('/api/v1/shops/resolve-address',API);
   resolve.searchParams.set('company',parts[0]);resolve.searchParams.set('team',parts[1]);resolve.searchParams.set('base_domain',url.hostname);
   try{
@@ -91,6 +113,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
    }else if(response.status!==404)return new Response('Shop is temporarily unavailable.',{status:503});
   }catch{return new Response('Shop is temporarily unavailable.',{status:503});}
   if(vendor){
+   if(vendor.vendor_url&&parts.length<4){const target=new URL(vendor.vendor_url);target.search=url.search;target.searchParams.set('team',vendor.slug);return Response.redirect(target.toString(),308);}
    if(vendor.redirect)return Response.redirect(vendor.url+'/'+(parts.slice(2).join('/')||'shop')+url.search,308);
    if(parts.length===2)return Response.redirect(vendor.shop_url+url.search,308);
    if(parts.length===4&&parts[3]==='sitemap.xml')return publicXml('/api/v1/shops/'+encodeURIComponent(vendor.slug)+'/sitemap.xml',request.method);
@@ -147,5 +170,3 @@ export async function onRequest({request,next}:Context):Promise<Response>{
  }
  return new Response(response.body,{status:response.status,headers:result});
 }
-
-
