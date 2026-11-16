@@ -79,14 +79,24 @@ export async function run({root,fetchImpl=fetch,submit=false,waitForDeployment=f
   }else{const discovery=await collect(config,fetchImpl);selected=discovery.urls;report.feeds=discovery.feeds;}
   report.url_count=selected.length;
   if(submit){
-   for(let offset=0;offset<selected.length;offset+=10000){
-    const batch=selected.slice(offset,offset+10000);
+   const send=async(batch,phase)=>{
     const response=await request(fetchImpl,endpoint,{method:'POST',headers:{'content-type':'application/json; charset=utf-8','user-agent':headers['user-agent']},body:JSON.stringify({host:new URL(config.origin).host,key:config.key,keyLocation:config.origin+config.keyFile,urlList:batch})});
-    report.batches.push({number:report.batches.length+1,urls:batch.length,http_status:response.status});
-    await response.body?.cancel();
-    if(![200,202].includes(response.status))throw Error('IndexNow returned HTTP '+response.status+'; no automatic resubmission attempted');
+    const receipt={number:report.batches.length+1,phase,urls:batch.length,http_status:response.status};
+    if(![200,202].includes(response.status)){
+     const text=await response.text();
+     try{
+      const error=JSON.parse(text),message=error.message||error.Message||error.description||error.error;
+      if(typeof message==='string')receipt.response_note=message.replaceAll(config.key,'[ownership key]').slice(0,300);
+     }catch{receipt.response_note='Non-JSON error response';}
+     report.batches.push(receipt);
+     throw Error('IndexNow returned HTTP '+response.status+(receipt.response_note?': '+receipt.response_note:'')+'; no automatic resubmission attempted');
+    }
+    await response.body?.cancel();report.batches.push(receipt);
     report.received_urls+=batch.length;
-   }
+   };
+   // Confirm one requested URL is received before attempting larger payloads.
+   await send(selected.slice(0,1),'validation');
+   for(let offset=1;offset<selected.length;offset+=10000)await send(selected.slice(offset,offset+10000),'batch');
    report.status=report.batches.some(batch=>batch.http_status===202)?'received_key_validation_pending':'received';
   }
  }catch(error){report.status='failed';report.error=String(error.message||error);}

@@ -68,7 +68,7 @@ test('verified submissions batch at 10000 and retain pending-validation semantic
    assert.equal(url,origin+config.keyFile);return new Response(key);
   }});
   assert.equal(report.status,'received_key_validation_pending');assert.equal(report.received_urls,10001);
-  assert.deepEqual(bodies.map(body=>body.urlList.length),[10000,1]);assert.ok(bodies.every(body=>body.host===new URL(origin).host&&body.key===key));
+  assert.deepEqual(bodies.map(body=>body.urlList.length),[1,10000]);assert.ok(bodies.every(body=>body.host===new URL(origin).host&&body.key===key));
   assert.ok(!JSON.stringify(report).includes(key));assert.match(report.note,/not guaranteed/);
  }finally{f.cleanup();}
 });
@@ -84,7 +84,20 @@ test('verification failure prevents posts; API failure stops later batches and p
    if(options.method==='POST')return new Response('',{status:++posts===1?200:429});
    return new Response(key);
   }});
-  assert.equal(partial.status,'failed');assert.equal(posts,2);assert.equal(partial.received_urls,10000);
+  assert.equal(partial.status,'failed');assert.equal(posts,2);assert.equal(partial.received_urls,1);
   assert.deepEqual(partial.batches.map(batch=>batch.http_status),[200,429]);
+ }finally{f.cleanup();}
+});
+
+test('IndexNow validation rejection stops bulk requests and records a redacted provider reason',async()=>{
+ const f=fixture();let posts=0;
+ try{
+  const report=await run({root:f.root,submit:true,urls:[origin+'/',origin+'/engine/'],fetchImpl:async(_url,options)=>{
+   if(options.method==='POST'){posts++;return Response.json({message:'Unable to validate key '+key},{status:403});}
+   return new Response(key);
+  }});
+  assert.equal(report.status,'failed');assert.equal(posts,1);assert.equal(report.batches[0].phase,'validation');
+  assert.equal(report.batches[0].urls,1);assert.equal(report.received_urls,0);
+  assert.match(report.error,/Unable to validate key/);assert.ok(!JSON.stringify(report).includes(key));
  }finally{f.cleanup();}
 });
