@@ -1,0 +1,45 @@
+name: Notify search engines with IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/usln-indexnow.yml
+      - shared/indexnow.json
+      - public/4c35c360ce12f8926f9af746f9d34789.txt
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: Submit notifications (unchecked means read-only preview)
+        type: boolean
+        default: false
+      urls:
+        description: Optional JSON array of changed canonical URLs; blank uses published sitemaps
+        type: string
+        default: ''
+concurrency:
+  group: usln-indexnow-production
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verify deployed ownership and notify canonical public URLs
+        env:
+          INDEXNOW_SUBMIT: ${{ github.event_name == 'push' || inputs.submit }}
+          INDEXNOW_WAIT_FOR_DEPLOYMENT: 'true'
+          INDEXNOW_URLS: ${{ inputs.urls }}
+        run: node scripts/submit-indexnow.mjs
+      - name: Retain submission receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: usln-indexnow-receipt
+          path: indexnow-report.json
+          if-no-files-found: warn
