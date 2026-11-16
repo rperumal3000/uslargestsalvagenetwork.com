@@ -102,15 +102,20 @@ export async function run({root,fetchImpl=fetch,submit=false,waitForDeployment=f
     }
     await response.body?.cancel();report.batches.push(receipt);
     report.received_urls+=batch.length;
+    return response.status;
    };
    // Confirm one requested URL is received before attempting larger payloads.
-   report.stage='validation';await send(selected.slice(0,1),'validation');
-   report.stage='batches';for(let offset=1;offset<selected.length;offset+=10000)await send(selected.slice(offset,offset+10000),'batch');
-   report.status=report.batches.some(batch=>batch.http_status===202)?'received_key_validation_pending':'received';
+   report.stage='validation';const validation=await send(selected.slice(0,1),'validation');
+   if(validation===202){report.status='received_key_validation_pending';report.stage='verification_pending';}
+   else{
+    report.stage='batches';for(let offset=1;offset<selected.length;offset+=10000)await send(selected.slice(offset,offset+10000),'batch');
+    report.status=report.batches.some(batch=>batch.http_status===202)?'received_key_validation_pending':'received';
+   }
   }
-  report.stage='complete';
+  if(report.stage!=='verification_pending')report.stage='complete';
  }catch(error){report.status='failed';report.error=String(error.message||error);}
  report.completed_at=new Date().toISOString();
+ report.remaining_urls=Math.max(0,report.url_count-report.received_urls);
  report.note='Receipt confirms notification only. Crawling, indexing and ranking are not guaranteed. Google Search Console submission is separate.';
  return report;
 }

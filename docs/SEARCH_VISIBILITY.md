@@ -24,6 +24,10 @@ Read-only network failures get one retry. Notification transport failures and
 provider rejections are never automatically retried; an interrupted notification
 has unknown receipt status and must not be counted as received. The report records
 the failure stage so a discovery outage is separate from provider rejection.
+If the first URL returns HTTP 202, the job records `verification_pending` and stops
+without bulk requests. Wait for provider verification before running submission
+again. `received_urls` and `remaining_urls` expose partial delivery; a completed
+Actions job does not mean all discovered URLs were notified or indexed.
 Foreign hosts, filtered URLs, private application routes, API and asset URLs are
 rejected. There are no payment, mailbox or webmaster-account credentials in this job.
 
