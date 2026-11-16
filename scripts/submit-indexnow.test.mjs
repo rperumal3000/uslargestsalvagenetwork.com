@@ -124,3 +124,15 @@ test('a notification transport failure is not retried or reported as a receipt',
   assert.equal(report.received_urls,0);assert.match(report.error,/receipt is unknown/);
  }finally{f.cleanup();}
 });
+
+test('pending provider verification is an explicit partial receipt and never triggers bulk requests',async()=>{
+ const f=fixture();let posts=0;
+ try{
+  const report=await run({root:f.root,submit:true,urls:[origin+'/',origin+'/engine/'],fetchImpl:async(_url,options)=>{
+   if(options.method==='POST'){posts++;return new Response('',{status:202});}
+   return new Response(key);
+  }});
+  assert.equal(posts,1);assert.equal(report.status,'received_key_validation_pending');assert.equal(report.stage,'verification_pending');
+  assert.equal(report.received_urls,1);assert.equal(report.remaining_urls,1);assert.equal(report.batches.length,1);
+ }finally{f.cleanup();}
+});
