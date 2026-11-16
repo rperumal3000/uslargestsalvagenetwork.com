@@ -17,6 +17,9 @@ of the changed canonical URLs. Leave `submit` unchecked for a read-only preview.
 A blank URL input discovers all currently published sitemap URLs, intended for
 bootstrap or an intentional full reconciliation, not repeated unchanged-content
 notifications. Requests are deduplicated and batched at no more than 10,000 URLs.
+The first requested URL is submitted alone to confirm provider receipt before
+larger batches. A rejected validation request stops the job without bulk posting;
+the receipt retains a redacted provider explanation when available.
 Foreign hosts, filtered URLs, private application routes, API and asset URLs are
 rejected. There are no payment, mailbox or webmaster-account credentials in this job.
 
