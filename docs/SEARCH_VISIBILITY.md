@@ -20,6 +20,10 @@ notifications. Requests are deduplicated and batched at no more than 10,000 URLs
 The first requested URL is submitted alone to confirm provider receipt before
 larger batches. A rejected validation request stops the job without bulk posting;
 the receipt retains a redacted provider explanation when available.
+Read-only network failures get one retry. Notification transport failures and
+provider rejections are never automatically retried; an interrupted notification
+has unknown receipt status and must not be counted as received. The report records
+the failure stage so a discovery outage is separate from provider rejection.
 Foreign hosts, filtered URLs, private application routes, API and asset URLs are
 rejected. There are no payment, mailbox or webmaster-account credentials in this job.
 

@@ -27,7 +27,15 @@ export function canonical(value,config,{feed=false}={}){
 }
 
 async function request(fetchImpl,url,options={}){
- return fetchImpl(url,{headers,redirect:'error',signal:AbortSignal.timeout(30000),...options});
+ const posting=options.method==='POST';
+ for(let attempt=0;attempt<(posting?1:2);attempt++){
+  try{return await fetchImpl(url,{headers,redirect:'error',signal:AbortSignal.timeout(30000),...options});}
+  catch{
+   if(posting)throw Error('IndexNow notification transport failed; receipt is unknown and no retry was made');
+   if(attempt===1)throw Error('Public discovery read failed after two attempts');
+   await sleep(1000);
+  }
+ }
 }
 
 export async function verifyOwnership(config,fetchImpl,{attempts=1,wait=sleep}={}){
@@ -68,11 +76,12 @@ export async function collect(config,fetchImpl){
 }
 
 export async function run({root,fetchImpl=fetch,submit=false,waitForDeployment=false,urls=null,wait=sleep}){
- const report={started_at:new Date().toISOString(),origin:production,status:'preview',ownership_verified:false,url_count:0,received_urls:0,batches:[],feeds:[]};
+ const report={started_at:new Date().toISOString(),origin:production,status:'preview',stage:'configuration',ownership_verified:false,url_count:0,received_urls:0,batches:[],feeds:[]};
  try{
   const config=configuration(root);
-  if(submit){await verifyOwnership(config,fetchImpl,{attempts:waitForDeployment?30:1,wait});report.ownership_verified=true;}
+  if(submit){report.stage='ownership';await verifyOwnership(config,fetchImpl,{attempts:waitForDeployment?30:1,wait});report.ownership_verified=true;}
   let selected;
+  report.stage='discovery';
   if(urls){
    if(!Array.isArray(urls)||!urls.length||urls.length>50000)throw Error('Supply between 1 and 50000 canonical URLs');
    selected=[...new Set(urls.map(url=>canonical(url,config)))].sort();
@@ -95,10 +104,11 @@ export async function run({root,fetchImpl=fetch,submit=false,waitForDeployment=f
     report.received_urls+=batch.length;
    };
    // Confirm one requested URL is received before attempting larger payloads.
-   await send(selected.slice(0,1),'validation');
-   for(let offset=1;offset<selected.length;offset+=10000)await send(selected.slice(offset,offset+10000),'batch');
+   report.stage='validation';await send(selected.slice(0,1),'validation');
+   report.stage='batches';for(let offset=1;offset<selected.length;offset+=10000)await send(selected.slice(offset,offset+10000),'batch');
    report.status=report.batches.some(batch=>batch.http_status===202)?'received_key_validation_pending':'received';
   }
+  report.stage='complete';
  }catch(error){report.status='failed';report.error=String(error.message||error);}
  report.completed_at=new Date().toISOString();
  report.note='Receipt confirms notification only. Crawling, indexing and ranking are not guaranteed. Google Search Console submission is separate.';
