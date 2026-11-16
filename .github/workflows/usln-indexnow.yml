@@ -5,7 +5,7 @@ on:
     paths:
       - .github/workflows/usln-indexnow.yml
       - shared/indexnow.json
-      - public/*.txt
+      - public/4c35c360ce12f8926f9af746f9d34789.txt
   workflow_dispatch:
     inputs:
       submit:
