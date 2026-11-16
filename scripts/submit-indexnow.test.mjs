@@ -101,3 +101,26 @@ test('IndexNow validation rejection stops bulk requests and records a redacted p
   assert.match(report.error,/Unable to validate key/);assert.ok(!JSON.stringify(report).includes(key));
  }finally{f.cleanup();}
 });
+
+test('a failed read is retried once without repeating notifications',async()=>{
+ const f=fixture();let reads=0;
+ try{
+  const report=await run({root:f.root,fetchImpl:async()=>{
+   if(++reads===1)throw new TypeError('Transient connection failure');
+   return new Response(xml('urlset',[origin+'/engine/']));
+  }});
+  assert.equal(reads,2);assert.equal(report.status,'preview');assert.equal(report.url_count,1);
+ }finally{f.cleanup();}
+});
+
+test('a notification transport failure is not retried or reported as a receipt',async()=>{
+ const f=fixture();let posts=0;
+ try{
+  const report=await run({root:f.root,submit:true,urls:[origin+'/engine/'],fetchImpl:async(_url,options)=>{
+   if(options.method==='POST'){posts++;throw new TypeError('Connection interrupted');}
+   return new Response(key);
+  }});
+  assert.equal(posts,1);assert.equal(report.stage,'validation');assert.equal(report.status,'failed');
+  assert.equal(report.received_urls,0);assert.match(report.error,/receipt is unknown/);
+ }finally{f.cleanup();}
+});
