@@ -37,6 +37,28 @@ test('geographic vendor page has one canonical and team links, with trailing sla
  assert.equal(new URL(calls[0][0]).searchParams.get('city'),'orlando');
  const foreign=await run(unified.url+'?team=foreign-team',reply);assert.equal(foreign.response.status,404);
 });
+test('unified vendor metadata describes the company with canonical publisher and breadcrumb identities',async()=>{
+ const {response,calls}=await run(unified.url+'?team=team-two',url=>url.includes('resolve-vendor')?Response.json(unified):new Response(app));
+ const html=await response.text();
+ assert.equal(calls.length,2); // Metadata adds no API or image requests.
+ assert.equal((html.match(/name="description"/g)||[]).length,1);
+ assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
+ assert.match(html,/property="og:description"/);assert.ok(html.includes('property="og:url" content="'+unified.url+'"'));
+ const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ const page=data.find(item=>item['@type']==='WebPage'),vendor=data.find(item=>item['@id']===unified.url+'#vendor');
+ assert.equal(page.url,unified.url);assert.equal(page.about['@id'],vendor['@id']);assert.equal(vendor.name,unified.name);
+ assert.equal(page.publisher['@id'],'https://www.uslargestsalvagenetwork.com/#organization');
+ assert.deepEqual(data.find(item=>item['@type']==='BreadcrumbList').itemListElement.map(item=>item.item),['https://www.uslargestsalvagenetwork.com/',unified.url]);
+ assert.ok(!JSON.stringify(data).includes('LocalBusiness'));assert.equal(vendor.address,undefined);assert.equal(vendor.aggregateRating,undefined);
+});
+test('vendor names cannot escape metadata attributes or JSON-LD script data',async()=>{
+ const name='Parts "special" </script><script>alert(1)</script>';
+ const {response}=await run(unified.url,url=>url.includes('resolve-vendor')?Response.json({...unified,name}):new Response(app));
+ const html=await response.text();assert.ok(!html.includes('<script>alert(1)</script>'));
+ assert.match(html,/Parts &quot;special&quot;/);
+ const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(data.find(item=>item['@id']===unified.url+'#vendor').name,name);
+});
 test('legacy team home and shop redirect to unified page preserving team, filters and quote anchors',async()=>{
  for(const view of ['home','shop']){
   const {response}=await run(base+'/'+view+'?q=engine',()=>Response.json({...vendor,vendor_url:unified.url}));

@@ -10,6 +10,22 @@ const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,char=>htmlEntities[cha
 type Vendor={slug:string;url:string;shop_url:string;home_url:string;name:string;redirect?:boolean;vendor_url?:string;teams?:{slug:string;name:string}[]};
 type Document={canonical_url?:string;redirect_url?:string|null;head_html:string;body_html:string};
 
+function vendorHead(name:string,canonical:string,title=name+' · Parts and quotes | USLN'):string{
+ const origin=new URL(canonical).origin;
+ const description='Request used auto parts from '+name+'. Browse sales-team catalogs and ask sales to confirm vehicle fitment, availability and delivery.';
+ const publisher=origin+'/#organization',website=origin+'/#website',organization=canonical+'#vendor';
+ const data=[
+  {'@context':'https://schema.org','@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description,inLanguage:'en-US',isPartOf:{'@id':website},publisher:{'@id':publisher},about:{'@id':organization}},
+  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name,item:canonical}]},
+  {'@context':'https://schema.org','@type':'Organization','@id':organization,name,url:canonical},
+  {'@context':'https://schema.org','@type':'Organization','@id':publisher,name:'US Largest Salvage Network',alternateName:'USLN',url:origin+'/'},
+  {'@context':'https://schema.org','@type':'WebSite','@id':website,name:'US Largest Salvage Network',url:origin+'/',publisher:{'@id':publisher}}
+ ];
+ return '<title>'+escapeHtml(title)+'</title><meta name="description" content="'+escapeHtml(description)+'"><link rel="canonical" href="'+escapeHtml(canonical)+'"><meta name="robots" content="index,follow,max-image-preview:large">'+
+  '<meta property="og:type" content="website"><meta property="og:title" content="'+escapeHtml(title)+'"><meta property="og:description" content="'+escapeHtml(description)+'"><meta property="og:url" content="'+escapeHtml(canonical)+'"><meta property="og:site_name" content="US Largest Salvage Network">'+
+  '<script type="application/ld+json">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</script>';
+}
+
 async function publicXml(path:string,method:string):Promise<Response>{
  try{
   const response=await fetch(new URL(path,API),{method:'GET',headers:{accept:'application/xml'},redirect:'manual'});
@@ -96,7 +112,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
    const team=url.searchParams.get('team');
    if(team&&!vendor.teams.some(item=>item.slug===team))return new Response('Vendor team not found.',{status:404});
    if(url.pathname!==canonical.pathname)return Response.redirect(canonical.toString()+url.search,308);
-   document={head_html:'<title>'+escapeHtml(vendor.name)+' · Parts and quotes | USLN</title><link rel="canonical" href="'+escapeHtml(vendor.url)+'"><meta name="robots" content="index,follow">',
+   document={head_html:vendorHead(vendor.name,vendor.url),
     body_html:'<main><h1>'+escapeHtml(vendor.name)+'</h1><p>Explore used auto parts, browse team catalogs, and request a vehicle parts quote.</p><nav aria-label="Vendor teams">'+vendor.teams.map(item=>'<a href="'+escapeHtml(vendor!.url+'?team='+encodeURIComponent(item.slug))+'#parts">'+escapeHtml(item.name)+'</a>').join('')+'</nav></main>'};
   }catch{return new Response('Vendor page is temporarily unavailable.',{status:503});}
  }
@@ -137,7 +153,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
     const canonical=parts[2]==='home'?vendor.home_url:vendor.shop_url;
     if(new URL(canonical).pathname!==url.pathname)return Response.redirect(canonical+url.search,308);
     const title=vendor.name+(parts[2]==='home'?' · Parts quotes':' · Parts shop');
-    document={head_html:'<title>'+escapeHtml(title)+'</title><link rel="canonical" href="'+escapeHtml(canonical)+'"><meta name="robots" content="index,follow">',
+    document={head_html:vendorHead(vendor.name,canonical,title),
      body_html:'<main><h1>'+escapeHtml(vendor.name)+'</h1><p>'+(parts[2]==='home'?'Request a vehicle parts quote from this sales team.':'Browse this sales team’s parts shop.')+'</p></main>'};
    }
   }
