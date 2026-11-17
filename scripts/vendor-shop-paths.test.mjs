@@ -59,7 +59,7 @@ test('approved yard with zero inventory has crawlable contact, quote link and Lo
  assert.match(html,/Request Quote/);assert.match(html,/Search Parts/);assert.match(html,/123 Main St, Orlando/);
  assert.match(html,/tel:4075550100/);assert.match(html,/Customer pickup available/);
  assert.match(html,/ABC Auto Salvage \| Used Auto Parts in Orlando, FL/);
- const data=JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);
+ const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  const business=data.find(item=>item['@type']==='LocalBusiness');
  assert.equal(business.telephone,'407-555-0100');
  assert.equal(business.url,unified.url);
