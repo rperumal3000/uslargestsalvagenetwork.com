@@ -7,17 +7,25 @@ const API='https://salvagepilot-api.onrender.com';
 const APP='https://app.salvagepilot.com';
 const htmlEntities:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'};
 const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,char=>htmlEntities[char]);
-type Vendor={slug:string;url:string;shop_url:string;home_url:string;name:string;redirect?:boolean;vendor_url?:string;teams?:{slug:string;name:string}[]};
+type YardProfile={name?:string;address?:string;phone?:string;email?:string;description?:string;logo_url?:string;photo_urls?:string[];hours?:string;pickup_available?:boolean;delivery_available?:boolean};
+type Vendor={slug:string;url:string;shop_url:string;home_url:string;name:string;redirect?:boolean;vendor_url?:string;teams?:{slug:string;name:string}[];profile?:YardProfile;seo?:{title?:string;description?:string;canonical_url?:string}};
 type Document={canonical_url?:string;redirect_url?:string|null;head_html:string;body_html:string};
 
-function vendorHead(name:string,canonical:string,title=name+' · Parts and quotes | USLN'):string{
+function vendorHead(name:string,canonical:string,title=name+' · Parts and quotes | USLN',profile?:YardProfile,seo?:Vendor['seo']):string{
  const origin=new URL(canonical).origin;
- const description='Request used auto parts from '+name+'. Browse sales-team catalogs and ask sales to confirm vehicle fitment, availability and delivery.';
+ const description=(seo?.description||profile?.description||'Request used auto parts from '+name+'. Browse sales-team catalogs and ask sales to confirm vehicle fitment, availability and delivery.').slice(0,320);
+ title=seo?.title||title;
  const publisher=origin+'/#organization',website=origin+'/#website',organization=canonical+'#vendor';
  const data=[
   {'@context':'https://schema.org','@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description,inLanguage:'en-US',isPartOf:{'@id':website},publisher:{'@id':publisher},about:{'@id':organization}},
   {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name,item:canonical}]},
-  {'@context':'https://schema.org','@type':'Organization','@id':organization,name,url:canonical},
+  {'@context':'https://schema.org','@type':profile?.address||profile?.phone?'LocalBusiness':'Organization','@id':organization,name:profile?.name||name,url:canonical,
+   ...(profile?.description?{description:profile.description}:{}),
+   ...(profile?.address?{address:profile.address}:{}),
+   ...(profile?.phone?{telephone:profile.phone}:{}),
+   ...(profile?.email?{email:profile.email}:{}),
+   ...(profile?.logo_url?.startsWith('https://')?{logo:profile.logo_url}:{}),
+   ...(profile?.photo_urls?.length?{image:profile.photo_urls.filter(value=>value.startsWith('https://')).slice(0,12)}:{})},
   {'@context':'https://schema.org','@type':'Organization','@id':publisher,name:'US Largest Salvage Network',alternateName:'USLN',url:origin+'/'},
   {'@context':'https://schema.org','@type':'WebSite','@id':website,name:'US Largest Salvage Network',url:origin+'/',publisher:{'@id':publisher}}
  ];
@@ -112,8 +120,15 @@ export async function onRequest({request,next}:Context):Promise<Response>{
    const team=url.searchParams.get('team');
    if(team&&!vendor.teams.some(item=>item.slug===team))return new Response('Vendor team not found.',{status:404});
    if(url.pathname!==canonical.pathname)return Response.redirect(canonical.toString()+url.search,308);
-   document={head_html:vendorHead(vendor.name,vendor.url),
-    body_html:'<main><h1>'+escapeHtml(vendor.name)+'</h1><p>Explore used auto parts, browse team catalogs, and request a vehicle parts quote.</p><nav aria-label="Vendor teams">'+vendor.teams.map(item=>'<a href="'+escapeHtml(vendor!.url+'?team='+encodeURIComponent(item.slug))+'#parts">'+escapeHtml(item.name)+'</a>').join('')+'</nav></main>'};
+   const profile=vendor.profile;
+   const contact=profile?'<section aria-label="Yard business information">'+(profile.address?'<p>Address: '+escapeHtml(profile.address)+'</p>':'')+
+    (profile.phone?'<p>Phone: <a href="tel:'+escapeHtml(profile.phone.replace(/[^+0-9]/g,''))+'">'+escapeHtml(profile.phone)+'</a></p>':'')+
+    (profile.hours?'<p>Hours: '+escapeHtml(profile.hours)+'</p>':'')+
+    (profile.pickup_available?'<p>Customer pickup available</p>':'')+(profile.delivery_available?'<p>Parts delivery available</p>':'')+'</section>':'';
+   document={head_html:vendorHead(vendor.name,vendor.url,undefined,profile,vendor.seo),
+    body_html:'<main><h1>'+escapeHtml(vendor.name)+'</h1><p>'+escapeHtml(profile?.description||'Explore used auto parts, browse team catalogs, and request a vehicle parts quote.')+'</p>'+contact+
+    '<nav aria-label="Yard enquiries"><a href="#quote">Request Quote</a> <a href="#parts">Search Parts</a></nav>'+
+    '<nav aria-label="Vendor teams">'+vendor.teams.map(item=>'<a href="'+escapeHtml(vendor!.url+'?team='+encodeURIComponent(item.slug))+'#parts">'+escapeHtml(item.name)+'</a>').join('')+'</nav></main>'};
   }catch{return new Response('Vendor page is temporarily unavailable.',{status:503});}
  }
  const pair=parts.length>=2&&parts.slice(0,2).every(part=>/^[a-z0-9][a-z0-9-]{0,79}$/i.test(part));
@@ -129,7 +144,7 @@ export async function onRequest({request,next}:Context):Promise<Response>{
    }else if(response.status!==404)return new Response('Shop is temporarily unavailable.',{status:503});
   }catch{return new Response('Shop is temporarily unavailable.',{status:503});}
   if(vendor){
-   if(vendor.vendor_url&&parts.length<4){const target=new URL(vendor.vendor_url);target.search=url.search;target.searchParams.set('team',vendor.slug);return Response.redirect(target.toString(),308);}
+   if(vendor.vendor_url&&parts.length<4){const target=new URL(vendor.vendor_url);target.search=url.search;target.searchParams.set('team',vendor.slug);return Response.redirect(target.toString(),301);}
    if(vendor.redirect)return Response.redirect(vendor.url+'/'+(parts.slice(2).join('/')||'shop')+url.search,308);
    if(parts.length===2)return Response.redirect(vendor.shop_url+url.search,308);
    if(parts.length===4&&parts[3]==='sitemap.xml')return publicXml('/api/v1/shops/'+encodeURIComponent(vendor.slug)+'/sitemap.xml',request.method);
