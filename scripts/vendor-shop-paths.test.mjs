@@ -51,6 +51,32 @@ test('unified vendor metadata describes the company with canonical publisher and
  assert.deepEqual(data.find(item=>item['@type']==='BreadcrumbList').itemListElement.map(item=>item.item),['https://www.uslargestsalvagenetwork.com/',unified.url]);
  assert.ok(!JSON.stringify(data).includes('LocalBusiness'));assert.equal(vendor.address,undefined);assert.equal(vendor.aggregateRating,undefined);
 });
+test('approved yard with zero inventory has crawlable contact, quote link and LocalBusiness schema',async()=>{
+ const profiled={...unified,profile:{name:'ABC Auto Salvage',address:'123 Main St, Orlando, FL 32801',phone:'407-555-0100',email:'parts@example.test',description:'Used auto parts in Orlando.',logo_url:'https://example.test/logo.png',photo_urls:['https://example.test/yard.png'],hours:'Mon-Fri 9-5',pickup_available:true,delivery_available:false},seo:{title:'ABC Auto Salvage | Used Auto Parts in Orlando, FL',description:'Used auto parts in Orlando.',canonical_url:unified.url}};
+ const {response}=await run(unified.url,url=>url.includes('resolve-vendor')?Response.json(profiled):new Response(app));
+ assert.equal(response.status,200);
+ const html=await response.text();
+ assert.match(html,/Request Quote/);assert.match(html,/Search Parts/);assert.match(html,/123 Main St, Orlando/);
+ assert.match(html,/tel:4075550100/);assert.match(html,/Customer pickup available/);
+ assert.match(html,/ABC Auto Salvage \| Used Auto Parts in Orlando, FL/);
+ const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ const business=data.find(item=>item['@type']==='LocalBusiness');
+ assert.equal(business.telephone,'407-555-0100');
+ assert.equal(business.url,unified.url);
+ assert.equal(business.address,'123 Main St, Orlando, FL 32801');
+ assert.equal(business.image[0],'https://example.test/yard.png');
+ assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
+});
+test('legacy home and shop return 301 with team selection preserved',async()=>{
+ for(const view of ['home','shop']){
+  const {response}=await run(base+'/'+view+'?q=engine',()=>Response.json({...vendor,vendor_url:unified.url}));
+  assert.equal(response.status,301);
+  const target=new URL(response.headers.get('location'));
+  assert.equal(target.pathname,'/florida/orlando/abc-auto-salvage/');
+  assert.equal(target.searchParams.get('team'),'team-shop');
+  assert.equal(target.searchParams.get('q'),'engine');
+ }
+});
 test('vendor names cannot escape metadata attributes or JSON-LD script data',async()=>{
  const name='Parts "special" </script><script>alert(1)</script>';
  const {response}=await run(unified.url,url=>url.includes('resolve-vendor')?Response.json({...unified,name}):new Response(app));
@@ -63,7 +89,7 @@ test('legacy team home and shop redirect to unified page preserving team, filter
  for(const view of ['home','shop']){
   const {response}=await run(base+'/'+view+'?q=engine',()=>Response.json({...vendor,vendor_url:unified.url}));
   const target=new URL(response.headers.get('location'));
-  assert.equal(response.status,308);assert.equal(target.pathname,'/florida/orlando/abc-auto-salvage/');
+  assert.equal(response.status,301);assert.equal(target.pathname,'/florida/orlando/abc-auto-salvage/');
   assert.equal(target.searchParams.get('team'),'team-shop');assert.equal(target.searchParams.get('q'),'engine');
   assert.equal(target.hash,'');
  }
