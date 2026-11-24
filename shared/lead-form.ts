@@ -33,3 +33,39 @@ export function captureAttribution(search:string):Record<string,string>{
   }
   return result;
 }
+
+/** First entry page and external referrer survive navigation between USLN pages.
+ * Browser privacy controls may suppress referrers; never infer organic search from
+ * an empty referrer. This is lead-level attribution, not a ranking measurement.
+ */
+export type VisitAttribution={first_landing_page:string;first_referrer:string;traffic_channel:string};
+export function classifyTraffic(referrer:string,attribution:Record<string,string>,siteOrigin:string):string{
+  const medium=(attribution.utm_medium||'').toLowerCase();
+  if(['cpc','ppc','paid','paid_search','display','paid_social','retargeting'].includes(medium)
+    ||['gclid','gbraid','wbraid','msclkid'].some(key=>Boolean(attribution[key])))return 'Paid';
+  if(medium==='organic')return 'Organic Search';
+  if(attribution.utm_source||medium)return 'Campaign / Other';
+  try{
+    if(!referrer)return 'Direct / Unknown';
+    const incoming=new URL(referrer),current=new URL(siteOrigin);
+    if(incoming.hostname.replace(/^www\./,'')===current.hostname.replace(/^www\./,''))return 'Direct / Unknown';
+    if(/(^|\.)(google\.[a-z.]+|bing\.com|yahoo\.com|duckduckgo\.com|baidu\.com|yandex\.[a-z.]+)$/.test(incoming.hostname))return 'Organic Search';
+    return 'Referral';
+  }catch{return 'Direct / Unknown';}
+}
+export function captureVisitAttribution(search:string,referrer:string,href:string,attribution:Record<string,string>):VisitAttribution{
+  const firstLanding=href.slice(0,500),externalReferrer=referrer.slice(0,500);
+  const key='usln_first_visit_attribution_v1';
+  try{
+    const saved=sessionStorage.getItem(key);
+    if(saved){
+      const parsed=JSON.parse(saved) as VisitAttribution;
+      if(parsed&&typeof parsed.first_landing_page==='string'&&typeof parsed.first_referrer==='string'
+        &&typeof parsed.traffic_channel==='string')return parsed;
+    }
+  }catch{/* Storage disabled; capture this page without breaking lead submission. */}
+  const result={first_landing_page:firstLanding,first_referrer:externalReferrer,
+    traffic_channel:classifyTraffic(externalReferrer,attribution,new URL(href).origin)};
+  try{sessionStorage.setItem(key,JSON.stringify(result));}catch{}
+  return result;
+}
