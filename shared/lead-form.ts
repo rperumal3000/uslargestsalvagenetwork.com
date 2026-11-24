@@ -43,6 +43,12 @@ export function classifyTraffic(referrer:string,attribution:Record<string,string
   const medium=(attribution.utm_medium||'').toLowerCase();
   if(['cpc','ppc','paid','paid_search','display','paid_social','retargeting'].includes(medium)
     ||['gclid','gbraid','wbraid','msclkid'].some(key=>Boolean(attribution[key])))return 'Paid';
+  const source=(attribution.utm_source||'').toLowerCase();
+  if(['google_maps','google_business_profile','google_business','gbp'].includes(source) || (source==='google' && ['maps','gbp','google_business_profile'].includes(medium)))return 'Google Maps / Business Profile';
+  try{
+    const incoming=new URL(referrer);
+    if(incoming.hostname==='maps.google.com' || incoming.hostname==='maps.app.goo.gl' || ((incoming.hostname==='google.com'||incoming.hostname==='www.google.com') && /^\/maps(?:\/|$)/.test(incoming.pathname)))return 'Google Maps / Business Profile';
+  }catch{}
   if(medium==='organic')return 'Organic Search';
   if(attribution.utm_source||medium)return 'Campaign / Other';
   try{
