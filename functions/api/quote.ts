@@ -43,6 +43,11 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
   const safe=(key:string,max=180)=>clean(payload[key],max);
   const attributionInput=payload.attribution&&typeof payload.attribution==='object'&&!Array.isArray(payload.attribution)?payload.attribution as Record<string,unknown>:{};
   const attribution=Object.fromEntries(attributionKeys.map(key=>[key,clean(attributionInput[key],180)]).filter(([,value])=>value));
+  const visitInput=payload.visitAttribution&&typeof payload.visitAttribution==='object'&&!Array.isArray(payload.visitAttribution)
+    ?payload.visitAttribution as Record<string,unknown>:{};
+  const firstLanding=clean(visitInput.first_landing_page,500);
+  const firstReferrer=clean(visitInput.first_referrer,500);
+  const trafficChannel=clean(visitInput.traffic_channel,40);
   const data={
     site_url:siteUrl,
     form_name:'Main Contact',
@@ -51,14 +56,16 @@ export async function onRequestPost({request,env}:Context):Promise<Response>{
     contact_email:safe('email'),
     contact_phone:safe('phone'),
     first_name:safe('firstName'),last_name:safe('lastName'),zip:safe('zip'),
-    referrer:safe('referrer',500),
+    referrer:firstReferrer||safe('referrer',500),
     ...attribution,
     landing_page:safe('landingPage',500),
     message:'Need '+[safe('year'),safe('make'),safe('model'),safe('partType')].join(' '),
     business_data:{
       year:safe('year'),make:safe('make'),model:safe('model'),part_type:safe('partType'),
       vin:safe('vin'),delivery_zip:safe('zip'),notes:safe('notes',2000),
-      landing_page_url:siteUrl+safe('landingPage',500),...attribution
+      landing_page_url:siteUrl+safe('landingPage',500),
+      first_landing_page:firstLanding,first_referrer:firstReferrer,
+      traffic_channel:trafficChannel||'Direct / Unknown',...attribution
     }
   };
   if(!env.USLN_LISTING_INTAKE_KEY || env.USLN_LISTING_INTAKE_KEY.length<32)return json({error:'Quote intake is not configured'},503);

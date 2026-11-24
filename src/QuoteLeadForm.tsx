@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {emailStatus,quoteReceiptMessage} from '../shared/communication-hub';
-import {captureAttribution,contactError,defaultParts,validAvailability,randomAvailabilityEstimate,type AvailabilityEstimate,type AvailabilityLookup,type InventoryAvailability} from '../shared/lead-form';
+import {captureAttribution,captureVisitAttribution,contactError,defaultParts,validAvailability,randomAvailabilityEstimate,type AvailabilityEstimate,type AvailabilityLookup,type InventoryAvailability} from '../shared/lead-form';
 
 export const turnstileSiteKey=import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 export function QuoteTurnstile({onToken}:{onToken:(token:string)=>void}){
@@ -43,6 +43,7 @@ export function QuoteLeadForm({brandName='USLN',catalogUrl='/api/vehicle-catalog
   const [estimate,setEstimate]=useState<AvailabilityEstimate|null>(null);
   const [values,setValues]=useState<Record<string,string>>(()=>{const p=new URLSearchParams(window.location.search);return {...initialValues,partType:p.get('part')||initialValues.partType||'',make:p.get('make')||initialValues.make||'',model:p.get('model')||initialValues.model||'',year:p.get('year')||initialValues.year||''};});
   const [attribution]=useState(()=>captureAttribution(window.location.search));
+  const [visitAttribution]=useState(()=>captureVisitAttribution(window.location.search,document.referrer,window.location.href,attribution));
   const currentYear=new Date().getFullYear()+1;
   useEffect(()=>{
     const controller=new AbortController();let mounted=true;
@@ -91,7 +92,7 @@ export function QuoteLeadForm({brandName='USLN',catalogUrl='/api/vehicle-catalog
     if(turnstileSiteKey&&!turnstileToken){setStatus('Complete security verification first.');return;}
     submitting.current=true;setStatus('');setBusy(true);
     try{
-      const response=await fetch(submitUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,attribution,turnstileToken,website:values.website||'',landingPage:window.location.pathname+window.location.search,referrer:document.referrer,submittedAt:new Date().toISOString()})});
+      const response=await fetch(submitUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,attribution,visitAttribution,turnstileToken,website:values.website||'',landingPage:window.location.pathname+window.location.search,referrer:document.referrer,submittedAt:new Date().toISOString()})});
       const result=await response.json().catch(()=>({}));
       if(!response.ok||result.received!==true||!result.leadId)throw new Error('Your request could not be saved. Please try again.');
       setReceived(true);setStatus(quoteReceiptMessage(emailStatus(result.emailStatus)));
