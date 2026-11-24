@@ -54,7 +54,9 @@ export function classifyTraffic(referrer:string,attribution:Record<string,string
   }catch{return 'Direct / Unknown';}
 }
 export function captureVisitAttribution(search:string,referrer:string,href:string,attribution:Record<string,string>):VisitAttribution{
-  const firstLanding=href.slice(0,500),externalReferrer=referrer.slice(0,500);
+  const firstLanding=(href||'').slice(0,500),externalReferrer=(referrer||'').slice(0,500);
+  let siteOrigin='https://www.uslargestsalvagenetwork.com';
+  try{siteOrigin=new URL(href).origin;}catch{/* Test environments and restricted browsers may omit the full URL. */}
   const key='usln_first_visit_attribution_v1';
   try{
     const saved=sessionStorage.getItem(key);
@@ -65,7 +67,7 @@ export function captureVisitAttribution(search:string,referrer:string,href:strin
     }
   }catch{/* Storage disabled; capture this page without breaking lead submission. */}
   const result={first_landing_page:firstLanding,first_referrer:externalReferrer,
-    traffic_channel:classifyTraffic(externalReferrer,attribution,new URL(href).origin)};
+    traffic_channel:classifyTraffic(externalReferrer,attribution,siteOrigin)};
   try{sessionStorage.setItem(key,JSON.stringify(result));}catch{}
   return result;
 }
