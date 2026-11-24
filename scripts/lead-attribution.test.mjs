@@ -25,3 +25,13 @@ test('first landing and referrer persist across internal navigation',()=>{
     assert.equal(first.first_landing_page,'https://www.uslargestsalvagenetwork.com/city/new-york');
   }finally{delete globalThis.sessionStorage;}
 });
+
+test('Maps and profile attribution requires explicit evidence and preserves paid precedence',()=>{
+  const origin='https://www.uslargestsalvagenetwork.com';
+  assert.equal(classifyTraffic('',{utm_source:'google_business_profile',utm_medium:'organic'},origin),'Google Maps / Business Profile');
+  assert.equal(classifyTraffic('https://www.google.com/maps/place/example',{},origin),'Google Maps / Business Profile');
+  assert.equal(classifyTraffic('https://maps.google.com/',{},origin),'Google Maps / Business Profile');
+  assert.equal(classifyTraffic('https://www.google.com/',{},origin),'Organic Search');
+  assert.equal(classifyTraffic('',{utm_source:'google_maps',gclid:'123'},origin),'Paid');
+  assert.equal(classifyTraffic('',{},origin),'Direct / Unknown');
+});
