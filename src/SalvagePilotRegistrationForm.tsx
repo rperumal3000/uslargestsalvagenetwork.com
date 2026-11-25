@@ -25,10 +25,10 @@ export function SalvagePilotRegistrationForm() {
         body: JSON.stringify({ email: email.trim(), websiteTrap: trap, turnstileToken: token }) });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.received !== true) throw new Error(result?.error || 'Signup could not be confirmed. Please try again.');
-      window.PilotCoreVisitor?.record("conversion",{form_id:"salvagepilot_signup",outcome:"signup_received"});
+      globalThis.window?.PilotCoreVisitor?.record("conversion",{form_id:"salvagepilot_signup",outcome:"signup_received"});
       setSent(true); setRemaining(60); setToken(''); setVersion(value => value + 1);
     } catch (err) {
-      window.PilotCoreVisitor?.record('form_error',{form_id:'salvagepilot_signup',outcome:'submission_failed'});
+      globalThis.window?.PilotCoreVisitor?.record('form_error',{form_id:'salvagepilot_signup',outcome:'submission_failed'});
       setError(err instanceof Error ? err.message : 'Unable to sign up. Please try again.');
       setToken(''); setVersion(value => value + 1);
     } finally { setBusy(false); }

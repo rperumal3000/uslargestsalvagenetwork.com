@@ -17,10 +17,10 @@ export function ListingRequestForm(){
     try{
       const response=await fetch('/api/listing-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,consent,turnstileToken:token})});
       if(!response.ok)throw Error('Unable to submit your listing for review. Please try again later.');
-      window.PilotCoreVisitor?.record("conversion",{form_id:"yard_listing",outcome:"listing_received"});
+      globalThis.window?.PilotCoreVisitor?.record("conversion",{form_id:"yard_listing",outcome:"listing_received"});
       setStatus('Your business details have been submitted for manual review. Submission does not guarantee publication.');
       setValues(initial);setConsent(false);
-    }catch(error){window.PilotCoreVisitor?.record('form_error',{form_id:'yard_listing',outcome:'submission_failed'});setFailed(true);setStatus(error instanceof Error?error.message:'Unable to submit request');}
+    }catch(error){globalThis.window?.PilotCoreVisitor?.record('form_error',{form_id:'yard_listing',outcome:'submission_failed'});setFailed(true);setStatus(error instanceof Error?error.message:'Unable to submit request');}
     finally{setBusy(false);}
   }
   const input=(label:string,name:keyof typeof initial,type='text',required=true)=><label key={name}>{label}<input type={type} required={required} value={values[name]} maxLength={180} onChange={event=>set(name,event.target.value)}/></label>;
