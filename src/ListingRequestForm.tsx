@@ -17,15 +17,16 @@ export function ListingRequestForm(){
     try{
       const response=await fetch('/api/listing-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,consent,turnstileToken:token})});
       if(!response.ok)throw Error('Unable to submit your listing for review. Please try again later.');
+      window.PilotCoreVisitor?.record("conversion",{form_id:"yard_listing",outcome:"listing_received"});
       setStatus('Your business details have been submitted for manual review. Submission does not guarantee publication.');
       setValues(initial);setConsent(false);
-    }catch(error){setFailed(true);setStatus(error instanceof Error?error.message:'Unable to submit request');}
+    }catch(error){window.PilotCoreVisitor?.record('form_error',{form_id:'yard_listing',outcome:'submission_failed'});setFailed(true);setStatus(error instanceof Error?error.message:'Unable to submit request');}
     finally{setBusy(false);}
   }
   const input=(label:string,name:keyof typeof initial,type='text',required=true)=><label key={name}>{label}<input type={type} required={required} value={values[name]} maxLength={180} onChange={event=>set(name,event.target.value)}/></label>;
   return <section id="list-your-yard" className="lead-section">
     <div className="lead-intro"><div className="eyebrow dark">BUSINESS DIRECTORY</div><h2>Request a salvage yard listing</h2><p>Authorized yard owners and representatives may request a free listing. Our team reviews identity and publication rights before any business appears in the directory.</p></div>
-    <form className="lead-form" onSubmit={submit}>
+    <form data-activity-form="yard_listing" className="lead-form" onSubmit={submit}>
       <label className="lead-hp" aria-hidden="true">Website<input tabIndex={-1} value={values.websiteTrap} autoComplete="off" onChange={event=>set('websiteTrap',event.target.value)}/></label>
       <div className="lead-fields">
         {input('Business name','businessName')}
