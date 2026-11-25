@@ -45,6 +45,15 @@ async function publicXml(path:string,method:string):Promise<Response>{
  }catch{return new Response('Shop sitemap is temporarily unavailable.',{status:503});}
 }
 
+async function withVisitorTracking(response:Response,method:string):Promise<Response>{
+ if(method!=='GET'||!response.ok||!(response.headers.get('content-type')||'').includes('text/html'))return response;
+ const headers=new Headers(response.headers);
+ const html=await response.text();
+ if(html.includes('/pilotcore-visitor.js'))return new Response(html,{status:response.status,headers});
+ headers.delete('content-length');headers.delete('content-encoding');
+ return new Response(html.replace(/<\/head>/i,'<script defer src="/pilotcore-visitor.js"></script></head>'),{status:response.status,headers});
+}
+
 export async function onRequest({request,next}:Context):Promise<Response>{
  const url=new URL(request.url),parts=url.pathname.split('/').filter(Boolean),first=parts[0]||'';
  const api=url.pathname.startsWith('/api/v1/');
@@ -174,11 +183,11 @@ export async function onRequest({request,next}:Context):Promise<Response>{
   }
  }
  const asset=first==='assets'||['/favicon.ico','/favicon.svg'].includes(url.pathname);
- if(!api&&!asset&&!vendor&&!network&&first!=='shops'&&!appRoutes.has(first))return next();
+ if(!api&&!asset&&!vendor&&!network&&first!=='shops'&&!appRoutes.has(first))return withVisitorTracking(await next(),request.method);
  if(!api&&!read)return new Response('Method not allowed',{status:405});
  const upstream=new URL(api?url.pathname+url.search:asset?url.pathname:'/',api?API:APP);
  const headers=new Headers();
- if(api){for(const name of ['authorization','content-type','accept','if-match','idempotency-key','user-agent','cf-connecting-ip','origin']){const value=request.headers.get(name);if(value)headers.set(name,value);}}
+ if(api){for(const name of ['authorization','content-type','accept','if-match','idempotency-key','user-agent','cf-connecting-ip','origin','x-client-timezone']){const value=request.headers.get(name);if(value)headers.set(name,value);}}
  else headers.set('accept',asset?'*/*':'text/html');
  let response:Response;
  try{response=await fetch(upstream,{method:request.method,headers,body:api&&!read?request.body:undefined,redirect:'manual'});}
@@ -197,7 +206,9 @@ export async function onRequest({request,next}:Context):Promise<Response>{
   html=html.replace(/<\/head>/i,()=>document!.head_html+'</head>')
    .replace(/<div\s+id=["']root["']\s*>\s*<\/div>/,()=>'<div id="root">'+document!.body_html+'</div>');
   result.delete('content-encoding');result.set('content-type','text/html; charset=utf-8');
-  return new Response(html,{status:response.status,headers:result});
+  return withVisitorTracking(new Response(html,{status:response.status,headers:result}),request.method);
  }
- return new Response(response.body,{status:response.status,headers:result});
+ const delivered=new Response(response.body,{status:response.status,headers:result});
+ return !api&&!asset&&!appRoutes.has(first)?withVisitorTracking(delivered,request.method):delivered;
 }
+
