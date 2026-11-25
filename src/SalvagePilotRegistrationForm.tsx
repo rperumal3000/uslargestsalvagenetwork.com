@@ -25,8 +25,10 @@ export function SalvagePilotRegistrationForm() {
         body: JSON.stringify({ email: email.trim(), websiteTrap: trap, turnstileToken: token }) });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.received !== true) throw new Error(result?.error || 'Signup could not be confirmed. Please try again.');
+      globalThis.window?.PilotCoreVisitor?.record("conversion",{form_id:"salvagepilot_signup",outcome:"signup_received"});
       setSent(true); setRemaining(60); setToken(''); setVersion(value => value + 1);
     } catch (err) {
+      globalThis.window?.PilotCoreVisitor?.record('form_error',{form_id:'salvagepilot_signup',outcome:'submission_failed'});
       setError(err instanceof Error ? err.message : 'Unable to sign up. Please try again.');
       setToken(''); setVersion(value => value + 1);
     } finally { setBusy(false); }
@@ -40,7 +42,7 @@ export function SalvagePilotRegistrationForm() {
       <p>If this email is eligible for a new account, a verification link is on its way. Confirm your email to receive your temporary password. The link and temporary password each expire after 24 hours.</p>
       <p>Already have an account? Use your <a href="https://app.salvagepilot.com/login">existing SalvagePilot login</a>. Need help? Email <a href="mailto:support@uslargestsalvagenetwork.com">support@uslargestsalvagenetwork.com</a>.</p>
     </div> : null}
-    <form className="sp-registration-form" onSubmit={submit}>
+    <form data-activity-form="salvagepilot_signup" className="sp-registration-form" onSubmit={submit}>
       <fieldset disabled={busy || sent}><legend>Business Admin Manager email</legend>
         <label className="lead-hp" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={trap} onChange={event => setTrap(event.target.value)} /></label>
         <label htmlFor={`${id}-email`}>Email address<input id={`${id}-email`} type="email" autoComplete="email" required maxLength={254} value={email} onChange={event => setEmail(event.target.value)} /></label>
@@ -54,3 +56,4 @@ export function SalvagePilotRegistrationForm() {
     </form>
   </section>;
 }
+
