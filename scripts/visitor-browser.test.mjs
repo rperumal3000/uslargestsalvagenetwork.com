@@ -101,3 +101,33 @@ test('idle return creates a new session for the same anonymous visitor',async()=
  assert.notEqual(last.session_id,first.session_id);
  assert.deepEqual(last.events.map(e=>e.kind),['page_view','click']);
 });
+
+test('rate-limited batches remain queued and forced exit respects backoff',async()=>{
+ let limited=true;
+ const b=browser({fetchImpl:async()=>limited?{ok:false,status:429,headers:{get:()=> '30'}}:{ok:true,status:200}});
+ await tick();const originalId=b.events()[0].event_id;
+ b.docHandlers.click({target:element()});b.handlers.pagehide();await tick();await b.api.flush();
+ assert.equal(b.calls.length,1);assert.equal(b.pending().length,3);
+ limited=false;b.advance(31000);await b.api.flush();
+ assert.equal(b.calls.length,2);assert.equal(b.calls[1].batch.events[0].event_id,originalId);
+ assert.equal(b.pending().length,0);
+});
+test('retry delay and pending events survive page reload',async()=>{
+ const localStorage=storage(),sessionStorage=storage();
+ const first=browser({localStorage,sessionStorage,fetchImpl:async()=>({ok:false,status:429,headers:{get:()=> '30'}})});
+ await tick();const eventId=first.events()[0].event_id;
+ const second=browser({localStorage,sessionStorage});await tick();
+ assert.equal(second.calls.length,0);assert.ok(second.pending().some(item=>item.event.event_id===eventId));
+ second.advance(31000);await second.api.flush();
+ assert.equal(second.calls.length,1);assert.equal(second.pending().length,0);
+});
+test('an earlier success cannot clear backoff established by a concurrent rejection',async()=>{
+ const pending=[];let index=0;
+ const b=browser({fetchImpl:()=>++index<=2?new Promise(resolve=>pending.push(resolve)):Promise.resolve({ok:true,status:200})});
+ b.docHandlers.click({target:element()});b.handlers.pagehide();
+ pending[0]({ok:false,status:429,headers:{get:()=> '60'}});await tick();
+ pending[1]({ok:true,status:200});await tick();
+ b.docHandlers.click({target:element()});await b.api.flush();
+ assert.equal(b.calls.length,2);
+ b.advance(61000);await b.api.flush();assert.equal(b.calls.length,3);assert.equal(b.pending().length,0);
+});

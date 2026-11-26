@@ -59,3 +59,40 @@ test('upstream failure is retryable and does not acknowledge the batch',async()=
  try{assert.equal((await onRequestPost({request:request(batch()),env:{USLN_LISTING_INTAKE_KEY:'s'.repeat(40)}})).status,503);}
  finally{globalThis.fetch=original;}
 });
+
+test('upstream rate limit preserves retry delay without exposing server details',async()=>{
+ const original=globalThis.fetch;
+ globalThis.fetch=async()=>new Response('private upstream detail',{status:429,headers:{'retry-after':'45'}});
+ try{
+  const response=await onRequestPost({request:request(batch()),env:{USLN_LISTING_INTAKE_KEY:'s'.repeat(40)}});
+  assert.equal(response.status,429);assert.equal(response.headers.get('retry-after'),'45');
+  assert.ok(!await response.text().then(value=>value.includes('private upstream detail')));
+ }finally{globalThis.fetch=original;}
+});
+test('invalid retry header receives a bounded safe fallback',async()=>{
+ const original=globalThis.fetch;
+ globalThis.fetch=async()=>new Response('',{status:429,headers:{'retry-after':'not-a-number'}});
+ try{
+  const response=await onRequestPost({request:request(batch()),env:{USLN_LISTING_INTAKE_KEY:'s'.repeat(40)}});
+  assert.equal(response.headers.get('retry-after'),'60');
+ }finally{globalThis.fetch=original;}
+});
+test('declared or multibyte oversize bodies never reach the backend',async()=>{
+ const original=globalThis.fetch;let calls=0;
+ globalThis.fetch=async()=>{calls++;throw Error('Must not forward');};
+ try{
+  for(const requestValue of [request(batch(),{'content-length':'64001'}),
+   new Request(origin+'/api/visitor-activity',{method:'POST',headers:{'content-type':'application/json',origin},body:'{"value":"'+'🚘'.repeat(17000)+'"}'})]){
+   const response=await onRequestPost({request:requestValue,env:{USLN_LISTING_INTAKE_KEY:'s'.repeat(40)}});
+   assert.equal(response.status,413);
+  }
+  assert.equal(calls,0);
+ }finally{globalThis.fetch=original;}
+});
+test('chunked request is cancelled when streamed bytes exceed the cap',async()=>{
+ let cancelled=false;
+ const body=new ReadableStream({start(controller){controller.enqueue(new Uint8Array(32000));controller.enqueue(new Uint8Array(32001));},cancel(){cancelled=true;}});
+ const input=new Request(origin+'/api/visitor-activity',{method:'POST',headers:{'content-type':'application/json',origin},body,duplex:'half'});
+ const response=await onRequestPost({request:input,env:{USLN_LISTING_INTAKE_KEY:'s'.repeat(40)}});
+ assert.equal(response.status,413);assert.equal(cancelled,true);
+});
