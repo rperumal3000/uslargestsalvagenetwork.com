@@ -4,7 +4,7 @@ const attributionKeys = new Set(['utm_source','utm_medium','utm_campaign','utm_t
 const eventKinds = new Set(['page_view','section_view','click','change','form_start','form_submit','form_invalid','form_error','form_step','conversion','exit']);
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 const text = (value, max) => typeof value === 'string' ? value.replace(/[\u0000-\u001f]/g, '').trim().slice(0, max) : '';
-const json = (value, status = 200) => new Response(JSON.stringify(value), {status, headers:{'content-type':'application/json','cache-control':'no-store'}});
+const json = (value, status = 200, headers = {}) => new Response(JSON.stringify(value), {status, headers:{'content-type':'application/json','cache-control':'no-store',...headers}});
 
 export function safePath(value) {
   if (typeof value !== 'string' || /[\u0000-\u001f]/.test(value) || !value.startsWith('/') || value.startsWith('//')) return '';
@@ -53,6 +53,30 @@ export function sanitizeBatch(input, siteOrigin) {
     landing_filters:Object.fromEntries(Object.entries(input.landing_filters || {}).filter(([key]) => ['year','make','model','part','q','state','city'].includes(key)).map(([key,value]) => [key,safeSearch(value)])), events};
 }
 
+async function boundedText(request) {
+  const declared=request.headers.get('content-length');
+  if (declared && (!/^\d+$/.test(declared) || Number(declared)>64000)) {
+    if (/^\d+$/.test(declared)) throw new RangeError('Activity batch too large');
+    throw Error('Invalid content length');
+  }
+  if (!request.body) throw Error('Missing activity batch');
+  const reader=request.body.getReader(),chunks=[];
+  let size=0;
+  try {
+    while (true) {
+      const {done,value}=await reader.read();
+      if (done) break;
+      size+=value.byteLength;
+      if (size>64000) { await reader.cancel(); throw new RangeError('Activity batch too large'); }
+      chunks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const bytes=new Uint8Array(size);
+  let offset=0;
+  for (const chunk of chunks) { bytes.set(chunk,offset); offset+=chunk.byteLength; }
+  return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+
 export async function onRequestPost({request, env}) {
   const url = new URL(request.url);
   if (!hosts.has(url.hostname)) return json({error:'Unrecognized website'},403);
@@ -63,10 +87,9 @@ export async function onRequestPost({request, env}) {
   if (!key || key.length < 32) return json({error:'Visitor activity relay is not configured'},503);
   let batch;
   try {
-    const raw = await request.text();
-    if (raw.length > 64000) return json({error:'Batch too large'},413);
+    const raw = await boundedText(request);
     batch = sanitizeBatch(JSON.parse(raw), url.hostname.endsWith('.pages.dev') ? 'https://www.uslargestsalvagenetwork.com' : url.origin);
-  } catch { return json({error:'Invalid activity batch'},400); }
+  } catch (error) { return json({error:error instanceof RangeError?'Batch too large':'Invalid activity batch'},error instanceof RangeError?413:400); }
   const headers = {'content-type':'application/json','x-site-activity-key':key};
   for (const name of ['user-agent','cf-connecting-ip','x-client-timezone']) {
     const value = request.headers.get(name);
@@ -80,7 +103,13 @@ export async function onRequestPost({request, env}) {
       method:'POST', headers, body:JSON.stringify(batch), redirect:'manual',
     });
   } catch { return json({error:'Activity storage unavailable'},503); }
+  if (response.status===429) {
+    const raw=response.headers.get('retry-after') || '';
+    const retry=/^\d{1,6}$/.test(raw)?Math.max(1,Math.min(86400,Number(raw))):60;
+    return json({error:'Activity capture temporarily limited; retry later'},429,{'retry-after':String(retry)});
+  }
   if (!response.ok) return json({error:'Activity storage unavailable'},503);
   return json({recorded:true,events:batch.events.length});
 }
+
 

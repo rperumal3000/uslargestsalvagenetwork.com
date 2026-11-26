@@ -63,7 +63,7 @@
     } catch {}
     return attribution.utm_source || medium ? 'Campaign / Other' : 'Direct / Unknown';
   }
-  let started = false, queue = [], sequence = 0, pageId = '', currentSession = null;
+  let started = false, queue = [], sequence = 0, pageId = '', currentSession = null, retryAt = 0;
   const sending = new Set();
   const memory = {};
   const storage = name => { try { return root[name]; } catch { return null; } };
@@ -116,6 +116,7 @@
     if (queue.length >= 10) void flush();
   }
   async function flush(force = false) {
+    if (Date.now() < retryAt) return;
     if (sending.size && !force) return;
     const available = queue.filter(item => !sending.has(item.event.event_id));
     if (!available.length) return;
@@ -133,7 +134,17 @@
       const response = await root.fetch('/api/visitor-activity',{method:'POST',keepalive:true,
         headers:{'content-type':'application/json','x-client-timezone':Intl.DateTimeFormat().resolvedOptions().timeZone},
         body:JSON.stringify(batch)});
+      if (response.status === 429) {
+        const raw = response.headers.get('retry-after') || '';
+        const seconds = /^\d{1,6}$/.test(raw) ? Math.max(1,Math.min(86400,Number(raw))) : 60;
+        retryAt = Math.max(retryAt,Date.now() + seconds * 1000);
+        save(storage('sessionStorage'),'pilotcore_activity_retry_at',retryAt);
+      }
       if (response.ok) {
+        if (retryAt <= Date.now()) {
+          retryAt = 0;
+          save(storage('sessionStorage'),'pilotcore_activity_retry_at',0);
+        }
         const acknowledged = new Set(pending.map(item => item.event.event_id));
         queue = queue.filter(item => !acknowledged.has(item.event.event_id));
         save(storage('sessionStorage'),'pilotcore_pending_activity',queue);
@@ -145,6 +156,7 @@
     if (started || !root.document?.addEventListener || !/^https?:$/.test(root.location.protocol)) return;
     started = true;
     pageId = uuid();
+    retryAt = Math.max(0,Math.min(Number(read(storage('sessionStorage'),'pilotcore_activity_retry_at')) || 0,Date.now()+86400000));
     const restored = read(storage('sessionStorage'),'pilotcore_pending_activity');
     queue = Array.isArray(restored) ? restored.filter(item => item?.context?.id && item?.event?.event_id) : [];
     const formsStarted = new WeakSet();
@@ -201,4 +213,5 @@
   root.PilotCoreVisitor = {start,record,describeTarget,redact,targetUrl,classify,flush};
   start();
 })(globalThis);
+
 
